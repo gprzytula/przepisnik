@@ -14,16 +14,11 @@ body:
       label: Nazwa / Name
     validations:
       required: true
-  - type: dropdown
+  - type: input
     id: category
     attributes:
       label: Kategoria / Category
-      options:
-        - main (danie)
-        - side (dodatek)
-        - sauce (sos)
-        - preserve (przetwory)
-        - snack (przekąska)
+      description: danie, dodatek, sos, przetwory albo przekąska (main, side, sauce, preserve, snack)
     validations:
       required: true
   - type: textarea
@@ -48,6 +43,7 @@ body:
     id: time
     attributes:
       label: Czas / Time
+      description: W minutach, np. 45 (albo 1 h 20 min). In minutes, e.g. 45.
   - type: input
     id: source
     attributes:

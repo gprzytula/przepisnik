@@ -5,9 +5,9 @@ import { loadData } from '../lib/data.ts';
 import { homeUrl } from '../lib/site.ts';
 
 const { labels } = loadData();
-// The option names of the category list in .github/ISSUE_TEMPLATE/recipe.yml.
+// GitHub fills in text fields from the address, so the category goes there as a word.
 const options = Object.fromEntries(
-  Object.entries(labels.categories).map(([id, { pl }]) => [id, `${id} (${id === 'main' ? 'danie' : pl})`]),
+  Object.entries(labels.categories).map(([id, { pl }]) => [id, id === 'main' ? 'danie' : pl]),
 );
 ---
 
@@ -58,8 +58,8 @@ const options = Object.fromEntries(
       <input name="servings" inputmode="numeric" autocomplete="off" />
     </label>
     <label>
-      <T text={{ pl: 'Czas', en: 'Time' }} />
-      <input name="time" autocomplete="off" />
+      <T text={{ pl: 'Czas w minutach', en: 'Time in minutes' }} />
+      <input name="time" inputmode="numeric" autocomplete="off" />
     </label>
     <label>
       <T text={{ pl: 'Od kogo lub skąd', en: 'From whom or where' }} />

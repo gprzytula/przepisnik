@@ -1,7 +1,7 @@
 // Turns the text of a "recipe" GitHub issue into recipe data. The text is typed by
 // a person and is only ever read as data.
 import { normalize } from './search.ts';
-import type { CatalogEntry, Ingredient, Recipe } from './types.ts';
+import type { CatalogEntry, Ingredient, Recipe, Text } from './types.ts';
 
 const HEADINGS = {
   name: 'Nazwa / Name',
@@ -110,7 +110,7 @@ export function recipeFromIssue(
   body: string,
   issue: number,
   catalog: Record<string, CatalogEntry>,
-  categories: string[],
+  categories: Record<string, Text>,
 ): Omit<Recipe, 'id'> {
   const fields = issueFields(body);
   const title = fields.name?.replace(/\s+/g, ' ').slice(0, 100);
@@ -118,7 +118,12 @@ export function recipeFromIssue(
   const ingredients = lines(fields.ingredients).map((line) => ingredientLine(line, catalog));
   if (ingredients.length === 0) throw new Error('Brak składników. / The ingredients are missing.');
 
-  const category = fields.category?.split(' ')[0] ?? '';
+  // The id or its name in either language: "przetwory", "preserve (przetwory)".
+  const typed = normalize(fields.category?.trim().split(/[\s(]+/)[0] ?? '');
+  const category = Object.keys(categories).find((id) =>
+    [id, categories[id].pl, categories[id].en?.split(' ')[0]].some((word) => word && normalize(word) === typed),
+  );
+  if (!category) throw new Error(`Nieznana kategoria. / Unknown category: "${fields.category ?? ''}"`);
   const servings = Number(/\d+/.exec(fields.servings ?? '')?.[0] ?? 0);
   const minutes = minutesOf(fields.time ?? '');
   const steps = lines(fields.steps).map((line) => {
@@ -130,7 +135,7 @@ export function recipeFromIssue(
 
   return {
     title: { pl: title },
-    category: categories.includes(category) ? category : 'main',
+    category,
     issue,
     ...(servings > 0 && servings <= 100 && { servings }),
     ...(minutes && { time: { total: minutes } }),

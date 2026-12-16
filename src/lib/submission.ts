@@ -15,7 +15,7 @@ export function submissionText(recipe: Submission): string {
   const fields: [string, string][] = [
     ['Kategoria / Category', recipe.category],
     ['Porcje / Servings', recipe.servings],
-    ['Czas / Time', recipe.time],
+    ['Czas w minutach / Time in minutes', recipe.time],
     ['Od kogo / From', recipe.source],
     ['Składniki / Ingredients', recipe.ingredients],
     ['Przygotowanie / Steps', recipe.steps],

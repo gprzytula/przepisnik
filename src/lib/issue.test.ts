@@ -3,7 +3,7 @@ import { test } from 'node:test';
 import { loadData } from './data.ts';
 import { ingredientLine, photoLink, recipeFromIssue, slug } from './issue.ts';
 
-const { catalog } = loadData();
+const { catalog, labels } = loadData();
 const line = (text: string) => ingredientLine(text, catalog);
 
 test('lines with a catalog name become catalog ingredients', () => {
@@ -30,7 +30,7 @@ const body = [
 ].join('\n');
 
 test('an issue becomes a recipe', () => {
-  const recipe = recipeFromIssue(body, 7, catalog, ['main', 'side']);
+  const recipe = recipeFromIssue(body, 7, catalog, labels.categories);
   assert.equal(recipe.title.pl, 'Żółta zupa!');
   assert.equal(slug(recipe.title.pl!), 'zolta-zupa');
   assert.equal(recipe.category, 'side');
@@ -42,7 +42,12 @@ test('an issue becomes a recipe', () => {
 });
 
 test('an issue without ingredients is refused', () => {
-  assert.throws(() => recipeFromIssue('### Nazwa / Name\n\nX', 1, catalog, []), /ingredients/);
+  assert.throws(() => recipeFromIssue('### Nazwa / Name\n\nX', 1, catalog, labels.categories), /ingredients/);
+});
+
+test('the category may be typed in Polish', () => {
+  const polish = body.replace('side (dodatek)', 'Przekąska');
+  assert.equal(recipeFromIssue(polish, 7, catalog, labels.categories).category, 'snack');
 });
 
 test('only pictures attached on GitHub are fetched', () => {

@@ -8,6 +8,8 @@ export type Qty = number | string;
 
 export interface Ingredient {
   id: string;
+  /** A line as typed, for something not in the catalog. It stands in for `id`. */
+  text?: Text;
   qty?: Qty;
   unit?: string;
   optional?: boolean;
@@ -39,11 +41,13 @@ export interface Recipe {
   time?: { active?: number; total?: number };
   kcal_per_serving?: number;
   source?: string;
+  /** The GitHub issue a recipe was added from. */
+  issue?: number;
   goes_with?: string[];
   equipment?: string[];
   parts: Part[];
   steps?: Step[];
-  review?: string[];
+  review?: Text[];
 }
 
 export interface CatalogEntry {
@@ -54,6 +58,8 @@ export interface CatalogEntry {
   staple?: boolean;
   negligible?: boolean;
   shop?: boolean;
+  /** Made from a typed line: calories and weights are unknown. */
+  custom?: boolean;
 }
 
 export interface Labels {

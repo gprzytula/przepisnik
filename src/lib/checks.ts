@@ -6,6 +6,8 @@ export interface CheckInput {
   catalog: Record<string, CatalogEntry>;
   labels: Labels;
   icons: Set<string>;
+  /** File names in photos/ with what is wrong with each, if anything. */
+  photos?: Map<string, string | undefined>;
 }
 
 export interface CheckResult {
@@ -21,10 +23,15 @@ const QTY = /^\d+(\.\d+)?(\/\d+)?(-\d+(\.\d+)?(\/\d+)?)?$/;
 const isObject = (value: unknown): value is Record<string, unknown> =>
   typeof value === 'object' && value !== null && !Array.isArray(value);
 
-export function checkRecipes({ recipes, catalog, labels, icons }: CheckInput): CheckResult {
+export function checkRecipes({ recipes, catalog, labels, icons, photos = new Map() }: CheckInput): CheckResult {
   const errors: string[] = [];
   const warnings: string[] = [];
   const recipeIds = new Set(recipes.map(({ recipe }) => recipe?.id));
+
+  // Every file there gets published with the repo, used by a recipe or not.
+  for (const [name, problem] of photos) {
+    if (problem) errors.push(`photos/${name}: ${problem}`);
+  }
 
   for (const { file, recipe } of recipes) {
     const error = (field: string, message: string) => errors.push(`${file}: ${field}: ${message}`);
@@ -63,6 +70,8 @@ export function checkRecipes({ recipes, catalog, labels, icons }: CheckInput): C
     const ingredient = (field: string, item: unknown) => {
       if (!isObject(item)) return error(field, 'must be an ingredient { id, qty, unit }');
       const { id, qty, unit, note } = item;
+      // A line typed as it is, for something the catalog does not have.
+      if (id === undefined && item.text !== undefined) return text(`${field}.text`, item.text);
       known(`${field}.id`, 'ingredient', id, catalog);
       if (note !== undefined) text(`${field}.note`, note);
       if (qty !== undefined && !(typeof qty === 'number' || (typeof qty === 'string' && QTY.test(qty)))) {
@@ -96,6 +105,10 @@ export function checkRecipes({ recipes, catalog, labels, icons }: CheckInput): C
     if (recipe.icon !== undefined && !icons.has(recipe.icon)) {
       error('icon', `unknown icon "${recipe.icon}" (no icons/${recipe.icon}.svg)`);
     }
+    if (recipe.image !== undefined && !photos.has(recipe.image)) {
+      error('image', `no photo "photos/${recipe.image}"`);
+    }
+    list('review', recipe.review).forEach((note, i) => text(`review[${i}]`, note));
     if (recipe.makes !== undefined) text('makes', recipe.makes, ['qty']);
     list('goes_with', recipe.goes_with).forEach((id, i) => {
       if (!recipeIds.has(id as string)) error(`goes_with[${i}]`, `unknown recipe "${id}"`);

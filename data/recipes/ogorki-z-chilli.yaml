@@ -32,4 +32,4 @@ steps:
     equipment: [jars, pot]
     text: { pl: Przełożyć do słoików i pasteryzować., en: Transfer to jars and pasteurize. }
 review:
-  - Number of jars and pasteurizing time are not in the notebook.
+  - { pl: "W zeszycie nie ma liczby słoików ani czasu pasteryzacji.", en: "Number of jars and pasteurizing time are not in the notebook." }

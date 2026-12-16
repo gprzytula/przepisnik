@@ -490,3 +490,86 @@ article h1 {
 #lines h2::first-letter {
   text-transform: uppercase;
 }
+
+.photo {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: var(--radius);
+}
+
+.gap {
+  padding: 0 0.5em;
+  border: 2px solid var(--ink);
+  border-radius: var(--radius);
+  background: #ffefb8;
+}
+
+.gaps {
+  margin-block: 1rem;
+  padding: 0.5rem 1rem;
+  border: 2px solid var(--ink);
+  border-radius: var(--radius);
+  background: #ffefb8;
+}
+
+/* The "add a recipe" form. */
+#add {
+  display: grid;
+  gap: 16px;
+}
+
+#add label {
+  display: grid;
+  gap: 4px;
+  font-weight: 700;
+}
+
+#add textarea {
+  width: 100%;
+  padding: 8px 14px;
+  border: 2px solid var(--ink);
+  border-radius: var(--radius);
+  background: var(--card);
+  color: var(--ink);
+  font: inherit;
+  font-weight: 400;
+}
+
+#add fieldset {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  border: 2px solid var(--ink);
+  border-radius: var(--radius);
+}
+
+#add .choice {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 48px;
+}
+
+#add input[type='radio'] {
+  width: 24px;
+  min-height: 24px;
+  accent-color: var(--ink);
+}
+
+#send {
+  min-height: 56px;
+  background: var(--pink);
+  font-size: 1.25rem;
+}
+
+.add-link {
+  display: block;
+  margin: 16px 0;
+  padding: 12px;
+  border: 2px dashed var(--ink);
+  border-radius: var(--radius);
+  text-align: center;
+  font-weight: 700;
+}

@@ -2,7 +2,7 @@
 
 A personal recipe app that replaces paper notebooks. It is searchable, can suggest a random meal, and works offline on an Android phone.
 
-Status: tasks 1-7 of the build plan are built. Next: task 8, the "Add recipe" form, which still has to be designed.
+Status: all tasks of the build plan are built.
 
 ## Decisions
 
@@ -11,7 +11,7 @@ Status: tasks 1-7 of the build plan are built. Next: task 8, the "Add recipe" fo
 | Form | One website, installed on the phone as an offline app (PWA). No separate Android app. |
 | Data | YAML files in a public GitHub repo. No server, database or login. |
 | Build | Astro static site, published to GitHub Pages by GitHub Actions on every push. |
-| Author | One person adds recipes. Family members suggest them as GitHub issues (see `CONTRIBUTING.md`); only the owner changes files. |
+| Author | The owner, and approved GitHub accounts through issues, which are added automatically (see `CONTRIBUTING.md`). Others send a message. |
 | Household | Two people. One meal = 2 servings. |
 | Languages | PL/EN switch. Ingredients, units, equipment and phases are always translated. Text that exists in only one language is shown in that language. |
 | Calories | Calculated from the ingredient catalog. A number typed in the recipe overrides the calculation. |
@@ -24,6 +24,7 @@ data/ingredients.yaml    ingredient catalog: names, calories, weights, shop sect
 data/labels.yaml         translations of phases, equipment, units, shop sections
 data/recipes/*.yaml      one file per recipe; the file name is its id
 icons/*.svg              minimal icons for recipes without a photo
+photos/*.jpg             recipe photos, without metadata, at most 500 KB
 ```
 
 ## Recipe format
@@ -35,7 +36,7 @@ Required: `title`, `category`, `parts`. Everything else is optional.
 | `title` | `{ pl, en }` |
 | `category` | What kind of dish: `main`, `side`, `sauce`, `preserve` or `snack`. Exactly one. |
 | `tags` | Any number of own groups, e.g. `od-mamy` (from mum), `nasze` (ours). New ones are added in `labels.yaml`. |
-| `icon` / `image` | Icon name, or a photo that replaces it |
+| `icon` / `image` | Icon name, or a photo that replaces it: a file name in `photos/`, added with `scripts/add-photo.ps1` |
 | `servings` | Number of servings the amounts are for. Usually 2. |
 | `makes` | Extra description of the result, e.g. 2 pancakes |
 | `time` | `{ active, total }` in minutes |
@@ -45,7 +46,7 @@ Required: `title`, `category`, `parts`. Everything else is optional.
 | `equipment` | For recipes without steps. Otherwise collected from the steps. |
 | `parts` | Ingredient groups, see below |
 | `steps` | Each has `text` and `phase`, and optionally `equipment` and `minutes` |
-| `review` | Open questions. Printed during the build, not shown in the app. |
+| `review` | Open questions, `{ pl, en }` each. Printed during the build and shown in the app under "To fill in". |
 
 **Ingredient:** `{ id, qty, unit, optional, note }`. `qty` is a number, a fraction (`3/4`) or a range (`3-4`). Without `qty` it means "to taste". One cup is 240 ml, as in the notebook.
 
@@ -63,7 +64,7 @@ If a recipe needs a different amount, the part lists its own `ingredients`, whic
 
 ## Screens
 
-There are three screens. The PL/EN switch is in the header of each.
+There are four screens. The PL/EN switch is in the header of each.
 
 **1. Recipe list** (`/`)
 
@@ -118,6 +119,14 @@ There are three screens. The PL/EN switch is in the header of each.
 - Adding a recipe also offers its `goes_with` recipes, scaled to the same servings.
 - Items can be ticked. There is a "clear list" button.
 
+**4. Add a recipe** (`/add/`), for family and friends
+
+- A form with free text fields. "Add through GitHub" opens the filled-in issue form; a photo is attached there. Without an account, the form sends the recipe (and photo) through the phone's share sheet.
+- `.github/workflows/add-recipe.yml` turns an issue from an account in `.github/recipe-authors.txt` into a recipe, tests and builds it, commits it and publishes. No review. Editing the issue rewrites the recipe.
+- Lines that do not match the catalog exactly are kept as typed. The recipe then shows no calories and lists them under "To fill in". Step phases are guessed from words.
+- The photo is redrawn on the phone before sharing, so it carries no location. The typed text stays on the phone until cleared.
+- The GitHub issue form (`CONTRIBUTING.md`) remains for people with a GitHub account.
+
 ## Rules
 
 **Time.** Use `time` if given. Otherwise add up the minutes in the steps and show "at least 1 h 21 min". With neither, show nothing; a time filter lists the recipe under "time unknown".
@@ -135,6 +144,8 @@ Expected results with the current data, to use as tests:
 | placek-z-kimchi | 709 | 2 | 355 | none |
 | sos-do-placka-z-kimchi | 84 | 1 | 84 | none |
 
+**Missing information** is shown on the recipe under "To fill in", and marked on its card: no time, no servings for a main dish, an ingredient amount that calories need, and every `review` question.
+
 **Saved on the phone** (local storage): language, shopping list, ticks, last surprise. Nothing is sent anywhere. The first language follows the phone, with Polish as the fallback.
 
 ## Look
@@ -151,7 +162,8 @@ Expected results with the current data, to use as tests:
 - A push rebuilds the site. The phone checks for a new version when the app is opened online, downloads changed files and shows "New recipes available, refresh". Without internet the saved version keeps working.
 - The app asks for no phone permissions and runs in the browser's sandbox.
 - Two-factor login on GitHub, few libraries with locked versions, no third-party scripts.
-- The repo is public. Photos must have location data removed **before** they are committed, because git history keeps the original. Notebook photos stay out of the repo.
+- The repo is public. Photos must have location data removed **before** they are committed, because git history keeps the original. Notebook photos stay out of the repo. The build refuses a photo with metadata, but only the script keeps one out of git history.
+- Dependency warnings (checked 2026-12-16): they concern Astro server and image features, its dev server and build tools. The published site is static files and uses none of them on a server. The fix needs Astro 7, which this PC blocks. Look again when that changes; do not leave the dev server running while browsing.
 
 ## Build plan
 
@@ -168,7 +180,7 @@ General rules: Astro with TypeScript (stay on Astro 6: Windows Smart App Control
 | 5 | Search, filters, surprise me | "ogorki" finds the pickles, and surprise me returns only main dishes |
 | 6 | Offline app and GitHub Pages | Installed on the phone, it opens every recipe in airplane mode and picks up a pushed change |
 | 7 | Shopping list | Done |
-| 8 | "Add recipe" form | To be designed later. It needs a GitHub key limited to this repo with an expiry date. |
+| 8 | "Add recipe" form | Done |
 
 ## Open questions
 

@@ -1,6 +1,9 @@
 # Dodaj przepis / Add a recipe
 
-Recipes arrive as GitHub issues. The owner reviews each one and adds it to the app.
+In the app, tap **+ Dodaj przepis / Add a recipe**, fill in the form and choose **Add through GitHub**.
+An issue from an approved account (`.github/recipe-authors.txt`) is added to the app automatically,
+without review; editing the issue corrects the recipe. Other issues wait for the owner.
+Without an account, the same form sends the recipe to the owner as a message.
 You need a free GitHub account. **Issues are public:** no surnames, addresses or other private details,
 and no photos that show them.
 

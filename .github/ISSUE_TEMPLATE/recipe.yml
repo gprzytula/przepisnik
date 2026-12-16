@@ -5,11 +5,11 @@ body:
   - type: markdown
     attributes:
       value: |
-        Napisz tak, jak masz w zeszycie, resztą zajmie się właściciel. Write it as it is in your notebook; the owner does the rest.
+        Napisz tak, jak masz w zeszycie. Przepisy od zatwierdzonych kont dodają się same. Write it as it is in your notebook; recipes from approved accounts are added automatically.
 
         **To repozytorium jest publiczne**: bez nazwisk, adresów i innych prywatnych danych. **This repository is public**: no surnames, addresses or other private details.
   - type: input
-    id: title
+    id: name
     attributes:
       label: Nazwa / Name
     validations:
@@ -53,6 +53,11 @@ body:
     attributes:
       label: Od kogo lub skąd / From whom or where
       placeholder: od mamy
+  - type: textarea
+    id: photo
+    attributes:
+      label: Zdjęcie / Photo
+      description: Przeciągnij tu jedno zdjęcie .jpg. Wyłącz w aparacie zapis lokalizacji, bo to zgłoszenie jest publiczne. One .jpg photo; turn location off in the camera, as this issue is public.
   - type: textarea
     id: notes
     attributes:

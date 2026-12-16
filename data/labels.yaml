@@ -49,6 +49,7 @@ aisles:
   sauces:     { pl: sosy i pasty, en: sauces and pastes }
   dry:        { pl: produkty suche, en: dry goods }
   spices:     { pl: przyprawy, en: spices }
+  other:      { pl: inne, en: other }
 
 part_types:   # ingredient groups with a fixed name
   frying: { pl: Do smażenia, en: For frying }

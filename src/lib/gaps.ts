@@ -1,0 +1,24 @@
+import { calories } from './calories.ts';
+import { recipeTime } from './format.ts';
+import type { CatalogEntry, Recipe, Text } from './types.ts';
+
+/** What is still unknown about a recipe, so the app can ask for it to be filled in. */
+export function gaps(recipe: Recipe, catalog: Record<string, CatalogEntry>): Text[] {
+  const found: Text[] = [];
+  if (!recipeTime(recipe)) found.push({ pl: 'czas przygotowania', en: 'cooking time' });
+  if (recipe.category === 'main' && recipe.servings === undefined) {
+    found.push({ pl: 'liczba porcji', en: 'number of servings' });
+  }
+  for (const id of calories(recipe, catalog).missing) {
+    const { name, custom } = catalog[id];
+    const { pl, en } = name;
+    if (custom) {
+      found.push({ pl: `kalorie: „${pl ?? en}” nie ma w katalogu`, en: `calories: "${en ?? pl}" is not in the catalog` });
+      continue;
+    }
+    found.push({ pl: `ilość: ${pl ?? en}`, en: `amount: ${en ?? pl}` });
+  }
+  // Open questions written down in the recipe itself.
+  found.push(...(recipe.review ?? []));
+  return found;
+}

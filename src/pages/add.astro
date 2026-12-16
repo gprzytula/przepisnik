@@ -1,0 +1,203 @@
+---
+import T from '../components/T.astro';
+import Layout from '../layouts/Layout.astro';
+import { loadData } from '../lib/data.ts';
+import { homeUrl } from '../lib/site.ts';
+
+const { labels } = loadData();
+// The option names of the category list in .github/ISSUE_TEMPLATE/recipe.yml.
+const options = Object.fromEntries(
+  Object.entries(labels.categories).map(([id, { pl }]) => [id, `${id} (${id === 'main' ? 'danie' : pl})`]),
+);
+---
+
+<Layout title={{ pl: 'Dodaj przepis', en: 'Add a recipe' }}>
+  <a slot="header" class="back" href={homeUrl}>
+    <span aria-hidden="true">←</span>
+    <T text={{ pl: 'wróć', en: 'back' }} />
+  </a>
+
+  <h1><T text={{ pl: 'Dodaj przepis', en: 'Add a recipe' }} /></h1>
+  <p class="note">
+    <T
+      text={{
+        pl: 'Napisz tak, jak masz w zeszycie. Z zatwierdzonym kontem GitHub przepis doda się sam.',
+        en: 'Write it as it is in your notebook. With an approved GitHub account it is added by itself.',
+      }}
+    />
+  </p>
+
+  <form id="add" data-options={JSON.stringify(options)}>
+    <label>
+      <T text={{ pl: 'Nazwa', en: 'Name' }} />
+      <input name="name" required autocomplete="off" />
+    </label>
+
+    <fieldset>
+      <legend><T text={{ pl: 'Kategoria', en: 'Category' }} /></legend>
+      {
+        Object.entries(labels.categories).map(([id, text], i) => (
+          <label class="choice">
+            <input type="radio" name="category" value={id} checked={i === 0} />
+            <T text={text} />
+          </label>
+        ))
+      }
+    </fieldset>
+
+    <label>
+      <T text={{ pl: 'Składniki (po jednym w linii, z ilością)', en: 'Ingredients (one per line, with the amount)' }} />
+      <textarea name="ingredients" rows="6" required />
+    </label>
+    <label>
+      <T text={{ pl: 'Przygotowanie', en: 'Steps' }} />
+      <textarea name="steps" rows="6" />
+    </label>
+    <label>
+      <T text={{ pl: 'Liczba porcji', en: 'Servings' }} />
+      <input name="servings" inputmode="numeric" autocomplete="off" />
+    </label>
+    <label>
+      <T text={{ pl: 'Czas', en: 'Time' }} />
+      <input name="time" autocomplete="off" />
+    </label>
+    <label>
+      <T text={{ pl: 'Od kogo lub skąd', en: 'From whom or where' }} />
+      <input name="source" autocomplete="off" />
+    </label>
+    <label>
+      <T text={{ pl: 'Uwagi', en: 'Notes' }} />
+      <textarea name="notes" rows="2" />
+    </label>
+    <label>
+      <T text={{ pl: 'Zdjęcie (niekoniecznie)', en: 'Photo (optional)' }} />
+      <input type="file" id="photo" accept="image/*" />
+    </label>
+
+    <button type="submit" id="send"><T text={{ pl: 'Dodaj przez GitHub', en: 'Add through GitHub' }} /></button>
+    <p class="note">
+      <T text={{ pl: 'Zdjęcie dołącz na stronie GitHub. Przepis będzie publiczny.', en: 'Attach the photo on the GitHub page. The recipe will be public.' }} />
+    </p>
+    <button type="button" id="share"><T text={{ pl: 'Nie mam konta: wyślij wiadomością', en: 'No account: send as a message' }} /></button>
+    <p id="copied" class="note" role="status" hidden>
+      <T
+        text={{
+          pl: 'Tekst jest skopiowany. Jeśli w wiadomości go brakuje, wklej go.',
+          en: 'The text is copied. If the message arrives without it, paste it.',
+        }}
+      />
+    </p>
+    <p id="bad-photo" class="note" role="alert" hidden>
+      <T text={{ pl: 'Nie udało się odczytać zdjęcia.', en: 'The photo could not be read.' }} />
+    </p>
+    <button type="button" id="clear-form"><T text={{ pl: 'Wyczyść formularz', en: 'Clear the form' }} /></button>
+  </form>
+</Layout>
+
+<script>
+  import { submissionText } from '../lib/submission.ts';
+  import type { Submission } from '../lib/submission.ts';
+
+  const form = document.querySelector<HTMLFormElement>('#add')!;
+  const photo = document.querySelector<HTMLInputElement>('#photo')!;
+  const show = (id: string, on: boolean) => {
+    document.querySelector<HTMLElement>(id)!.hidden = !on;
+  };
+  const values = () => {
+    const data = new FormData(form);
+    const names = ['name', 'category', 'ingredients', 'steps', 'servings', 'time', 'source', 'notes'];
+    return Object.fromEntries(names.map((name) => [name, String(data.get(name) ?? '')])) as unknown as Submission;
+  };
+
+  // The text is kept on the phone, so switching apps does not lose it.
+  const KEY = 'draft';
+  try {
+    const draft = JSON.parse(localStorage.getItem(KEY) ?? '{}') as Record<string, string>;
+    for (const [name, value] of Object.entries(draft)) {
+      const field = form.elements.namedItem(name) as HTMLInputElement | RadioNodeList | null;
+      if (field) field.value = value;
+    }
+  } catch {}
+  form.addEventListener('input', () => {
+    try {
+      localStorage.setItem(KEY, JSON.stringify(values()));
+    } catch {}
+  });
+
+  /** A smaller copy drawn from the pixels only, so no location travels with it. */
+  async function clean(file: File): Promise<File> {
+    const picture = await createImageBitmap(file, { imageOrientation: 'from-image' });
+    const factor = Math.min(1, 1600 / Math.max(picture.width, picture.height));
+    const canvas = document.createElement('canvas');
+    canvas.width = Math.round(picture.width * factor);
+    canvas.height = Math.round(picture.height * factor);
+    canvas.getContext('2d')!.drawImage(picture, 0, 0, canvas.width, canvas.height);
+    const blob = await new Promise<Blob>((done, failed) =>
+      canvas.toBlob((result) => (result ? done(result) : failed()), 'image/jpeg', 0.85),
+    );
+    return new File([blob], 'przepis.jpg', { type: 'image/jpeg' });
+  }
+
+  // Prepared when chosen: sharing must follow the tap on "send" without delay.
+  let attached: Promise<File | undefined> = Promise.resolve(undefined);
+  photo.addEventListener('change', () => {
+    const file = photo.files?.[0];
+    show('#bad-photo', false);
+    attached = file
+      ? clean(file).catch(() => {
+          photo.value = '';
+          show('#bad-photo', true);
+          return undefined;
+        })
+      : Promise.resolve(undefined);
+  });
+
+  // Opens the GitHub issue form with the fields filled in.
+  form.addEventListener('submit', (event) => {
+    event.preventDefault();
+    const recipe = values();
+    const options = JSON.parse(form.dataset.options!) as Record<string, string>;
+    const query = new URLSearchParams({
+      template: 'recipe.yml',
+      title: `[Recipe] ${recipe.name}`,
+      ...recipe,
+      category: options[recipe.category],
+    });
+    window.open(`https://github.com/gprzytula/przepisnik/issues/new?${query}`, '_blank', 'noopener');
+  });
+
+  document.querySelector('#share')!.addEventListener('click', async () => {
+    if (!form.reportValidity()) return;
+    const text = submissionText(values());
+    const file = await attached;
+
+    // Some apps drop the text when a photo comes with it, so it is copied too.
+    let copied = false;
+    try {
+      await navigator.clipboard.writeText(text);
+      copied = true;
+    } catch {}
+
+    const message: ShareData = { title: values().name, text };
+    if (file && navigator.canShare?.({ files: [file] })) message.files = [file];
+    if (navigator.share) {
+      try {
+        await navigator.share(message);
+      } catch (error) {
+        // Closing the share sheet is not a failure.
+        if ((error as Error).name === 'AbortError') return;
+      }
+    }
+    show('#copied', copied);
+  });
+
+  document.querySelector('#clear-form')!.addEventListener('click', () => {
+    if (!confirm(document.documentElement.dataset.lang === 'en' ? 'Clear the form?' : 'Wyczyścić formularz?')) return;
+    form.reset();
+    attached = Promise.resolve(undefined);
+    show('#copied', false);
+    try {
+      localStorage.removeItem(KEY);
+    } catch {}
+  });
+</script>

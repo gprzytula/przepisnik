@@ -3,8 +3,9 @@ import T from '../components/T.astro';
 import Layout from '../layouts/Layout.astro';
 import { calories } from '../lib/calories.ts';
 import { loadData } from '../lib/data.ts';
+import { gaps } from '../lib/gaps.ts';
 import { searchEntry } from '../lib/search.ts';
-import { iconSvg, recipeUrl, shoppingUrl } from '../lib/site.ts';
+import { addUrl, iconSvg, photoUrl, recipeUrl, shoppingUrl } from '../lib/site.ts';
 import type { Text } from '../lib/types.ts';
 
 const { recipes, catalog, labels } = loadData();
@@ -21,7 +22,9 @@ const used = (all: Record<string, Text>, ids: string[]) =>
 const categories = used(labels.categories, cards.map(({ entry }) => entry.category));
 const tags = used(labels.tags, cards.flatMap(({ entry }) => entry.tags));
 const equipment = used(labels.equipment, cards.flatMap(({ entry }) => entry.equipment));
-const ingredients = [...new Set(cards.flatMap(({ entry }) => entry.ingredients))].sort((a, b) =>
+const ingredients = [...new Set(cards.flatMap(({ entry }) => entry.ingredients))]
+  .filter((id) => !catalog[id].custom)
+  .sort((a, b) =>
   collator.compare(name(catalog[a].name), name(catalog[b].name)),
 );
 
@@ -144,7 +147,11 @@ const times = [15, 30, 60, 120];
       cards.map(({ recipe, entry, total, perServing }) => (
         <li data-entry={JSON.stringify(entry)}>
           <a class="card" href={recipeUrl(recipe.id)}>
-            <span class="icon" aria-hidden="true" set:html={iconSvg(recipe.icon)} />
+            {recipe.image ? (
+              <img class="photo" src={photoUrl(recipe.image)} alt="" />
+            ) : (
+              <span class="icon" aria-hidden="true" set:html={iconSvg(recipe.icon)} />
+            )}
             <span class="card-title">
               <T text={recipe.title} />
             </span>
@@ -157,6 +164,11 @@ const times = [15, 30, 60, 120];
                 </span>
               )
             )}
+            {gaps(recipe, catalog).length > 0 && (
+              <span class="gap">
+                <span aria-hidden="true">⚠</span> <T text={{ pl: 'do uzupełnienia', en: 'to fill in' }} />
+              </span>
+            )}
           </a>
         </li>
       ))
@@ -167,6 +179,8 @@ const times = [15, 30, 60, 120];
     <h2><T text={{ pl: 'Czas nieznany', en: 'Time unknown' }} /></h2>
     <ul class="cards"></ul>
   </section>
+
+  <a class="add-link" href={addUrl}>+ <T text={{ pl: 'Dodaj przepis', en: 'Add a recipe' }} /></a>
 </Layout>
 
 <script>

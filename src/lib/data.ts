@@ -2,6 +2,7 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { parse } from 'yaml';
 import { checkRecipes } from './checks.ts';
+import { photoProblem } from './photos.ts';
 import type { CatalogEntry, Labels, Recipe } from './types.ts';
 
 // Astro moves this module while building, so paths start at the project folder.
@@ -31,7 +32,14 @@ function load() {
     return { file, recipe: (content && { ...content, id }) as Recipe };
   });
 
+  const photos = new Map(
+    readdirSync(join(root, 'photos'))
+      .filter((name) => name !== 'README.md')
+      .map((name) => [name, photoProblem(name, readFileSync(join(root, 'photos', name)))]),
+  );
+
   const { errors, warnings } = checkRecipes({
+    photos,
     recipes: files,
     catalog,
     labels,
@@ -44,11 +52,21 @@ function load() {
   }
 
   for (const { file, recipe } of files) {
-    for (const note of recipe.review ?? []) console.log(`Review: ${file}: ${note}`);
+    for (const note of recipe.review ?? []) console.log(`Review: ${file}: ${note.en ?? note.pl}`);
   }
   console.log(`Loaded ${files.length} recipes`);
+  addTypedIngredients(files.map(({ recipe }) => recipe), catalog);
 
   return { recipes: files.map(({ recipe }) => recipe), catalog, labels };
+}
+
+/** Gives each typed line a catalog entry, so lists and search treat it like any other. */
+function addTypedIngredients(recipes: Recipe[], catalog: Record<string, CatalogEntry>) {
+  for (const item of recipes.flatMap((r) => r.parts).flatMap((part) => part.ingredients ?? [])) {
+    if (item.id !== undefined || !item.text) continue;
+    item.id = `typed:${item.text.pl ?? item.text.en}`;
+    catalog[item.id] = { name: item.text, kcal: 0, grams: {}, aisle: 'other', custom: true };
+  }
 }
 
 let cache: ReturnType<typeof load> | undefined;

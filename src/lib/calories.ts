@@ -24,12 +24,19 @@ export function calories(recipe: Recipe, catalog: Record<string, CatalogEntry>):
     const entry = catalog[id];
     // Optional ingredients are left out on purpose, so they are not "missing".
     if (optional) continue;
+    if (entry.custom) {
+      missing.add(id);
+      continue;
+    }
     if (qty === undefined || unit === undefined) {
       if (!entry.negligible) missing.add(id);
       continue;
     }
     total += (toGrams(qty, unit, entry) * entry.kcal) / 100;
   }
+
+  // With a line nobody can count, a number would be far too low to be useful.
+  if ([...missing].some((id) => catalog[id].custom)) return { missing: [...missing] };
 
   return {
     total,

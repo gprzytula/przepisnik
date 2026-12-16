@@ -57,4 +57,4 @@ steps:
   - phase: serve
     text: { pl: Podajemy i polewamy sosem do curry., en: Serve and pour the curry sauce over the top. }
 review:
-  - The amounts of rice and cutlets are not in the notebook.
+  - { pl: "W zeszycie nie ma ilości ryżu i kotletów.", en: "The amounts of rice and cutlets are not in the notebook." }

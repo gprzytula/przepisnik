@@ -4,8 +4,9 @@ import Layout from '../../layouts/Layout.astro';
 import { DEFAULT_FRYING, formatAmount, parseQty, recipeIngredients } from '../../lib/amounts.ts';
 import { calories } from '../../lib/calories.ts';
 import { loadData } from '../../lib/data.ts';
+import { gaps } from '../../lib/gaps.ts';
 import { formatMinutes, mealWord, recipeEquipment, recipeTime } from '../../lib/format.ts';
-import { homeUrl, iconSvg, recipeUrl, shoppingUrl } from '../../lib/site.ts';
+import { homeUrl, iconSvg, photoUrl, recipeUrl, shoppingUrl } from '../../lib/site.ts';
 import type { Qty, Recipe } from '../../lib/types.ts';
 
 export function getStaticPaths() {
@@ -36,7 +37,8 @@ const amount = (qty: Qty, unit: string) =>
     return { lang, range, number: formatAmount(range, unit, lang) };
   });
 
-const about = missing.length > 0;
+const about = total !== undefined && missing.length > 0;
+const todo = gaps(recipe, catalog);
 
 // What the "add to shopping list" buttons need to know.
 const listed = (other: Recipe) =>
@@ -54,7 +56,13 @@ const listed = (other: Recipe) =>
   </a>
 
   <article data-servings={servings}>
-    <span class="icon big" aria-hidden="true" set:html={iconSvg(recipe.icon)} />
+    {
+      recipe.image ? (
+        <img class="photo big" src={photoUrl(recipe.image)} alt="" />
+      ) : (
+        <span class="icon big" aria-hidden="true" set:html={iconSvg(recipe.icon)} />
+      )
+    }
     <h1><T text={recipe.title} /></h1>
 
     <div class="facts">
@@ -109,6 +117,21 @@ const listed = (other: Recipe) =>
       }
       {recipe.source && <p><T text={{ pl: 'źródło:', en: 'source:' }} /> {recipe.source}</p>}
     </div>
+
+    {
+      todo.length > 0 && (
+        <aside class="gaps">
+          <h2>
+            <span aria-hidden="true">⚠</span> <T text={{ pl: 'Do uzupełnienia', en: 'To fill in' }} />
+          </h2>
+          <ul>
+            {todo.map((gap) => (
+              <li><T text={gap} /></li>
+            ))}
+          </ul>
+        </aside>
+      )
+    }
 
     {
       servings !== undefined ? (
@@ -183,7 +206,7 @@ const listed = (other: Recipe) =>
                         </span>
                       ))
                     ) : (
-                      <T text={{ pl: 'do smaku', en: 'to taste' }} />
+                      !catalog[id].custom && <T text={{ pl: 'do smaku', en: 'to taste' }} />
                     )}
                   </span>
                 </li>

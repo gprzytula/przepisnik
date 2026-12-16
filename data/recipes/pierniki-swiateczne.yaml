@@ -1,0 +1,46 @@
+title: { pl: Pierniki świąteczne, en: Christmas gingerbread }
+category: dessert
+icon: gingerbread
+source: Ania Gotuje
+makes: { qty: 100, pl: pierników, en: biscuits }
+time:
+  active: 90
+  total: 690
+parts:
+  - ingredients:
+      - { id: wheat-flour, qty: 500, unit: g, note: { pl: ok. 3 szkl., en: about 3 cups } }
+      - { id: butter, qty: 150, unit: g }
+      - { id: sugar, qty: 150, unit: g }
+      - { id: honey, qty: 200, unit: g }
+      - { id: sour-cream, qty: 150, unit: g }
+      - { id: egg-yolk, qty: 4, unit: pcs }
+      - { id: baking-soda, qty: 2, unit: tsp }
+      - { id: cocoa, qty: 1, unit: tsp }
+  - name: { pl: Przyprawy, en: Spices }
+    ingredients:
+      - { id: cinnamon, qty: 1, unit: tbsp }
+      - { id: ginger-ground, qty: 1, unit: tsp }
+      - { id: cloves, qty: 1/2, unit: tsp }
+      - { id: nutmeg, qty: 1/2, unit: tsp }
+      - { id: black-pepper, qty: 1/2, unit: tsp }
+      - { id: coriander-ground, qty: 1/2, unit: tsp }
+steps:
+  - phase: cook
+    equipment: [pot]
+    text: { pl: "Masło, miód, kakao i przyprawy rozpuścić w rondelku. Ostudzić.", en: "Melt the butter, honey, cocoa and spices in a small pan. Let cool." }
+  - phase: prep
+    equipment: [bowl]
+    text: { pl: "Śmietanę wymieszać z sodą.", en: "Mix the sour cream with the baking soda." }
+  - phase: prep
+    equipment: [bowl]
+    text: { pl: "Mąkę wsypać do miski. Dodać żółtka, śmietanę i cukier, wlać rozpuszczone masło z miodem. Wymieszać wszystko łyżką.", en: "Put the flour in a bowl. Add the yolks, sour cream and sugar, and pour in the melted butter and honey. Mix everything with a spoon." }
+  - phase: rest
+    minutes: 600
+    text: { pl: "Przykryć folią i odłożyć do lodówki na min. 10 godzin.", en: "Cover with cling film and chill for at least 10 hours." }
+  - phase: prep
+    equipment: [board]
+    text: { pl: "Oprószyć stolnicę i ciasto mąką. Rozwałkować i wycinać pierniki.", en: "Flour the board and the dough. Roll out and cut out the biscuits." }
+  - phase: bake
+    equipment: [oven]
+    minutes: 12
+    text: { pl: "Piec na środkowej półce w 170°C przez 12 minut.", en: "Bake on the middle shelf at 170°C for 12 minutes." }

@@ -1,0 +1,33 @@
+title: { pl: Makaron z miso i masłem czosnkowym, en: Miso garlic butter noodles }
+category: main
+icon: noodles
+servings: 2
+time:
+  total: 20
+parts:
+  - ingredients:
+      - { id: spaghetti, qty: 220, unit: g }
+      - { id: garlic, qty: 5, unit: clove }
+      - { id: onion, qty: 1/2, unit: pcs }
+      - { id: butter, qty: 56, unit: g }
+      - { id: cucumber, qty: 1, unit: pcs, note: { pl: obok, en: on the side } }
+      - { id: parmesan, qty: 20, unit: g }
+      - { id: black-pepper, note: { pl: świeżo mielony, en: freshly ground } }
+      - { id: lemon, optional: true }
+      - { id: chilli-oil, optional: true }
+  - name: { pl: Sos, en: Sauce }
+    ingredients:
+      - { id: miso, qty: 3, unit: tbsp }
+      - { id: oyster-sauce, qty: 1, unit: tbsp }
+      - { id: stock-cube, qty: 1/2, unit: pcs, note: { pl: 1 łyżeczka, en: 1 tsp } }
+      - { id: mirin, qty: 1, unit: tbsp }
+steps:
+  - phase: cook
+    equipment: [pot]
+    text: { pl: "Ugotować makaron i zachować 1/2 szkl. wody z gotowania.", en: "Cook the spaghetti and keep 1/2 cup of the cooking water." }
+  - phase: cook
+    text: { pl: "Na maśle podsmażyć czosnek i cebulę.", en: "Soften the garlic and onion in the butter." }
+  - phase: cook
+    text: { pl: "Dodać sos i 1/2 szkl. wody z makaronu. Następnie dodać ugotowany makaron i wymieszać.", en: "Add the sauce and 1/2 cup of pasta water. Then add the cooked spaghetti and toss." }
+  - phase: serve
+    text: { pl: "Posypać parmezanem i świeżym pieprzem. Podać z ogórkiem.", en: "Top with Parmesan and fresh pepper. Serve with cucumber." }

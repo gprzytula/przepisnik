@@ -91,7 +91,7 @@ potato-starch:  { name: { pl: mąka ziemniaczana, en: potato starch }, kcal: 340
 corn-flour:     { name: { pl: mąka kukurydziana, en: corn flour }, kcal: 360, grams: { tbsp: 9 }, aisle: dry }
 baking-powder:  { name: { pl: proszek do pieczenia, en: baking powder }, kcal: 100, grams: { tbsp: 12, tsp: 4 }, aisle: dry, staple: true, negligible: true }
 yeast:          { name: { pl: świeże drożdże, en: fresh yeast }, kcal: 105, grams: { pack: 100 }, aisle: fridge }
-icing-sugar:    { name: { pl: cukier puder, en: icing sugar }, kcal: 400, grams: { cup: 130 }, aisle: dry, staple: true }
+icing-sugar:    { name: { pl: cukier puder, en: icing sugar }, kcal: 400, grams: { cup: 130, tbsp: 8 }, aisle: dry, staple: true }
 vanilla-sugar:  { name: { pl: cukier wanilinowy, en: vanilla sugar }, kcal: 390, grams: { pack: 16 }, aisle: dry }
 flavouring:     { name: { pl: aromat, en: flavouring }, kcal: 0, grams: {}, aisle: dry, negligible: true }
 rice-noodles:   { name: { pl: makaron ryżowy, en: rice noodles }, kcal: 360, grams: {}, aisle: asian }
@@ -127,3 +127,27 @@ pork-belly:     { name: { pl: boczek, en: pork belly }, kcal: 450, grams: {}, ai
 cheddar:        { name: { pl: ser cheddar, en: cheddar }, kcal: 400, grams: {}, aisle: fridge }
 cottage-cheese: { name: { pl: twaróg, en: curd cheese (twaróg) }, kcal: 130, grams: {}, aisle: fridge }
 margarine:      { name: { pl: margaryna, en: margarine }, kcal: 720, grams: { block: 250 }, aisle: fridge }
+
+# --- added with the third batch of notebook recipes ---
+miso:           { name: { pl: pasta miso, en: miso paste }, kcal: 200, grams: { tbsp: 18 }, aisle: asian }
+spaghetti:      { name: { pl: makaron spaghetti, en: spaghetti }, kcal: 355, grams: {}, aisle: dry, staple: true }
+parmesan:       { name: { pl: parmezan, en: Parmesan }, kcal: 400, grams: {}, aisle: fridge }
+egg-yolk:       { name: { pl: żółtko, en: egg yolk }, kcal: 322, grams: { pcs: 18 }, aisle: fridge }
+egg-white:      { name: { pl: białko, en: egg white }, kcal: 52, grams: { pcs: 35 }, aisle: fridge }
+sour-cream:     { name: { pl: śmietana 18%, en: sour cream 18% }, kcal: 185, grams: {}, aisle: fridge }
+banana:         { name: { pl: banan, en: banana }, kcal: 89, grams: { pcs: 120 }, aisle: vegetables }  # weight with peel not counted
+sponge-biscuits: { name: { pl: biszkopty, en: sponge biscuits }, kcal: 380, grams: {}, aisle: dry }
+jelly:          { name: { pl: galaretka, en: jelly powder }, kcal: 380, grams: { pack: 75 }, aisle: dry }
+gelatine:       { name: { pl: żelatyna, en: gelatine }, kcal: 340, grams: { tbsp: 9, tsp: 3 }, aisle: dry }
+nuts:           { name: { pl: orzechy, en: nuts }, kcal: 630, grams: {}, aisle: dry }
+walnuts:        { name: { pl: orzechy włoskie, en: walnuts }, kcal: 650, grams: {}, aisle: dry }
+breadcrumbs:    { name: { pl: bułka tarta, en: breadcrumbs }, kcal: 360, grams: { tbsp: 8 }, aisle: dry, staple: true, negligible: true }
+cocoa:          { name: { pl: kakao, en: cocoa }, kcal: 340, grams: { tbsp: 7, tsp: 2.5 }, aisle: dry, staple: true }
+baking-soda:    { name: { pl: soda oczyszczona, en: baking soda }, kcal: 0, grams: { tsp: 5 }, aisle: dry, staple: true, negligible: true }
+rum:            { name: { pl: rum, en: rum }, kcal: 230, grams: { ml: 0.95 }, aisle: other }
+lemon-zest:     { name: { pl: skórka z cytryny, en: lemon zest }, kcal: 47, grams: { tsp: 2 }, aisle: vegetables, negligible: true }
+lemon-juice:    { name: { pl: sok z cytryny, en: lemon juice }, kcal: 22, grams: { tbsp: 15 }, aisle: vegetables, negligible: true }
+gingerbread-spice: { name: { pl: przyprawa do piernika, en: gingerbread spice }, kcal: 300, grams: { tbsp: 7, tsp: 2.5 }, aisle: spices, negligible: true }
+cinnamon:       { name: { pl: cynamon, en: cinnamon }, kcal: 250, grams: { tbsp: 7, tsp: 2.5 }, aisle: spices, staple: true, negligible: true }
+cloves:         { name: { pl: goździki mielone, en: ground cloves }, kcal: 275, grams: { tsp: 2.1 }, aisle: spices, staple: true, negligible: true }
+coriander-ground: { name: { pl: kolendra mielona, en: ground coriander }, kcal: 300, grams: { tsp: 2 }, aisle: spices, staple: true, negligible: true }

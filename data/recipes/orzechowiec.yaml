@@ -1,0 +1,41 @@
+title: { pl: Orzechowiec, en: Walnut cake }
+category: dessert
+tags: [od-mamy]
+icon: cake
+source: { pl: Mama Ag, en: Mom Ag }
+time:
+  active: 30
+  total: 110
+parts:
+  - ingredients:
+      - { id: margarine, qty: 250, unit: g, note: { pl: Kasia, en: Kasia brand } }
+      - { id: sugar, qty: 250, unit: g }
+      - { id: egg-yolk, qty: 5, unit: pcs }
+      - { id: wheat-flour, qty: 250, unit: g }
+      - { id: baking-powder, qty: 1, unit: tsp }
+      - { id: lemon-zest, qty: 2, unit: tsp }
+      - { id: rum, qty: 20, unit: ml }
+      - { id: egg-white, qty: 5, unit: pcs }
+      - { id: walnuts, qty: 150, unit: g, note: { pl: zmielone, en: ground } }
+      - { id: breadcrumbs, note: { pl: do formy, en: for the tin } }
+  - name: { pl: Polewa, en: Icing }
+    ingredients:
+      - { id: icing-sugar, qty: 200, unit: g }
+      - { id: lemon-juice }
+steps:
+  - phase: prep
+    equipment: [bowl]
+    text: { pl: "Margarynę ubić z cukrem, potem kolejno dodawać żółtka.", en: "Cream the margarine with the sugar, then add the yolks one at a time." }
+  - phase: prep
+    equipment: [bowl]
+    text: { pl: "Mąkę i proszek przesiać do masy jajecznej, stale mieszając. Dodać skórkę z cytryny i rum, delikatnie wymieszać.", en: "Sift the flour and baking powder into the mixture, stirring all the time. Add the lemon zest and rum and mix gently." }
+  - phase: prep
+    equipment: [bowl]
+    text: { pl: "Ubić białka. Pianę i zmielone orzechy dodać do ciasta i wymieszać łyżką.", en: "Whisk the egg whites. Add them and the ground walnuts to the batter and fold in with a spoon." }
+  - phase: bake
+    equipment: [oven]
+    minutes: 80
+    text: { pl: "Przełożyć do keksówki natłuszczonej i posypanej bułką tartą. Piec ok. 80 minut w 180°C.", en: "Transfer to a greased loaf tin dusted with breadcrumbs. Bake for about 80 minutes at 180°C." }
+  - phase: serve
+    equipment: [bowl]
+    text: { pl: "Zrobić polewę z cukru pudru i soku z cytryny.", en: "Make an icing from the icing sugar and lemon juice." }

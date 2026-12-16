@@ -1,0 +1,26 @@
+title: { pl: Bananowiec, en: Banana jelly cake }
+category: dessert
+icon: cake
+time:
+  active: 30
+  total: 240
+parts:
+  - ingredients:
+      - { id: jelly, qty: 2, unit: pack, note: { pl: zielone, en: green } }
+      - { id: gelatine, qty: 3, unit: tbsp }
+      - { id: water, qty: 1.5, unit: cup }
+      - { id: sponge-biscuits, qty: 300, unit: g }
+      - { id: banana, qty: 1, unit: kg }
+      - { id: butter, qty: 100, unit: g }
+      - { id: icing-sugar, qty: 3, unit: tbsp }
+steps:
+  - phase: prep
+    equipment: [bowl]
+    text: { pl: "Obie galaretki rozpuścić z żelatyną w 1 i 1/2 szkl. wody. Odlać 3/4 szkl. galaretki i odstawić.", en: "Dissolve both jellies with the gelatine in 1 1/2 cups of water. Pour off 3/4 cup of the jelly and set it aside." }
+  - phase: prep
+    equipment: [bowl]
+    text: { pl: "Masło utrzeć z cukrem pudrem, dodać banany (kilka zostawić na wierzch) i zmiksować. Do masy wlać 3/4 szkl. galaretki.", en: "Cream the butter with the icing sugar, add the bananas (keep a few for the top) and blend. Pour 3/4 cup of the jelly into the mixture." }
+  - phase: prep
+    text: { pl: "W tortownicy 26 cm ułożyć biszkopty i delikatnie wylać masę.", en: "Line a 26 cm springform tin with the biscuits and gently pour in the mixture." }
+  - phase: rest
+    text: { pl: "Gdy stężeje, ułożyć plastry bananów i zalać pozostałą galaretką (można ją rozpuścić w 1/2 szkl. wody). Schłodzić w lodówce.", en: "Once set, arrange banana slices on top and cover with the rest of the jelly (it can be thinned with 1/2 cup of water). Chill in the fridge." }

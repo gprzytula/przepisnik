@@ -1,4 +1,4 @@
-import { recipeIngredients, scaleQty, toGrams, type Range } from './amounts.ts';
+import { recipeIngredients, scaleQty, toGrams, unitGrams, type Range } from './amounts.ts';
 import type { CatalogEntry, Ingredient, Recipe } from './types.ts';
 
 /*
@@ -69,6 +69,8 @@ function total(
   if (amounts.length === 0) return undefined;
   const same = amounts.every(({ unit }) => unit === amounts[0].unit);
   const unit = same ? amounts[0].unit : 'g';
+  // Without a weight different units can't be added, so only the name is listed.
+  if (!same && amounts.some((part) => unitGrams(part.unit, entry) === undefined)) return undefined;
   const range = { min: 0, max: 0 };
   for (const part of amounts) {
     const convert = (value: number) => (same ? value : toGrams(value, part.unit, entry));

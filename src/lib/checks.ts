@@ -88,6 +88,7 @@ export function checkRecipes({ recipes, catalog, labels, icons, photos = new Map
         typeof unit === 'string' &&
         Object.hasOwn(labels.units, unit) &&
         !WEIGHT_UNITS.has(unit) &&
+        entry.added === undefined &&
         entry.grams?.[unit] === undefined
       ) {
         error(`${field}.unit`, `"${id}" has no weight for unit "${unit}" in ingredients.yaml`);

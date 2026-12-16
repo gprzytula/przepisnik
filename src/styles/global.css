@@ -650,10 +650,27 @@ article h1 {
   flex: none;
 }
 
-.amounts {
+#new-item {
   display: grid;
-  grid-template-columns: 1fr 1.4fr;
   gap: 8px;
+  padding: 8px;
+  border: 2px dashed var(--ink);
+  border-radius: var(--radius);
+}
+
+.units {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.units > span,
+.units select {
+  grid-column: 1 / -1;
+}
+
+.units button {
+  padding: 4px;
 }
 
 .phases {
@@ -664,7 +681,7 @@ article h1 {
 
 .quick {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(4, 1fr);
   gap: 8px;
 }
 

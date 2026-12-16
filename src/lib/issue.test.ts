@@ -1,3 +1,6 @@
+import { parse } from 'yaml';
+import { calories } from './calories.ts';
+import { catalogWith, newEntries } from './newIngredients.ts';
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { loadData } from './data.ts';
@@ -62,4 +65,29 @@ test('only an existing icon is taken', () => {
 test('only pictures attached on GitHub are fetched', () => {
   assert.equal(photoLink('![a](https://example.com/a.jpg)'), undefined);
   assert.match(photoLink('<img src="https://github.com/user-attachments/assets/ab-12">')!, /ab-12$/);
+});
+
+test('an ingredient described in the form joins the catalog', () => {
+  // Its own small catalog: the real one grows through the app.
+  const small = { salt: { name: { pl: 'sól', en: 'salt' }, kcal: 0, grams: {}, aisle: 'spices' } };
+  const made = newEntries(
+    ['kalafior | cauliflower | warzywa | 25', 'sól | sea salt | spices | 0', 'bez nazwy |  | dry | 1'],
+    small, labels.aisles, 9,
+  );
+  assert.deepEqual(made, {
+    cauliflower: { name: { pl: 'kalafior', en: 'cauliflower' }, kcal: 25, grams: {}, aisle: 'vegetables', added: 9 },
+  });
+  const all = { ...small, ...made };
+  assert.deepEqual(ingredientLine('kalafior 2 szt.', all), { id: 'cauliflower', qty: 2, unit: 'pcs' });
+  // No weight for a piece, so there is no calorie number rather than a wrong one.
+  const recipe = { id: 'x', title: { pl: 'x' }, category: 'main', parts: [{ ingredients: [{ id: 'cauliflower', qty: 2, unit: 'pcs' }] }] };
+  assert.deepEqual(calories(recipe, all), { missing: ['cauliflower'] });
+  // Editing the issue writes the same entry again instead of a second one.
+  assert.deepEqual(Object.keys(newEntries(['kalafior | cauliflower | warzywa | 30'], all, labels.aisles, 9)), ['cauliflower']);
+  assert.deepEqual(newEntries(['kalafior | cauliflower | warzywa | 30'], all, labels.aisles, 10), {});
+
+  const file = catalogWith('# note\nsalt: { kcal: 0 }\n', made);
+  assert.equal(parse(file).cauliflower.name.en, 'cauliflower');
+  assert.ok(file.startsWith('# note\nsalt: { kcal: 0 }\n'));
+  assert.equal(catalogWith(file, made), file);
 });

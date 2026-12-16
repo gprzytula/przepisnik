@@ -3,15 +3,23 @@
 
 export const QTY = String.raw`\d+(?:\.\d+)?(?:\/\d+)?(?:-\d+(?:\.\d+)?(?:\/\d+)?)?`;
 
-const FRACTIONS: Record<string, number> = { '¼': 0.25, '½': 0.5, '¾': 0.75 };
+const FRACTIONS: Record<string, [number, number]> = {
+  '¼': [1, 4],
+  '⅓': [1, 3],
+  '½': [1, 2],
+  '⅔': [2, 3],
+  '¾': [3, 4],
+};
 
 /** "1,5", "½", "1 1/2" or "2 - 3" written the way a line is read; "" stays "". */
 export function tidyQty(typed: string): string | undefined {
   const qty = typed
     .trim()
     .replace(/,/g, '.')
-    .replace(/(\d*)\s*([¼½¾])/g, (_, whole, part) => (whole ? String(Number(whole) + FRACTIONS[part]) : `${FRACTIONS[part] * 4}/4`))
-    .replace('2/4', '1/2')
+    .replace(/(\d*)\s*([¼⅓½⅔¾])/g, (_, whole, part) => {
+      const [top, bottom] = FRACTIONS[part];
+      return whole ? String(Math.round((Number(whole) + top / bottom) * 100) / 100) : `${top}/${bottom}`;
+    })
     .replace(/(\d+)\s+(\d+)\/(\d+)/g, (_, whole, top, bottom) => String(Math.round((Number(whole) + top / bottom) * 100) / 100))
     .replace(/\s*[-–]\s*/, '-');
   return qty === '' || new RegExp(`^(?:${QTY})$`).test(qty) ? qty : undefined;

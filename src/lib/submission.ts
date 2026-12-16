@@ -3,6 +3,8 @@ export interface Submission {
   name: string;
   category: string;
   ingredients: string;
+  /** Descriptions of ingredients the catalog does not have. */
+  new_ingredients?: string;
   steps: string;
   servings: string;
   time: string;
@@ -13,18 +15,19 @@ export interface Submission {
 
 /** The message that is shared. Headings let a person or an assistant read it. */
 export function submissionText(recipe: Submission): string {
-  const fields: [string, string][] = [
+  const fields: [string, string | undefined][] = [
     ['Kategoria / Category', recipe.category],
     ['Porcje / Servings', recipe.servings],
     ['Czas w minutach / Time in minutes', recipe.time],
     ['Od kogo / From', recipe.source],
     ['Ikonka / Icon', recipe.icon],
     ['Składniki / Ingredients', recipe.ingredients],
+    ['Nowe składniki / New ingredients', recipe.new_ingredients],
     ['Przygotowanie / Steps', recipe.steps],
     ['Uwagi / Notes', recipe.notes],
   ];
   const filled = fields
-    .filter(([, value]) => value.trim())
+    .filter((field): field is [string, string] => Boolean(field[1]?.trim()))
     .map(([label, value]) => `${label}:\n${value.trim()}`);
   return [`Przepis / Recipe: ${recipe.name.trim()}`, ...filled].join('\n\n');
 }

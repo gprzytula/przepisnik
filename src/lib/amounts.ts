@@ -39,15 +39,18 @@ export function scaleQty(qty: Qty, factor: number): Range {
 export const servingsFactor = (recipe: Recipe & { servings: number }, wanted: number) =>
   wanted / recipe.servings;
 
+export const unitGrams = (unit: string, entry: CatalogEntry): number | undefined =>
+  unit === 'g' ? 1 : unit === 'kg' ? 1000 : entry.grams[unit];
+
 /** Weight of an amount, using the middle of a range. */
 export function toGrams(qty: Qty, unit: string, entry: CatalogEntry): number {
   const { min, max } = parseQty(qty);
-  const perUnit = unit === 'g' ? 1 : unit === 'kg' ? 1000 : entry.grams[unit];
+  const perUnit = unitGrams(unit, entry);
   if (perUnit === undefined) throw new Error(`${entry.name.en}: no weight for unit "${unit}"`);
   return ((min + max) / 2) * perUnit;
 }
 
-// Shown as decimals. Everything else (spoons, cups, pieces...) uses quarters.
+// Shown as decimals. Everything else (spoons, cups, pieces...) uses quarters and thirds.
 const DECIMAL_UNITS = new Set(['g', 'kg', 'ml']);
 const QUARTERS = ['', '¼', '½', '¾'];
 
@@ -56,6 +59,10 @@ function formatNumber(value: number, unit: string, lang: keyof Text): string {
     const rounded = value >= 10 ? Math.round(value) : Math.round(value * 100) / 100;
     return lang === 'pl' ? String(rounded).replace('.', ',') : String(rounded);
   }
+  // Only a true third is shown as one, also when stored as 1.33.
+  const rest = value % 1;
+  if (Math.abs(rest - 1 / 3) < 0.02) return `${Math.floor(value) || ''}⅓`;
+  if (Math.abs(rest - 2 / 3) < 0.02) return `${Math.floor(value) || ''}⅔`;
   // Never round a real amount down to nothing.
   const quarters = value > 0 ? Math.max(1, Math.round(value * 4)) : 0;
   const whole = Math.floor(quarters / 4);

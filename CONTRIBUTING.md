@@ -11,6 +11,7 @@ and no photos that show them.
 
 Otwórz [nowy przepis](https://github.com/gprzytula/przepisnik/issues/new?template=recipe.yml),
 wypełnij pola i wyślij. Wystarczy nazwa, kategoria i składniki.
+Składnik spoza katalogu można w aplikacji opisać (angielska nazwa, dział, kalorie) i zostanie do niego dodany.
 
 Możesz też powiedzieć swojemu asystentowi AI: „Dodaj mój przepis do
 github.com/gprzytula/przepisnik, zgodnie z CONTRIBUTING.md”.
@@ -19,6 +20,7 @@ github.com/gprzytula/przepisnik, zgodnie z CONTRIBUTING.md”.
 
 Open a [new recipe](https://github.com/gprzytula/przepisnik/issues/new?template=recipe.yml),
 fill it in and submit. Name, category and ingredients are enough.
+In the app an ingredient missing from the catalogue can be described (Polish name, shop section, calories) and is then added to it.
 
 ## Instructions for AI agents
 

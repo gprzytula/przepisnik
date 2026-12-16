@@ -32,6 +32,13 @@ body:
     validations:
       required: true
   - type: textarea
+    id: new_ingredients
+    attributes:
+      label: Nowe składniki / New ingredients
+      description: |
+        Tylko te, których nie ma w katalogu; aplikacja wypełnia to sama. Only those not in the catalogue; the app fills this in.
+        nazwa | English name | dział / shop section | kcal w 100 g / per 100 g
+  - type: textarea
     id: steps
     attributes:
       label: Przygotowanie / Steps

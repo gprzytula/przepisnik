@@ -107,7 +107,7 @@ There are four screens. The PL/EN switch is in the header of each.
 
 - Steps come after the ingredients, each on the background color of its phase with the phase name. No steps: the section is hidden.
 - Changing servings scales all amounts. The meal count is servings / 2 and is shown only for main dishes. Without `servings`, scale with ×½, ×1, ×2 instead.
-- Show amounts as fractions (¼, ½, ¾) for spoons, cups and pieces. Ranges scale at both ends.
+- Show amounts as fractions (¼, ⅓, ½, ⅔, ¾) for spoons, cups and pieces. Ranges scale at both ends.
 - Amounts come after the ingredient name ("cebula: 4 szt."), which avoids Polish grammar cases.
 
 **3. Shopping list** (`/shopping/`)
@@ -121,7 +121,8 @@ There are four screens. The PL/EN switch is in the header of each.
 
 **4. Add a recipe** (`/add/`), for family and friends
 
-- Ingredients are added one at a time: name (suggested from the catalog), amount (typed, or tapped: ¼ ½ ¾ 1 2 3) and unit. Steps too: phase, then text. Lines can be edited and removed, and steps moved up.
+- Ingredients are added one at a time: name (suggested from the catalog), amount (typed, or tapped: ¼ ⅓ ½ ¾ 1 2 3) and unit (teaspoon, tablespoon and pieces have a button each, the rest are in a drop-down; the last one stays chosen for the next ingredient). Steps too: phase, then text. Lines can be edited and removed, and steps moved up.
+- A name the catalog does not have can be described: its name in the other language, shop section and, if known, kcal per 100 g. The issue then adds it to `data/ingredients.yaml` (marked `added: <issue>`). Such an entry has no weights, so amounts in spoons or pieces are shown and listed but give no calories until the owner adds `grams`. A name already in the catalog is never changed this way.
 - Each is kept and sent as one line of text: `mąka pszenna 3/4 szkl.`, `[smażenie] Smażyć z obu stron.` The GitHub page shows the same lines.
 - "Add through GitHub" opens the filled-in issue form; a photo is attached there. Without an account, the form sends the recipe (and photo) through the phone's share sheet.
 - `.github/workflows/add-recipe.yml` turns an issue from an account in `.github/recipe-authors.txt` into a recipe, tests and builds it, commits it and publishes. No review. Editing the issue rewrites the recipe.

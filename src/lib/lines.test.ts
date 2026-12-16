@@ -10,6 +10,9 @@ test('amounts are tidied', () => {
   assert.equal(tidyQty('1,5'), '1.5');
   assert.equal(tidyQty('½'), '1/2');
   assert.equal(tidyQty('¾'), '3/4');
+  assert.equal(tidyQty('⅓'), '1/3');
+  assert.equal(tidyQty('⅔'), '2/3');
+  assert.equal(tidyQty('1⅓'), '1.33');
   assert.equal(tidyQty('1½'), '1.5');
   assert.equal(tidyQty('1 1/2'), '1.5');
   assert.equal(tidyQty('2 - 3'), '2-3');

@@ -53,7 +53,8 @@ export interface Recipe {
 
 export interface CatalogEntry {
   name: Text;
-  kcal: number;
+  /** Per 100 g. Only an ingredient added in the form may lack it. */
+  kcal?: number;
   grams: Record<string, number>;
   aisle: string;
   staple?: boolean;
@@ -61,6 +62,8 @@ export interface CatalogEntry {
   shop?: boolean;
   /** Made from a typed line: calories and weights are unknown. */
   custom?: boolean;
+  /** The issue that added it through the form: calories and weights may be unknown. */
+  added?: number;
 }
 
 export interface Labels {

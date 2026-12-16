@@ -3,11 +3,19 @@ import { execFileSync } from 'node:child_process';
 import { existsSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { parse, stringify } from 'yaml';
 import { loadData } from '../src/lib/data.ts';
+import { catalogWith, newEntries } from '../src/lib/newIngredients.ts';
 import { issueFields, photoLink, recipeFromIssue, slug } from '../src/lib/issue.ts';
 
 const { issue } = JSON.parse(readFileSync(process.env.GITHUB_EVENT_PATH!, 'utf8'));
 const { catalog, labels } = loadData();
 const icons = new Set(readdirSync('icons').map((file) => file.replace(/\.svg$/, '')));
+const added = newEntries(
+  (issueFields(issue.body).new_ingredients ?? '').split('\n').filter(Boolean).slice(0, 30),
+  catalog,
+  labels.aisles,
+  issue.number,
+);
+Object.assign(catalog, added);
 const recipe = recipeFromIssue(issue.body, issue.number, catalog, labels.categories, icons, labels.phases);
 
 // Editing the issue rewrites the recipe it made before.
@@ -35,6 +43,13 @@ if (link) {
   }
 }
 
+// Only what the recipe really uses goes into the catalog.
+const used = new Set(recipe.parts.flatMap((part) => part.ingredients ?? []).map((item) => item.id));
+const entries = Object.fromEntries(Object.entries(added).filter(([key]) => used.has(key)));
+if (Object.keys(entries).length > 0) {
+  const file = 'data/ingredients.yaml';
+  writeFileSync(file, catalogWith(readFileSync(file, 'utf8'), entries));
+}
 writeFileSync(`data/recipes/${id}.yaml`, stringify(recipe, { lineWidth: 0 }));
 writeFileSync(
   process.env.COMMENT_FILE!,

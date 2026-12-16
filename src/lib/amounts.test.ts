@@ -60,6 +60,14 @@ test('shows spoons, cups and pieces as quarters', () => {
   assert.equal(show(1, 1 / 12), '¼');
 });
 
+test('shows thirds', () => {
+  const show = (qty: string | number, factor = 1) => formatAmount(scaleQty(qty, factor), 'tsp', 'pl');
+  assert.equal(show('1/3'), '⅓');
+  assert.equal(show('1/3', 2), '⅔');
+  assert.equal(show(1.33), '1⅓');
+  assert.equal(show('1/3', 3), '1');
+});
+
 test('shows weights as decimals, with a comma in Polish', () => {
   assert.equal(formatAmount(parseQty(3.5), 'kg', 'pl'), '3,5');
   assert.equal(formatAmount(parseQty(3.5), 'kg', 'en'), '3.5');

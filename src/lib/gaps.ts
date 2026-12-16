@@ -10,10 +10,14 @@ export function gaps(recipe: Recipe, catalog: Record<string, CatalogEntry>): Tex
     found.push({ pl: 'liczba porcji', en: 'number of servings' });
   }
   for (const id of calories(recipe, catalog).missing) {
-    const { name, custom } = catalog[id];
+    const { name, custom, added } = catalog[id];
     const { pl, en } = name;
     if (custom) {
       found.push({ pl: `kalorie: „${pl ?? en}” nie ma w katalogu`, en: `calories: "${en ?? pl}" is not in the catalog` });
+      continue;
+    }
+    if (added !== undefined) {
+      found.push({ pl: `kalorie: brak danych dla „${pl ?? en}”`, en: `calories: no data for "${en ?? pl}"` });
       continue;
     }
     found.push({ pl: `ilość: ${pl ?? en}`, en: `amount: ${en ?? pl}` });

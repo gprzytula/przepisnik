@@ -36,6 +36,9 @@ export const normalize = (text: string) =>
     .replace(/\p{Diacritic}/gu, '')
     .replace(/ł/g, 'l');
 
+export const slug = (name: string) =>
+  normalize(name).replace(/[^a-z0-9]+/g, '-').slice(0, 50).replace(/^-|-$/g, '');
+
 /** True if every word of the query is somewhere in the normalized text. */
 export const matchesQuery = (text: string, query: string) =>
   normalize(query)

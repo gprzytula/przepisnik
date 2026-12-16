@@ -1,4 +1,4 @@
-import { recipeIngredients, toGrams } from './amounts.ts';
+import { recipeIngredients, toGrams, unitGrams } from './amounts.ts';
 import type { CatalogEntry, Recipe } from './types.ts';
 
 export interface Calories {
@@ -20,11 +20,14 @@ export function calories(recipe: Recipe, catalog: Record<string, CatalogEntry>):
 
   let total = 0;
   const missing = new Set<string>();
+  // An amount that cannot be turned into calories at all.
+  let unknown = false;
   for (const { id, qty, unit, optional } of recipeIngredients(recipe)) {
     const entry = catalog[id];
     // Optional ingredients are left out on purpose, so they are not "missing".
     if (optional) continue;
     if (entry.custom) {
+      unknown = true;
       missing.add(id);
       continue;
     }
@@ -32,11 +35,16 @@ export function calories(recipe: Recipe, catalog: Record<string, CatalogEntry>):
       if (!entry.negligible) missing.add(id);
       continue;
     }
+    if (entry.kcal === undefined || unitGrams(unit, entry) === undefined) {
+      unknown = true;
+      missing.add(id);
+      continue;
+    }
     total += (toGrams(qty, unit, entry) * entry.kcal) / 100;
   }
 
   // With a line nobody can count, a number would be far too low to be useful.
-  if ([...missing].some((id) => catalog[id].custom)) return { missing: [...missing] };
+  if (unknown) return { missing: [...missing] };
 
   return {
     total,

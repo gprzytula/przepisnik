@@ -1,8 +1,10 @@
 // Turns the text of a "recipe" GitHub issue into recipe data. The text is typed by
 // a person and is only ever read as data.
 import { QTY, stepParts, tidyQty } from './lines.ts';
-import { normalize } from './search.ts';
+import { normalize, slug } from './search.ts';
 import type { CatalogEntry, Ingredient, Recipe, Text } from './types.ts';
+
+export { slug };
 
 const HEADINGS = {
   name: 'Nazwa / Name',
@@ -14,6 +16,9 @@ const HEADINGS = {
   source: 'Od kogo lub skąd / From whom or where',
   icon: 'Ikonka / Icon',
   photo: 'Zdjęcie / Photo',
+  new_ingredients: 'Nowe składniki / New ingredients',
+  // Read so that it does not run into the answer before it.
+  notes: 'Uwagi / Notes',
 };
 
 type Field = keyof typeof HEADINGS;
@@ -60,7 +65,7 @@ const UNITS: Record<string, string> = {
  */
 export function ingredientLine(line: string, catalog: Record<string, CatalogEntry>): Ingredient {
   const typed = line.replace(/^\s*[-*•]\s*/, '').trim().slice(0, 200);
-  const tidy = typed.replace(/(\d),(\d)/g, '$1.$2').replace(/\d*\s*[½¼¾]/g, (part) => ` ${tidyQty(part)}`).trim();
+  const tidy = typed.replace(/(\d),(\d)/g, '$1.$2').replace(/\d*\s*[¼⅓½⅔¾]/g, (part) => ` ${tidyQty(part)}`).trim();
   const amount = new RegExp(`(?:^|\\s)(${QTY})\\s*(small jar|[^\\d\\s]+)?(?=\\s|$)`).exec(tidy);
   const unit = amount?.[2] ? UNITS[normalize(amount[2])] : undefined;
   // A number without a known unit means pieces: "2 jajka", "marchew 1".
@@ -84,7 +89,8 @@ export function ingredientLine(line: string, catalog: Record<string, CatalogEntr
   if (!id) return asTyped;
   if (!amount) return { id };
 
-  const weighed = used === 'g' || used === 'kg' || catalog[id].grams[used] !== undefined;
+  // An ingredient added in the form has no weights yet; its amount is still kept.
+  const weighed = used === 'g' || used === 'kg' || catalog[id].grams[used] !== undefined || catalog[id].added !== undefined;
   if (!weighed) return asTyped;
   const qty = /^\d+(\.\d+)?$/.test(amount[1]) ? Number(amount[1]) : amount[1];
   return { id, qty, unit: used };
@@ -109,9 +115,6 @@ function minutesOf(text: string): number | undefined {
 }
 
 const lines = (text = '') => text.split('\n').map((line) => line.trim()).filter(Boolean).slice(0, 60);
-
-export const slug = (name: string) =>
-  normalize(name).replace(/[^a-z0-9]+/g, '-').slice(0, 50).replace(/^-|-$/g, '');
 
 /** The GitHub address of a picture attached to the issue, if there is one. */
 export const photoLink = (text = '') =>

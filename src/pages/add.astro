@@ -10,11 +10,16 @@ const options = Object.fromEntries(
   Object.entries(labels.categories).map(([id, { pl }]) => [id, id === 'main' ? 'danie' : pl]),
 );
 // What the lists of ingredients and steps need, in both languages.
+// The units used most get a button each; the rest are in a drop-down.
+const quickUnits = ['tsp', 'tbsp', 'pcs'].map((id) => labels.units[id]);
 const words = {
-  names: Object.values(catalog).map((entry) => entry.name),
+  // Lines typed as they were are not catalog names.
+  names: Object.values(catalog).filter((entry) => !entry.custom).map((entry) => entry.name),
   units: Object.entries(labels.units).filter(([id]) => id !== 'large').map(([, unit]) => unit),
+  quickUnits: quickUnits.map((unit) => unit.pl),
   phases: Object.values(labels.phases),
 };
+const aisles = Object.entries(labels.aisles);
 ---
 
 <Layout title={{ pl: 'Dodaj przepis', en: 'Add a recipe' }}>
@@ -33,7 +38,12 @@ const words = {
     />
   </p>
 
-  <form id="add" data-options={JSON.stringify(options)} data-words={JSON.stringify(words)}>
+  <form
+    id="add"
+    data-options={JSON.stringify(options)}
+    data-words={JSON.stringify(words)}
+    data-aisles={JSON.stringify(aisles)}
+  >
     <label>
       <T text={{ pl: 'Nazwa', en: 'Name' }} />
       <input name="name" required autocomplete="off" />
@@ -59,23 +69,51 @@ const words = {
         <input id="item-name" list="known" autocomplete="off" enterkeyhint="done" />
       </label>
       <datalist id="known"></datalist>
-      <div class="amounts">
+      <div id="new-item" hidden>
+        <p class="note">
+          <T
+            text={{
+              pl: 'Nie ma tego w katalogu. Dopisz angielską nazwę, żeby go dodać (niekoniecznie).',
+              en: 'Not in the catalogue yet. Add the Polish name to save it there (optional).',
+            }}
+          />
+        </p>
         <label>
-          <T text={{ pl: 'Ilość', en: 'Amount' }} />
-          <input id="item-qty" inputmode="decimal" autocomplete="off" enterkeyhint="done" />
+          <T text={{ pl: 'Po angielsku', en: 'In Polish' }} />
+          <input id="new-other" autocomplete="off" enterkeyhint="done" maxlength="60" />
         </label>
         <label>
-          <T text={{ pl: 'Miara', en: 'Unit' }} />
-          <select id="item-unit"></select>
+          <T text={{ pl: 'Dział w sklepie', en: 'Shop section' }} />
+          <select id="new-aisle"></select>
+        </label>
+        <label>
+          <T text={{ pl: 'Kalorie w 100 g (jeśli znasz)', en: 'kcal per 100 g (if you know)' }} />
+          <input id="new-kcal" inputmode="numeric" autocomplete="off" enterkeyhint="done" />
         </label>
       </div>
+      <label>
+        <T text={{ pl: 'Ilość', en: 'Amount' }} />
+        <input id="item-qty" inputmode="decimal" autocomplete="off" enterkeyhint="done" />
+      </label>
       <div class="quick">
-        {['¼', '½', '¾', '1', '2', '3'].map((n) => <button type="button" data-qty={n}>{n}</button>)}
+        {['¼', '⅓', '½', '¾', '1', '2', '3'].map((n) => <button type="button" data-qty={n}>{n}</button>)}
+      </div>
+      <div class="units" role="group" aria-labelledby="unit-title">
+        <span id="unit-title"><T text={{ pl: 'Miara', en: 'Unit' }} /></span>
+        {
+          quickUnits.map((unit) => (
+            <button type="button" data-unit={unit.pl} aria-pressed="false">
+              <T text={unit} />
+            </button>
+          ))
+        }
+        <select id="item-unit" aria-labelledby="unit-title"></select>
       </div>
       <p class="note error" role="alert" hidden></p>
       <button type="button" class="add-item"><T text={{ pl: '+ Dodaj składnik', en: '+ Add ingredient' }} /></button>
     </fieldset>
     <input type="hidden" name="ingredients" />
+    <input type="hidden" name="new_ingredients" />
 
     <fieldset class="builder" id="step-builder">
       <legend><T text={{ pl: 'Przygotowanie', en: 'Steps' }} /></legend>
@@ -156,6 +194,8 @@ const words = {
 </Layout>
 
 <script>
+  import { newParts, newText } from '../lib/newIngredients.ts';
+  import { normalize } from '../lib/search.ts';
   import { ingredientParts, ingredientText, stepParts, stepText, tidyQty } from '../lib/lines.ts';
   import { submissionText } from '../lib/submission.ts';
   import type { Submission } from '../lib/submission.ts';
@@ -167,7 +207,7 @@ const words = {
   };
   const values = () => {
     const data = new FormData(form);
-    const names = ['name', 'category', 'ingredients', 'steps', 'servings', 'time', 'source', 'icon', 'notes'];
+    const names = ['name', 'category', 'ingredients', 'new_ingredients', 'steps', 'servings', 'time', 'source', 'icon', 'notes'];
     return Object.fromEntries(names.map((name) => [name, String(data.get(name) ?? '')])) as unknown as Submission;
   };
 
@@ -186,7 +226,13 @@ const words = {
     pl: string;
     en: string;
   }
-  const words = JSON.parse(form.dataset.words!) as { names: Word[]; units: Word[]; phases: Word[] };
+  const words = JSON.parse(form.dataset.words!) as {
+    names: Word[];
+    units: Word[];
+    /** The Polish words of the units that have a button. */
+    quickUnits: string[];
+    phases: Word[];
+  };
   const language = () => (document.documentElement.dataset.lang === 'en' ? 'en' : 'pl');
   const say = (pl: string, en: string) => (language() === 'en' ? en : pl);
   const element = <E extends HTMLElement = HTMLElement>(selector: string) => form.querySelector<E>(selector)!;
@@ -202,6 +248,53 @@ const words = {
   const stepInput = element<HTMLTextAreaElement>('#step-text');
   const phaseInputs = [...form.querySelectorAll<HTMLInputElement>('[data-phase]')];
   const unitWords = words.units.flatMap((unit) => [unit.pl, unit.en]);
+
+  // The chosen unit, by its Polish word; "" is none. It stays for the next ingredient.
+  let unit = '';
+  const unitButtons = [...form.querySelectorAll<HTMLButtonElement>('[data-unit]')];
+  const findUnit = (word: string) => words.units.find((known) => known.pl === word || known.en === word);
+  const setUnit = (next: string) => {
+    unit = next;
+    for (const button of unitButtons) button.setAttribute('aria-pressed', String(button.dataset.unit === unit));
+    itemUnit.value = words.quickUnits.includes(unit) ? '' : unit;
+  };
+  for (const button of unitButtons) {
+    // A second tap takes the unit off again.
+    button.addEventListener('click', () => setUnit(unit === button.dataset.unit ? '' : button.dataset.unit!));
+  }
+  itemUnit.addEventListener('change', () => setUnit(itemUnit.value));
+
+  // Something the catalog does not have can be described, so it is added to it.
+  const newOther = element<HTMLInputElement>('#new-other');
+  const newAisle = element<HTMLSelectElement>('#new-aisle');
+  const newKcal = element<HTMLInputElement>('#new-kcal');
+  const newStore = form.elements.namedItem('new_ingredients') as HTMLInputElement;
+  const aisles = JSON.parse(form.dataset.aisles!) as [string, Word][];
+  const catalogNames = new Set(words.names.flatMap((word) => [normalize(word.pl), normalize(word.en)]));
+  const described = () => newStore.value.split('\n').filter(Boolean).map(newParts);
+  const isNamed = (item: { pl: string; en: string }, name: string) =>
+    [item.pl, item.en].some((known) => normalize(known) === normalize(name));
+  function offerNew() {
+    const name = itemName.value.trim();
+    element('#new-item').hidden = !name || catalogNames.has(normalize(name));
+    const known = described().find((item) => isNamed(item, name));
+    newOther.value = known ? (language() === 'en' ? known.pl : known.en) : '';
+    newAisle.value = known?.aisle ?? 'other';
+    newKcal.value = known?.kcal ?? '';
+  }
+  /** Keeps the description of the ingredient being added, if it was given. */
+  function keepNew(name: string) {
+    if (element('#new-item').hidden) return;
+    const other = newOther.value.trim();
+    const rest = described().filter((item) => !isNamed(item, name));
+    if (other) {
+      const [pl, en] = language() === 'en' ? [other, name] : [name, other];
+      rest.push({ pl, en, aisle: newAisle.value, kcal: newKcal.value });
+    }
+    newStore.value = rest.map(newText).join('\n');
+  }
+  // Only when the name is left or finished, so typing does not move the form about.
+  itemName.addEventListener('change', offerNew);
 
   interface Builder {
     id: string;
@@ -319,13 +412,16 @@ const words = {
         complain(say('Ilość to liczba, np. 2, 1/2 albo 3-4.', 'The amount is a number, e.g. 2, 1/2 or 3-4.'));
         return null;
       }
-      return ingredientText(name, qty, itemUnit.value);
+      keepNew(name);
+      return ingredientText(name, qty, findUnit(unit)?.[language()] ?? '');
     },
     fill(line) {
       const part = ingredientParts(line, unitWords);
       itemName.value = part.name;
       itemQty.value = part.qty;
-      itemUnit.selectedIndex = words.units.findIndex((word) => word.pl === part.unit || word.en === part.unit) + 1;
+      // Emptying the fields keeps the unit: the next ingredient often has the same one.
+      if (line) setUnit(findUnit(part.unit)?.pl ?? '');
+      offerNew();
       complain('');
       if (line) itemName.focus();
     },
@@ -362,12 +458,16 @@ const words = {
   // Filled by the script, so the drop-downs speak the chosen language.
   function translate() {
     const lang = language();
-    const chosen = itemUnit.selectedIndex;
     itemUnit.replaceChildren(
-      new Option(say('— (do smaku)', '— (to taste)'), ''),
-      ...words.units.map((unit) => new Option(unit[lang])),
+      new Option(say('inna…', 'other…'), ''),
+      ...words.units
+        .filter((word) => !words.quickUnits.includes(word.pl))
+        .map((word) => new Option(word[lang], word.pl)),
     );
-    itemUnit.selectedIndex = Math.max(0, chosen);
+    setUnit(unit);
+    const section = newAisle.value || 'other';
+    newAisle.replaceChildren(...aisles.map(([id, word]) => new Option(word[lang], id)));
+    newAisle.value = section;
     element('#known').replaceChildren(...words.names.map((word) => new Option(word[lang])));
     ingredients.draw();
     steps.draw();
@@ -381,12 +481,20 @@ const words = {
     });
   }
   // Enter adds the ingredient instead of sending the whole form.
-  for (const input of [itemName, itemQty]) {
+  for (const input of [itemName, itemQty, newOther, newKcal]) {
     input.addEventListener('keydown', (event) => {
       if (event.key !== 'Enter') return;
       event.preventDefault();
       if (ingredients.commit()) itemName.focus();
     });
+  }
+
+  /** What goes out: descriptions of removed ingredients are left behind. */
+  function sent(): Submission {
+    const recipe = values();
+    const used = ingredients.lines().map((line) => ingredientParts(line, unitWords).name);
+    const kept = described().filter((item) => used.some((name) => isNamed(item, name)));
+    return { ...recipe, new_ingredients: kept.map(newText).join('\n') };
   }
 
   /** Adds anything typed but not yet added, then checks there is something to send. */
@@ -431,7 +539,7 @@ const words = {
   form.addEventListener('submit', (event) => {
     event.preventDefault();
     if (!ready()) return;
-    const recipe = values();
+    const recipe = sent();
     const options = JSON.parse(form.dataset.options!) as Record<string, string>;
     const query = new URLSearchParams({
       template: 'recipe.yml',
@@ -444,7 +552,7 @@ const words = {
 
   document.querySelector('#share')!.addEventListener('click', async () => {
     if (!ready()) return;
-    const text = submissionText(values());
+    const text = submissionText(sent());
     const file = await attached;
 
     // Some apps drop the text when a photo comes with it, so it is copied too.
@@ -471,8 +579,9 @@ const words = {
     if (!confirm(document.documentElement.dataset.lang === 'en' ? 'Clear the form?' : 'Wyczyścić formularz?')) return;
     form.reset();
     // A reset does not empty hidden fields.
-    for (const name of ['ingredients', 'steps']) (form.elements.namedItem(name) as HTMLInputElement).value = '';
+    for (const name of ['ingredients', 'new_ingredients', 'steps']) (form.elements.namedItem(name) as HTMLInputElement).value = '';
     ingredients.reset();
+    setUnit('');
     steps.reset();
     attached = Promise.resolve(undefined);
     show('#copied', false);

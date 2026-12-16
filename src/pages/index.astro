@@ -181,6 +181,32 @@ const times = [15, 30, 60, 120];
   </section>
 
   <a class="add-link" href={addUrl}>+ <T text={{ pl: 'Dodaj przepis', en: 'Add a recipe' }} /></a>
+
+  <p id="saved" class="note" role="status" hidden>
+    <span data-state="saving">
+      <T text={{ pl: 'Zapisuję na telefonie…', en: 'Saving for offline use…' }} />
+    </span>
+    <span data-state="ok">
+      <T text={{ pl: '✓ Zapisane, działa bez internetu.', en: '✓ Saved, works offline.' }} />
+    </span>
+    <span data-state="failed">
+      <T
+        text={{
+          pl: '⚠ Nie zapisano na telefonie. Bez internetu może nie działać.',
+          en: '⚠ Not saved on this phone. It may not work without internet.',
+        }}
+      />
+    </span>
+    <span data-state="unsupported">
+      <T
+        text={{
+          pl: '⚠ Ta przeglądarka nie zapisuje aplikacji. Otwórz ją w Chrome.',
+          en: '⚠ This browser cannot save the app. Open it in Chrome.',
+        }}
+      />
+    </span>
+    <small></small>
+  </p>
 </Layout>
 
 <script>

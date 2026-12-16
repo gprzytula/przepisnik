@@ -38,9 +38,17 @@ self.addEventListener('activate', (event) => {
   );
 });
 
-// The page asks for this when "refresh" is tapped.
+// The page asks to update when "refresh" is tapped, and how much is saved.
 self.addEventListener('message', (event) => {
   if (event.data === 'update') self.skipWaiting();
+  if (event.data !== 'status') return;
+  event.waitUntil(
+    (async () => {
+      const cache = await caches.open(CACHE);
+      const found = await Promise.all([...keys.values()].map((key) => cache.match(key)));
+      event.ports[0].postMessage({ saved: found.filter(Boolean).length, total: keys.size });
+    })(),
+  );
 });
 
 self.addEventListener('fetch', (event) => {

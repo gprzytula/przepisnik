@@ -159,7 +159,7 @@ Expected results with the current data, to use as tests:
 
 ## Updates and security
 
-- A push rebuilds the site. The phone checks for a new version when the app is opened online, downloads changed files and shows "New recipes available, refresh". Without internet the saved version keeps working.
+- A push rebuilds the site. The phone checks for a new version when the app is opened online, downloads changed files and shows "New recipes available, refresh". Without internet the saved version keeps working. The home page says whether the app is saved on the phone, and shows a warning if saving failed.
 - The app asks for no phone permissions and runs in the browser's sandbox.
 - Two-factor login on GitHub, few libraries with locked versions, no third-party scripts.
 - The repo is public. Photos must have location data removed **before** they are committed, because git history keeps the original. Notebook photos stay out of the repo. The build refuses a photo with metadata, but only the script keeps one out of git history.

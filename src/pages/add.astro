@@ -385,7 +385,6 @@ const words = {
     input.addEventListener('keydown', (event) => {
       if (event.key !== 'Enter') return;
       event.preventDefault();
-    if (!ready()) return;
       if (ingredients.commit()) itemName.focus();
     });
   }
@@ -431,6 +430,7 @@ const words = {
   // Opens the GitHub issue form with the fields filled in.
   form.addEventListener('submit', (event) => {
     event.preventDefault();
+    if (!ready()) return;
     const recipe = values();
     const options = JSON.parse(form.dataset.options!) as Record<string, string>;
     const query = new URLSearchParams({

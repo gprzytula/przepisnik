@@ -2,7 +2,7 @@
 
 A personal recipe app that replaces paper notebooks. It is searchable, can suggest a random meal, and works offline on an Android phone.
 
-Status: tasks 1-6 of the build plan are built. Next: task 7, the shopping list.
+Status: tasks 1-7 of the build plan are built. Next: task 8, the "Add recipe" form, which still has to be designed.
 
 ## Decisions
 
@@ -167,7 +167,7 @@ General rules: Astro with TypeScript (stay on Astro 6: Windows Smart App Control
 | 4 | Recipe list and recipe page, with PL/EN switch | All six recipes are readable at 375 px width in both languages |
 | 5 | Search, filters, surprise me | "ogorki" finds the pickles, and surprise me returns only main dishes |
 | 6 | Offline app and GitHub Pages | Installed on the phone, it opens every recipe in airplane mode and picks up a pushed change |
-| 7 | Shopping list | Bibimguksu and peanut butter noodles together give one soy sauce line with 2 tbsp |
+| 7 | Shopping list | Done |
 | 8 | "Add recipe" form | To be designed later. It needs a GitHub key limited to this repo with an expiry date. |
 
 ## Open questions

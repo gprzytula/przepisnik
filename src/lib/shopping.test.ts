@@ -1,0 +1,73 @@
+import assert from 'node:assert/strict';
+import { test } from 'node:test';
+import { loadData } from './data.ts';
+import { addRecipe, companionAmount, shoppingList, sourceOf, type Source } from './shopping.ts';
+
+const { recipes, catalog, labels } = loadData();
+const aisles = Object.keys(labels.aisles);
+
+const chosen = (id: string, amount: number) => ({
+  source: sourceOf(recipes.find((recipe) => recipe.id === id)!),
+  amount,
+});
+
+const list = (items: { source: Source; amount: number }[]) => shoppingList(items, catalog, aisles);
+
+const lines = (result: ReturnType<typeof list>) => [
+  ...result.aisles.flatMap((group) => group.lines),
+  ...result.home,
+];
+
+const line = (result: ReturnType<typeof list>, id: string) => {
+  const found = lines(result).filter((l) => l.id === id);
+  assert.equal(found.length, 1, `one line for ${id}`);
+  return found[0];
+};
+
+const noodles = () => list([chosen('bibimguksu', 2), chosen('peanut-butter-noodles', 2)]);
+
+test('bibimguksu and peanut butter noodles give one soy sauce line with 2 tbsp', () => {
+  const result = noodles();
+  assert.deepEqual(line(result, 'soy-sauce').amount, { range: { min: 2, max: 2 }, unit: 'tbsp' });
+  assert.ok(result.home.some((l) => l.id === 'soy-sauce'), 'a staple is checked at home');
+});
+
+test('different units are added in grams', () => {
+  // 1 tbsp (12.5 g) and 1 tsp (4 g) of sugar.
+  assert.deepEqual(line(noodles(), 'sugar').amount, { range: { min: 16.5, max: 16.5 }, unit: 'g' });
+});
+
+test('amounts follow the chosen servings and keep ranges', () => {
+  const result = list([chosen('placek-z-kimchi', 4)]);
+  assert.deepEqual(line(result, 'wheat-flour').amount?.range, { min: 1.5, max: 1.5 });
+  const source = { ingredients: [{ id: 'egg', qty: '3-4', unit: 'pcs' }] };
+  assert.deepEqual(line(list([{ source, amount: 2 }]), 'egg').amount?.range, { min: 6, max: 8 });
+});
+
+test('leaves out what is not bought, and keeps items without an amount', () => {
+  const result = list([chosen('placek-z-kimchi', 2), chosen('bibimguksu', 2)]);
+  assert.ok(!lines(result).some((l) => l.id === 'water' || l.id === 'kimchi-juice'));
+  assert.equal(line(result, 'lettuce').amount, undefined);
+  // Kimchi has an amount in one recipe and none in the other.
+  assert.equal(line(result, 'kimchi').more, true);
+});
+
+test('optional only when every recipe can do without', () => {
+  const optional = { ingredients: [{ id: 'egg', qty: 1, unit: 'pcs', optional: true }] };
+  const needed = { ingredients: [{ id: 'egg', qty: 1, unit: 'pcs' }] };
+  assert.equal(line(list([{ source: optional, amount: 1 }]), 'egg').optional, true);
+  const both = list([optional, needed].map((source) => ({ source, amount: 1 })));
+  assert.equal(line(both, 'egg').optional, false);
+});
+
+test('a companion recipe gets the same servings', () => {
+  assert.equal(companionAmount({ servings: 1 }, { servings: 2 }, 4), 4);
+  assert.equal(companionAmount({}, { servings: 2 }, 4), 2);
+  assert.equal(companionAmount({ servings: 3 }, {}, 2), 6);
+  assert.equal(companionAmount({}, {}, 0.5), 0.5);
+});
+
+test('adding a recipe again replaces it and unticks its ingredients', () => {
+  const saved = { recipes: { a: 2 }, ticks: ['egg', 'oil'] };
+  assert.deepEqual(addRecipe(saved, 'a', 4, ['egg']), { recipes: { a: 4 }, ticks: ['oil'] });
+});

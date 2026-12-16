@@ -395,3 +395,98 @@ article h1 {
 .update button {
   padding: 4px 16px;
 }
+
+/* Shopping list. */
+.basket {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  margin-left: auto;
+}
+
+.basket svg {
+  width: 32px;
+  height: 32px;
+}
+
+.shop {
+  display: grid;
+  gap: 12px;
+  margin-top: 32px;
+}
+
+.shop #added {
+  display: grid;
+  gap: 8px;
+}
+
+.shop p {
+  margin: 0;
+  text-align: center;
+}
+
+.shop button,
+#clear {
+  padding: 8px 16px;
+}
+
+.chosen {
+  display: grid;
+  gap: 8px;
+}
+
+.chosen li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 8px 8px 16px;
+  border-radius: var(--radius);
+  background: var(--card);
+  box-shadow: var(--shadow);
+}
+
+.chosen a {
+  display: block;
+  font-weight: 700;
+}
+
+.chosen button {
+  flex: none;
+}
+
+.checklist label {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 12px;
+  min-height: 48px;
+  cursor: pointer;
+}
+
+.checklist .name {
+  flex: 1;
+}
+
+.checklist input {
+  flex: none;
+  width: 26px;
+  min-height: 26px;
+  accent-color: var(--ink);
+}
+
+/* The tick in the box and the line through say it without color. */
+.checklist input:checked ~ span {
+  text-decoration: line-through;
+}
+
+#clear {
+  width: 100%;
+  margin-top: 32px;
+}
+
+#lines h2::first-letter {
+  text-transform: uppercase;
+}

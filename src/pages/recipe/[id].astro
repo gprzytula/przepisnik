@@ -1,11 +1,11 @@
 ---
 import T from '../../components/T.astro';
 import Layout from '../../layouts/Layout.astro';
-import { DEFAULT_FRYING, formatAmount, parseQty } from '../../lib/amounts.ts';
+import { DEFAULT_FRYING, formatAmount, parseQty, recipeIngredients } from '../../lib/amounts.ts';
 import { calories } from '../../lib/calories.ts';
 import { loadData } from '../../lib/data.ts';
 import { formatMinutes, mealWord, recipeEquipment, recipeTime } from '../../lib/format.ts';
-import { homeUrl, iconSvg, recipeUrl } from '../../lib/site.ts';
+import { homeUrl, iconSvg, recipeUrl, shoppingUrl } from '../../lib/site.ts';
 import type { Qty, Recipe } from '../../lib/types.ts';
 
 export function getStaticPaths() {
@@ -37,6 +37,14 @@ const amount = (qty: Qty, unit: string) =>
   });
 
 const about = missing.length > 0;
+
+// What the "add to shopping list" buttons need to know.
+const listed = (other: Recipe) =>
+  JSON.stringify({
+    id: other.id,
+    servings: other.servings,
+    ingredients: recipeIngredients(other).map(({ id }) => id),
+  });
 ---
 
 <Layout title={recipe.title}>
@@ -217,12 +225,33 @@ const about = missing.length > 0;
         </section>
       )
     }
+
+    <div class="shop">
+      <button type="button" data-add={listed(recipe)}>
+        <T text={{ pl: 'Dodaj do listy zakupów', en: 'Add to shopping list' }} />
+      </button>
+      <div id="added" hidden>
+        <p role="status">
+          <T text={{ pl: '✓ Dodane do listy.', en: '✓ Added to the list.' }} />{' '}
+          <a href={shoppingUrl}><T text={{ pl: 'Zobacz listę', en: 'See the list' }} /></a>
+        </p>
+        {goesWith.map((other) => (
+          <button type="button" data-add={listed(other)} data-companion aria-pressed="false">
+            <T text={{ pl: 'Dodaj też:', en: 'Also add:' }} /> <T text={other.title} />
+          </button>
+        ))}
+      </div>
+      <p id="not-added" class="note" role="alert" hidden>
+        <T text={{ pl: 'Nie udało się zapisać listy.', en: 'The list could not be saved.' }} />
+      </p>
+    </div>
   </article>
 </Layout>
 
 <script>
   import { formatAmount } from '../../lib/amounts.ts';
   import { mealWord } from '../../lib/format.ts';
+  import { addRecipe, companionAmount, loadShopping, saveShopping } from '../../lib/shopping.ts';
   import type { Text } from '../../lib/types.ts';
 
   const article = document.querySelector('article')!;
@@ -242,17 +271,46 @@ const about = missing.length > 0;
 
   const base = Number(article.dataset.servings);
   let wanted = base;
+  // The multiplier of a recipe without servings.
+  let times = 1;
+
+  function add(button: HTMLButtonElement) {
+    const { id, servings, ingredients } = JSON.parse(button.dataset.add!);
+    const main = { servings: base || undefined };
+    const chosen = main.servings ? wanted : times;
+    const companion = button.dataset.companion !== undefined;
+    const amount = companion ? companionAmount({ servings }, main, chosen) : chosen;
+
+    const ok = saveShopping(addRecipe(loadShopping(), id, amount, ingredients));
+    article.querySelector<HTMLElement>('#not-added')!.hidden = ok;
+    if (!ok) return;
+    if (companion) button.setAttribute('aria-pressed', 'true');
+    article.querySelector<HTMLElement>('#added')!.hidden = false;
+  }
+
+  /** The confirmation no longer holds once the amount changes. */
+  function forget() {
+    article.querySelector<HTMLElement>('#added')!.hidden = true;
+    for (const button of all('[data-companion]')) button.setAttribute('aria-pressed', 'false');
+  }
 
   article.addEventListener('click', (event) => {
     const button = (event.target as Element).closest('button');
     if (!button) return;
     const { step, factor } = button.dataset;
 
+    if (button.dataset.add) {
+      add(button);
+      return;
+    }
+    forget();
+
     if (factor) {
+      times = Number(factor);
       for (const other of all('[data-factor]')) {
         other.setAttribute('aria-pressed', String(other === button));
       }
-      scale(Number(factor));
+      scale(times);
       return;
     }
 

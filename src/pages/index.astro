@@ -4,7 +4,7 @@ import Layout from '../layouts/Layout.astro';
 import { calories } from '../lib/calories.ts';
 import { loadData } from '../lib/data.ts';
 import { searchEntry } from '../lib/search.ts';
-import { iconSvg, recipeUrl } from '../lib/site.ts';
+import { iconSvg, recipeUrl, shoppingUrl } from '../lib/site.ts';
 import type { Text } from '../lib/types.ts';
 
 const { recipes, catalog, labels } = loadData();
@@ -30,6 +30,21 @@ const times = [15, 30, 60, 120];
 
 <Layout title={{ pl: 'Przepisnik', en: 'Przepisnik' }}>
   <h1 slot="header">Przepisnik</h1>
+  <a slot="header" class="basket" href={shoppingUrl}>
+    <svg
+      viewBox="0 0 24 24"
+      aria-hidden="true"
+      fill="#ffcfd2"
+      stroke="currentColor"
+      stroke-width="1.8"
+      stroke-linejoin="round"
+      stroke-linecap="round"
+    >
+      <path d="M3 10h18l-2 10H5z"></path>
+      <path d="m8 10 3-6m5 6-3-6" fill="none"></path>
+    </svg>
+    <span class="hidden"><T text={{ pl: 'Lista zakupów', en: 'Shopping list' }} /></span>
+  </a>
 
   <div class="finder">
     <label class="hidden" for="search"><T text={{ pl: 'Szukaj', en: 'Search' }} /></label>

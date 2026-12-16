@@ -2,6 +2,7 @@
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 
 export const homeUrl = base;
+export const shoppingUrl = `${base}shopping/`;
 export const recipeUrl = (id: string) => `${base}recipe/${id}/`;
 
 const icons = import.meta.glob<string>('../../icons/*.svg', {

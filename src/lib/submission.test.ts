@@ -11,6 +11,7 @@ test('empty fields are left out of the message', () => {
     servings: '',
     time: ' ',
     source: 'mama',
+    icon: '',
     notes: '',
   });
   assert.equal(

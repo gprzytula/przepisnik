@@ -2,7 +2,7 @@
 import T from '../components/T.astro';
 import Layout from '../layouts/Layout.astro';
 import { loadData } from '../lib/data.ts';
-import { homeUrl } from '../lib/site.ts';
+import { homeUrl, iconNames, iconSvg } from '../lib/site.ts';
 
 const { labels } = loadData();
 // GitHub fills in text fields from the address, so the category goes there as a word.
@@ -74,6 +74,22 @@ const options = Object.fromEntries(
       <input type="file" id="photo" accept="image/*" />
     </label>
 
+    <fieldset class="icons">
+      <legend><T text={{ pl: 'Nie masz zdjęcia? Wybierz ikonkę', en: 'No photo? Pick an icon' }} /></legend>
+      <label class="pick none">
+        <input type="radio" name="icon" value="" checked />
+        <T text={{ pl: 'bez', en: 'none' }} />
+      </label>
+      {
+        iconNames.map((name) => (
+          <label class="pick">
+            <input type="radio" name="icon" value={name} aria-label={name} />
+            <span class="icon" aria-hidden="true" set:html={iconSvg(name)} />
+          </label>
+        ))
+      }
+    </fieldset>
+
     <button type="submit" id="send"><T text={{ pl: 'Dodaj przez GitHub', en: 'Add through GitHub' }} /></button>
     <p class="note">
       <T text={{ pl: 'Zdjęcie dołącz na stronie GitHub. Przepis będzie publiczny.', en: 'Attach the photo on the GitHub page. The recipe will be public.' }} />
@@ -105,7 +121,7 @@ const options = Object.fromEntries(
   };
   const values = () => {
     const data = new FormData(form);
-    const names = ['name', 'category', 'ingredients', 'steps', 'servings', 'time', 'source', 'notes'];
+    const names = ['name', 'category', 'ingredients', 'steps', 'servings', 'time', 'source', 'icon', 'notes'];
     return Object.fromEntries(names.map((name) => [name, String(data.get(name) ?? '')])) as unknown as Submission;
   };
 

@@ -36,7 +36,7 @@ Required: `title`, `category`, `parts`. Everything else is optional.
 | `title` | `{ pl, en }` |
 | `category` | What kind of dish: `main`, `side`, `sauce`, `preserve`, `snack` or `dessert`. Exactly one. |
 | `tags` | Any number of own groups, e.g. `od-mamy` (from mum), `nasze` (ours). New ones are added in `labels.yaml`. |
-| `icon` / `image` | Icon name, or a photo that replaces it: a file name in `photos/`, added with `scripts/add-photo.ps1` |
+| `icon` / `image` | Icon name (the add form shows them to pick from), or a photo that replaces it: a file name in `photos/`, added with `scripts/add-photo.ps1` |
 | `servings` | Number of servings the amounts are for. Usually 2. |
 | `makes` | Extra description of the result, e.g. 2 pancakes |
 | `time` | `{ active, total }` in minutes |

@@ -7,7 +7,8 @@ import { issueFields, photoLink, recipeFromIssue, slug } from '../src/lib/issue.
 
 const { issue } = JSON.parse(readFileSync(process.env.GITHUB_EVENT_PATH!, 'utf8'));
 const { catalog, labels } = loadData();
-const recipe = recipeFromIssue(issue.body, issue.number, catalog, labels.categories);
+const icons = new Set(readdirSync('icons').map((file) => file.replace(/\.svg$/, '')));
+const recipe = recipeFromIssue(issue.body, issue.number, catalog, labels.categories, icons);
 
 // Editing the issue rewrites the recipe it made before.
 const read = (file: string) => parse(readFileSync(`data/recipes/${file}`, 'utf8'));
@@ -15,6 +16,7 @@ const earlier = readdirSync('data/recipes').find((file) => read(file)?.issue ===
 let id = earlier?.replace(/\.yaml$/, '') ?? (slug(recipe.title.pl!) || `przepis-${issue.number}`);
 if (!earlier && existsSync(`data/recipes/${id}.yaml`)) id = `${id}-${issue.number}`;
 if (earlier && read(earlier).image) recipe.image = read(earlier).image;
+if (earlier && !recipe.icon && read(earlier).icon) recipe.icon = read(earlier).icon;
 
 let note = '';
 const link = photoLink(issueFields(issue.body).photo);

@@ -11,6 +11,7 @@ const HEADINGS = {
   servings: 'Liczba porcji / Servings',
   time: 'Czas / Time',
   source: 'Od kogo lub skąd / From whom or where',
+  icon: 'Ikonka / Icon',
   photo: 'Zdjęcie / Photo',
 };
 
@@ -111,6 +112,7 @@ export function recipeFromIssue(
   issue: number,
   catalog: Record<string, CatalogEntry>,
   categories: Record<string, Text>,
+  icons: Set<string> = new Set(),
 ): Omit<Recipe, 'id'> {
   const fields = issueFields(body);
   const title = fields.name?.replace(/\s+/g, ' ').slice(0, 100);
@@ -124,6 +126,8 @@ export function recipeFromIssue(
     [id, categories[id].pl, categories[id].en?.split(' ')[0]].some((word) => word && normalize(word) === typed),
   );
   if (!category) throw new Error(`Nieznana kategoria. / Unknown category: "${fields.category ?? ''}"`);
+  // Only a name of an existing icon; anything else typed there is ignored.
+  const icon = fields.icon?.toLowerCase();
   const servings = Number(/\d+/.exec(fields.servings ?? '')?.[0] ?? 0);
   const minutes = minutesOf(fields.time ?? '');
   const steps = lines(fields.steps).map((line) => {
@@ -136,6 +140,7 @@ export function recipeFromIssue(
   return {
     title: { pl: title },
     category,
+    ...(icon && icons.has(icon) && { icon }),
     issue,
     ...(servings > 0 && servings <= 100 && { servings }),
     ...(minutes && { time: { total: minutes } }),

@@ -22,6 +22,10 @@ const photos = import.meta.glob<string>('../../photos/*.jpg', {
 export const photoUrl = (name: string | undefined) =>
   name ? photos[`../../photos/${name}`] : undefined;
 
+export const iconNames = Object.keys(icons)
+  .map((path) => path.slice(path.lastIndexOf('/') + 1, -'.svg'.length))
+  .sort();
+
 /** The SVG source of an icon, or undefined for a recipe without one. */
 export const iconSvg = (name: string | undefined) =>
   name ? icons[`../../icons/${name}.svg`] : undefined;

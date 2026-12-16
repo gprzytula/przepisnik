@@ -50,6 +50,15 @@ test('the category may be typed in Polish', () => {
   assert.equal(recipeFromIssue(polish, 7, catalog, labels.categories).category, 'snack');
 });
 
+test('only an existing icon is taken', () => {
+  const icons = new Set(['cake']);
+  const pick = (name: string) =>
+    recipeFromIssue(`${body}\n\n### Ikonka / Icon\n\n${name}`, 7, catalog, labels.categories, icons).icon;
+  assert.equal(pick('Cake'), 'cake');
+  assert.equal(pick('../secret'), undefined);
+  assert.equal(pick('_No response_'), undefined);
+});
+
 test('only pictures attached on GitHub are fetched', () => {
   assert.equal(photoLink('![a](https://example.com/a.jpg)'), undefined);
   assert.match(photoLink('<img src="https://github.com/user-attachments/assets/ab-12">')!, /ab-12$/);

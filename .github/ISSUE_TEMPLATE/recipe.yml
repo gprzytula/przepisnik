@@ -49,6 +49,11 @@ body:
     attributes:
       label: Od kogo lub skąd / From whom or where
       placeholder: od mamy
+  - type: input
+    id: icon
+    attributes:
+      label: Ikonka / Icon
+      description: Gdy nie ma zdjęcia; wybiera się ją w aplikacji. Used when there is no photo; pick it in the app.
   - type: textarea
     id: photo
     attributes:

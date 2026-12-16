@@ -121,9 +121,11 @@ There are four screens. The PL/EN switch is in the header of each.
 
 **4. Add a recipe** (`/add/`), for family and friends
 
-- A form with free text fields. "Add through GitHub" opens the filled-in issue form; a photo is attached there. Without an account, the form sends the recipe (and photo) through the phone's share sheet.
+- Ingredients are added one at a time: name (suggested from the catalog), amount (typed, or tapped: ¼ ½ ¾ 1 2 3) and unit. Steps too: phase, then text. Lines can be edited and removed, and steps moved up.
+- Each is kept and sent as one line of text: `mąka pszenna 3/4 szkl.`, `[smażenie] Smażyć z obu stron.` The GitHub page shows the same lines.
+- "Add through GitHub" opens the filled-in issue form; a photo is attached there. Without an account, the form sends the recipe (and photo) through the phone's share sheet.
 - `.github/workflows/add-recipe.yml` turns an issue from an account in `.github/recipe-authors.txt` into a recipe, tests and builds it, commits it and publishes. No review. Editing the issue rewrites the recipe.
-- Lines that do not match the catalog exactly are kept as typed. The recipe then shows no calories and lists them under "To fill in". Step phases are guessed from words.
+- Lines that do not match the catalog exactly are kept as typed. The recipe then shows no calories and lists them under "To fill in". A step without a `[phase]` gets one guessed from its words.
 - The photo is redrawn on the phone before sharing, so it carries no location. The typed text stays on the phone until cleared.
 - The GitHub issue form (`CONTRIBUTING.md`) remains for people with a GitHub account.
 

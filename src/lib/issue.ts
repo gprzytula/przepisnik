@@ -1,5 +1,6 @@
 // Turns the text of a "recipe" GitHub issue into recipe data. The text is typed by
 // a person and is only ever read as data.
+import { QTY, stepParts, tidyQty } from './lines.ts';
 import { normalize } from './search.ts';
 import type { CatalogEntry, Ingredient, Recipe, Text } from './types.ts';
 
@@ -46,10 +47,12 @@ const UNITS: Record<string, string> = {
   zabek: 'clove', zabki: 'clove', zabkow: 'clove', clove: 'clove', cloves: 'clove',
   glowka: 'head', glowki: 'head', glowek: 'head', head: 'head', heads: 'head',
   szczypta: 'pinch', szczypty: 'pinch', pinch: 'pinch',
+  puszka: 'can', puszki: 'can', puszek: 'can', can: 'can',
+  sloiczek: 'jar', sloiczki: 'jar', sloiczkow: 'jar', jar: 'jar', 'small jar': 'jar',
+  kostka: 'block', kostki: 'block', kostek: 'block', block: 'block',
+  peczek: 'bunch', peczki: 'bunch', peczkow: 'bunch', bunch: 'bunch',
   'opak.': 'pack', opakowanie: 'pack', opakowania: 'pack', pack: 'pack', packs: 'pack',
 };
-
-const QTY = String.raw`\d+(?:\.\d+)?(?:\/\d+)?(?:-\d+(?:\.\d+)?(?:\/\d+)?)?`;
 
 /**
  * "mąka pszenna 3/4 szklanki" or "2 łyżki sosu" become a catalog ingredient when
@@ -57,23 +60,30 @@ const QTY = String.raw`\d+(?:\.\d+)?(?:\/\d+)?(?:-\d+(?:\.\d+)?(?:\/\d+)?)?`;
  */
 export function ingredientLine(line: string, catalog: Record<string, CatalogEntry>): Ingredient {
   const typed = line.replace(/^\s*[-*•]\s*/, '').trim().slice(0, 200);
-  const tidy = typed.replace(/(\d),(\d)/g, '$1.$2').replace(/½/g, '1/2').replace(/¼/g, '1/4').replace(/¾/g, '3/4');
-  const amount = new RegExp(`(?:^|\\s)(${QTY})\\s*([^\\d\\s]+)?(?=\\s|$)`).exec(tidy);
+  const tidy = typed.replace(/(\d),(\d)/g, '$1.$2').replace(/\d*\s*[½¼¾]/g, (part) => ` ${tidyQty(part)}`).trim();
+  const amount = new RegExp(`(?:^|\\s)(${QTY})\\s*(small jar|[^\\d\\s]+)?(?=\\s|$)`).exec(tidy);
   const unit = amount?.[2] ? UNITS[normalize(amount[2])] : undefined;
   // A number without a known unit means pieces: "2 jajka", "marchew 1".
   const rest = amount
     ? tidy.slice(0, amount.index) + ' ' + (unit ? '' : (amount[2] ?? '')) + tidy.slice(amount.index + amount[0].length)
     : tidy;
-  const name = normalize(rest).replace(/[,:;–-]+/g, ' ').replace(/\s+/g, ' ').trim();
-
-  const id = Object.keys(catalog).find((key) =>
-    Object.values(catalog[key].name).some((known) => normalize(known) === name),
-  );
+  const find = (words: string) => {
+    const name = normalize(words).replace(/[,:;–-]+/g, ' ').replace(/\s+/g, ' ').trim();
+    return Object.keys(catalog).find((key) =>
+      Object.values(catalog[key].name).some((known) => normalize(known) === name),
+    );
+  };
+  let id = find(rest);
+  let used = unit ?? 'pcs';
+  // "1 kostka rosołowa": the word that looks like a unit belongs to the name.
+  if (!id && amount && unit) {
+    id = find(tidy.slice(0, amount.index) + ' ' + amount[2] + tidy.slice(amount.index! + amount[0].length));
+    if (id) used = 'pcs';
+  }
   const asTyped = { text: { pl: typed } } as Ingredient;
   if (!id) return asTyped;
   if (!amount) return { id };
 
-  const used = unit ?? 'pcs';
   const weighed = used === 'g' || used === 'kg' || catalog[id].grams[used] !== undefined;
   if (!weighed) return asTyped;
   const qty = /^\d+(\.\d+)?$/.test(amount[1]) ? Number(amount[1]) : amount[1];
@@ -113,6 +123,7 @@ export function recipeFromIssue(
   catalog: Record<string, CatalogEntry>,
   categories: Record<string, Text>,
   icons: Set<string> = new Set(),
+  phases: Record<string, Text> = {},
 ): Omit<Recipe, 'id'> {
   const fields = issueFields(body);
   const title = fields.name?.replace(/\s+/g, ' ').slice(0, 100);
@@ -132,7 +143,15 @@ export function recipeFromIssue(
   const minutes = minutesOf(fields.time ?? '');
   const steps = lines(fields.steps).map((line) => {
     const text = line.replace(/^(\d+[.)]|[-*•])\s*/, '').slice(0, 500);
-    return { phase: phaseOf(text), text: { pl: text } };
+    // "[smażenie] ..." names the phase; otherwise it is guessed from the words.
+    const chosen = stepParts(text);
+    const word = normalize(chosen.phase);
+    const phase = Object.keys(phases).find((id) =>
+      [id, phases[id].pl, phases[id].en].some((known) => known && normalize(known) === word),
+    );
+    return phase && chosen.text
+      ? { phase, text: { pl: chosen.text } }
+      : { phase: phaseOf(text), text: { pl: text } };
   });
   // The household rule: frying takes a spoon of oil unless oil is already listed.
   const oil = steps.some((step) => step.phase === 'fry') && !ingredients.some(({ id }) => id === 'oil');

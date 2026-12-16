@@ -595,6 +595,118 @@ article h1 {
   outline-offset: 2px;
 }
 
+/* Ingredients and steps, added one at a time. */
+#add .builder {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+  padding: 12px;
+}
+
+.builder legend {
+  font-weight: 700;
+}
+
+.rows {
+  display: grid;
+  gap: 8px;
+}
+
+.rows:empty {
+  display: none;
+}
+
+.rows li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 6px 6px 12px;
+  border: 2px solid transparent;
+  border-radius: var(--radius);
+  background: var(--card);
+  box-shadow: var(--shadow);
+}
+
+.rows li.editing {
+  border-color: var(--ink);
+  background: var(--pink);
+}
+
+.rows li > div {
+  display: flex;
+  flex: 1;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 12px;
+  min-width: 0;
+}
+
+.rows .phase {
+  width: 100%;
+  font-weight: 700;
+}
+
+.rows button {
+  flex: none;
+}
+
+.amounts {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: 8px;
+}
+
+.phases {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.quick {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+#add .phases label {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 4px 14px;
+  border: 2px solid transparent;
+  border-radius: var(--radius);
+}
+
+#add .phases input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+#add .phases label:has(input:checked) {
+  border-color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+#add .phases label:has(input:focus-visible) {
+  outline: 3px solid var(--ink);
+  outline-offset: 2px;
+}
+
+#add .add-item {
+  background: #cdead9;
+}
+
+.error {
+  font-weight: 700;
+}
+
 #send {
   min-height: 56px;
   background: var(--pink);

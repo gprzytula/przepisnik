@@ -8,7 +8,7 @@ import { issueFields, photoLink, recipeFromIssue, slug } from '../src/lib/issue.
 const { issue } = JSON.parse(readFileSync(process.env.GITHUB_EVENT_PATH!, 'utf8'));
 const { catalog, labels } = loadData();
 const icons = new Set(readdirSync('icons').map((file) => file.replace(/\.svg$/, '')));
-const recipe = recipeFromIssue(issue.body, issue.number, catalog, labels.categories, icons);
+const recipe = recipeFromIssue(issue.body, issue.number, catalog, labels.categories, icons, labels.phases);
 
 // Editing the issue rewrites the recipe it made before.
 const read = (file: string) => parse(readFileSync(`data/recipes/${file}`, 'utf8'));

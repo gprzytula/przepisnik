@@ -4,11 +4,17 @@ import Layout from '../layouts/Layout.astro';
 import { loadData } from '../lib/data.ts';
 import { homeUrl, iconNames, iconSvg } from '../lib/site.ts';
 
-const { labels } = loadData();
+const { labels, catalog } = loadData();
 // GitHub fills in text fields from the address, so the category goes there as a word.
 const options = Object.fromEntries(
   Object.entries(labels.categories).map(([id, { pl }]) => [id, id === 'main' ? 'danie' : pl]),
 );
+// What the lists of ingredients and steps need, in both languages.
+const words = {
+  names: Object.values(catalog).map((entry) => entry.name),
+  units: Object.entries(labels.units).filter(([id]) => id !== 'large').map(([, unit]) => unit),
+  phases: Object.values(labels.phases),
+};
 ---
 
 <Layout title={{ pl: 'Dodaj przepis', en: 'Add a recipe' }}>
@@ -27,7 +33,7 @@ const options = Object.fromEntries(
     />
   </p>
 
-  <form id="add" data-options={JSON.stringify(options)}>
+  <form id="add" data-options={JSON.stringify(options)} data-words={JSON.stringify(words)}>
     <label>
       <T text={{ pl: 'Nazwa', en: 'Name' }} />
       <input name="name" required autocomplete="off" />
@@ -45,14 +51,53 @@ const options = Object.fromEntries(
       }
     </fieldset>
 
-    <label>
-      <T text={{ pl: 'Składniki (po jednym w linii, z ilością)', en: 'Ingredients (one per line, with the amount)' }} />
-      <textarea name="ingredients" rows="6" required />
-    </label>
-    <label>
-      <T text={{ pl: 'Przygotowanie', en: 'Steps' }} />
-      <textarea name="steps" rows="6" />
-    </label>
+    <fieldset class="builder" id="ingredient-builder">
+      <legend><T text={{ pl: 'Składniki', en: 'Ingredients' }} /></legend>
+      <ol class="rows"></ol>
+      <label>
+        <T text={{ pl: 'Składnik', en: 'Ingredient' }} />
+        <input id="item-name" list="known" autocomplete="off" enterkeyhint="done" />
+      </label>
+      <datalist id="known"></datalist>
+      <div class="amounts">
+        <label>
+          <T text={{ pl: 'Ilość', en: 'Amount' }} />
+          <input id="item-qty" inputmode="decimal" autocomplete="off" enterkeyhint="done" />
+        </label>
+        <label>
+          <T text={{ pl: 'Miara', en: 'Unit' }} />
+          <select id="item-unit"></select>
+        </label>
+      </div>
+      <div class="quick">
+        {['¼', '½', '¾', '1', '2', '3'].map((n) => <button type="button" data-qty={n}>{n}</button>)}
+      </div>
+      <p class="note error" role="alert" hidden></p>
+      <button type="button" class="add-item"><T text={{ pl: '+ Dodaj składnik', en: '+ Add ingredient' }} /></button>
+    </fieldset>
+    <input type="hidden" name="ingredients" />
+
+    <fieldset class="builder" id="step-builder">
+      <legend><T text={{ pl: 'Przygotowanie', en: 'Steps' }} /></legend>
+      <ol class="rows"></ol>
+      <div class="phases">
+        {
+          Object.values(labels.phases).map((phase, i) => (
+            <label style={`background:${phase.color}`}>
+              <input type="radio" data-phase name="phase" checked={i === 0} />
+              <T text={phase} />
+            </label>
+          ))
+        }
+      </div>
+      <label>
+        <T text={{ pl: 'Co zrobić', en: 'What to do' }} />
+        <textarea id="step-text" rows="3" />
+      </label>
+      <button type="button" class="add-item"><T text={{ pl: '+ Dodaj krok', en: '+ Add step' }} /></button>
+    </fieldset>
+    <input type="hidden" name="steps" />
+
     <label>
       <T text={{ pl: 'Liczba porcji', en: 'Servings' }} />
       <input name="servings" inputmode="numeric" autocomplete="off" />
@@ -111,6 +156,7 @@ const options = Object.fromEntries(
 </Layout>
 
 <script>
+  import { ingredientParts, ingredientText, stepParts, stepText, tidyQty } from '../lib/lines.ts';
   import { submissionText } from '../lib/submission.ts';
   import type { Submission } from '../lib/submission.ts';
 
@@ -134,11 +180,225 @@ const options = Object.fromEntries(
       if (field) field.value = value;
     }
   } catch {}
-  form.addEventListener('input', () => {
+  form.addEventListener('input', () => save());
+
+  interface Word {
+    pl: string;
+    en: string;
+  }
+  const words = JSON.parse(form.dataset.words!) as { names: Word[]; units: Word[]; phases: Word[] };
+  const language = () => (document.documentElement.dataset.lang === 'en' ? 'en' : 'pl');
+  const say = (pl: string, en: string) => (language() === 'en' ? en : pl);
+  const element = <E extends HTMLElement = HTMLElement>(selector: string) => form.querySelector<E>(selector)!;
+  const save = () => {
     try {
       localStorage.setItem(KEY, JSON.stringify(values()));
     } catch {}
+  };
+
+  const itemName = element<HTMLInputElement>('#item-name');
+  const itemQty = element<HTMLInputElement>('#item-qty');
+  const itemUnit = element<HTMLSelectElement>('#item-unit');
+  const stepInput = element<HTMLTextAreaElement>('#step-text');
+  const phaseInputs = [...form.querySelectorAll<HTMLInputElement>('[data-phase]')];
+  const unitWords = words.units.flatMap((unit) => [unit.pl, unit.en]);
+
+  interface Builder {
+    id: string;
+    /** The hidden field that holds the lines. */
+    name: string;
+    /** The line made of the inputs: "" when they are empty, null when they can't be read. */
+    take: () => string | null;
+    /** Puts a line back into the inputs; "" empties them. */
+    fill: (line: string) => void;
+    show: (line: string) => HTMLElement[];
+    movable?: boolean;
+  }
+
+  /** A list of lines with a few inputs that add one line at a time. */
+  function builder({ id, name, take, fill, show, movable }: Builder) {
+    const box = element(id);
+    const store = form.elements.namedItem(name) as HTMLInputElement;
+    const list = box.querySelector('ol')!;
+    let editing = -1;
+    const lines = () => store.value.split('\n').filter(Boolean);
+    const write = (next: string[]) => {
+      store.value = next.join('\n');
+      save();
+      draw();
+    };
+    const button = (text: string, about: string, act: () => void) => {
+      const node = document.createElement('button');
+      node.type = 'button';
+      node.textContent = text;
+      node.setAttribute('aria-label', about);
+      node.addEventListener('click', act);
+      return node;
+    };
+    function draw() {
+      list.replaceChildren(
+        ...lines().map((line, i) => {
+          const row = document.createElement('li');
+          const text = document.createElement('div');
+          text.append(...show(line));
+          row.append(text);
+          if (movable && i > 0) {
+            row.append(
+              button('↑', say('W górę', 'Move up'), () => {
+                const next = lines();
+                [next[i - 1], next[i]] = [next[i], next[i - 1]];
+                editing = -1;
+                fill('');
+                write(next);
+              }),
+            );
+          }
+          row.append(
+            button('✎', say('Popraw', 'Edit'), () => {
+              editing = i;
+              fill(line);
+              draw();
+            }),
+            button('✕', say('Usuń', 'Remove'), () => {
+              if (editing === i) fill('');
+              editing = editing === i ? -1 : editing > i ? editing - 1 : editing;
+              write(lines().filter((_, j) => j !== i));
+            }),
+          );
+          row.classList.toggle('editing', i === editing);
+          return row;
+        }),
+      );
+    }
+    const reset = () => {
+      editing = -1;
+      fill('');
+      draw();
+    };
+    /** Adds what is typed; false when it can't be read. */
+    const commit = () => {
+      const line = take();
+      if (line === null) return false;
+      if (!line) return true;
+      const next = lines();
+      if (editing >= 0) next[editing] = line;
+      else next.push(line);
+      editing = -1;
+      fill('');
+      write(next);
+      return true;
+    };
+    box.querySelector('.add-item')!.addEventListener('click', commit);
+    return { commit, draw, lines, reset };
+  }
+
+  const span = (text: string, style = '') => {
+    const node = document.createElement('span');
+    node.textContent = text;
+    node.className = style;
+    return node;
+  };
+  const complain = (text: string) => {
+    const error = element('#ingredient-builder .error');
+    error.textContent = text;
+    error.hidden = !text;
+  };
+
+  const ingredients = builder({
+    id: '#ingredient-builder',
+    name: 'ingredients',
+    take() {
+      const name = itemName.value.trim();
+      const qty = tidyQty(itemQty.value);
+      if (!name && !itemQty.value.trim()) return '';
+      if (!name) {
+        complain(say('Wpisz nazwę składnika.', 'Type the ingredient name.'));
+        return null;
+      }
+      if (qty === undefined) {
+        complain(say('Ilość to liczba, np. 2, 1/2 albo 3-4.', 'The amount is a number, e.g. 2, 1/2 or 3-4.'));
+        return null;
+      }
+      return ingredientText(name, qty, itemUnit.value);
+    },
+    fill(line) {
+      const part = ingredientParts(line, unitWords);
+      itemName.value = part.name;
+      itemQty.value = part.qty;
+      itemUnit.selectedIndex = words.units.findIndex((word) => word.pl === part.unit || word.en === part.unit) + 1;
+      complain('');
+      if (line) itemName.focus();
+    },
+    show(line) {
+      const part = ingredientParts(line, unitWords);
+      return [span(part.name), span([part.qty, part.unit].filter(Boolean).join(' '), 'amount')];
+    },
   });
+  const steps = builder({
+    id: '#step-builder',
+    name: 'steps',
+    movable: true,
+    take() {
+      const text = stepInput.value.trim();
+      if (!text) return '';
+      const phase = Math.max(0, phaseInputs.findIndex((input) => input.checked));
+      return stepText(words.phases[phase][language()], text);
+    },
+    // The phase stays chosen: the next step often has the same one.
+    fill(line) {
+      const part = stepParts(line);
+      stepInput.value = part.text;
+      if (!line) return;
+      const phase = words.phases.findIndex((word) => word.pl === part.phase || word.en === part.phase);
+      phaseInputs[Math.max(0, phase)].checked = true;
+      stepInput.focus();
+    },
+    show(line) {
+      const part = stepParts(line);
+      return [span(part.phase, 'phase'), span(part.text)];
+    },
+  });
+
+  // Filled by the script, so the drop-downs speak the chosen language.
+  function translate() {
+    const lang = language();
+    const chosen = itemUnit.selectedIndex;
+    itemUnit.replaceChildren(
+      new Option(say('— (do smaku)', '— (to taste)'), ''),
+      ...words.units.map((unit) => new Option(unit[lang])),
+    );
+    itemUnit.selectedIndex = Math.max(0, chosen);
+    element('#known').replaceChildren(...words.names.map((word) => new Option(word[lang])));
+    ingredients.draw();
+    steps.draw();
+  }
+  translate();
+  new MutationObserver(translate).observe(document.documentElement, { attributeFilter: ['data-lang'] });
+
+  for (const quick of form.querySelectorAll<HTMLButtonElement>('[data-qty]')) {
+    quick.addEventListener('click', () => {
+      itemQty.value = quick.dataset.qty!;
+    });
+  }
+  // Enter adds the ingredient instead of sending the whole form.
+  for (const input of [itemName, itemQty]) {
+    input.addEventListener('keydown', (event) => {
+      if (event.key !== 'Enter') return;
+      event.preventDefault();
+    if (!ready()) return;
+      if (ingredients.commit()) itemName.focus();
+    });
+  }
+
+  /** Adds anything typed but not yet added, then checks there is something to send. */
+  function ready() {
+    if (!form.reportValidity() || !ingredients.commit()) return false;
+    steps.commit();
+    if (ingredients.lines().length > 0) return true;
+    complain(say('Dodaj przynajmniej jeden składnik.', 'Add at least one ingredient.'));
+    itemName.focus();
+    return false;
+  }
 
   /** A smaller copy drawn from the pixels only, so no location travels with it. */
   async function clean(file: File): Promise<File> {
@@ -183,7 +443,7 @@ const options = Object.fromEntries(
   });
 
   document.querySelector('#share')!.addEventListener('click', async () => {
-    if (!form.reportValidity()) return;
+    if (!ready()) return;
     const text = submissionText(values());
     const file = await attached;
 
@@ -210,6 +470,10 @@ const options = Object.fromEntries(
   document.querySelector('#clear-form')!.addEventListener('click', () => {
     if (!confirm(document.documentElement.dataset.lang === 'en' ? 'Clear the form?' : 'Wyczyścić formularz?')) return;
     form.reset();
+    // A reset does not empty hidden fields.
+    for (const name of ['ingredients', 'steps']) (form.elements.namedItem(name) as HTMLInputElement).value = '';
+    ingredients.reset();
+    steps.reset();
     attached = Promise.resolve(undefined);
     show('#copied', false);
     try {

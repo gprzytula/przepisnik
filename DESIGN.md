@@ -2,7 +2,7 @@
 
 A personal recipe app that replaces paper notebooks. It is searchable, can suggest a random meal, and works offline on an Android phone.
 
-Status: all tasks of the build plan are built.
+Status: everything described here is built. What is missing in a recipe is shown in the app under "To fill in".
 
 ## Decisions
 
@@ -165,28 +165,3 @@ Expected results with the current data, to use as tests:
 - The repo is public. Photos must have location data removed **before** they are committed, because git history keeps the original. Notebook photos stay out of the repo. The build refuses a photo with metadata, but only the script keeps one out of git history.
 - Dependency warnings (checked 2026-12-16): they concern Astro server and image features, its dev server and build tools. The published site is static files and uses none of them on a server. The fix needs Astro 7, which this PC blocks. Look again when that changes; do not leave the dev server running while browsing.
 
-## Build plan
-
-Written so each task can be done on its own by a smaller model. Do one task at a time, in order, and check "done when" before moving on.
-
-General rules: Astro with TypeScript (stay on Astro 6: Windows Smart App Control on the dev PC blocks native parts of Astro 7), plain CSS, small plain scripts for interaction. No React or other UI framework. Both languages are in each page and the switch only shows or hides them. All links must work under `/<repo-name>/`, because GitHub Pages serves the site from a subfolder. Do not change recipe data to make a test pass.
-
-| # | Task | Done when |
-|---|---|---|
-| 1 | Recipe data and catalog | Done |
-| 2 | Install Node.js, create the Astro project, load the YAML and run the build checks | The build passes, and a misspelled ingredient id stops it with a clear message |
-| 3 | Calorie and amount calculations, with tests | The table above passes, and `3/4`, `3-4` and scaling are tested |
-| 4 | Recipe list and recipe page, with PL/EN switch | All six recipes are readable at 375 px width in both languages |
-| 5 | Search, filters, surprise me | "ogorki" finds the pickles, and surprise me returns only main dishes |
-| 6 | Offline app and GitHub Pages | Installed on the phone, it opens every recipe in airplane mode and picks up a pushed change |
-| 7 | Shopping list | Done |
-| 8 | "Add recipe" form | Done |
-
-## Open questions
-
-None of these block the build.
-
-- **Time:** four recipes have no time in the notebook (both noodle dishes, kimchi pancake and its sauce).
-- **Katsu curry:** how much rice and how many cutlets per serving? Are they cooked fresh for each meal? If so, the shopping list should count them per meal, not for all 12 servings.
-- **Chilli cucumbers:** how many jars, and how long to pasteurize?
-- **Catalog:** calories and weights are mostly typical values and should be checked against the labels of products used often.

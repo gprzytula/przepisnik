@@ -37,7 +37,9 @@ On the owner's Windows PC, if `npm` is not found in Bash: `export PATH="$PATH:/c
 ## Constraints
 
 - **Stay on Astro 6.** Windows Smart App Control blocks native parts of Astro 7 on the owner's PC.
-  `npm audit` warnings that need Astro 7 concern the server and build tools, not the published site.
+  Checked on 2026-12-16: none of the 15 GitHub dependency warnings (Astro, sharp, css-what, esbuild)
+  affects the published site. Check again before using `astro:assets` (image processing), view transitions,
+  dynamic tag or attribute names, or a server, and when a new warning appears.
 - Plain CSS, no UI framework. The base path is `/przepisnik`.
 - Everything must work offline.
 - Both languages are in each page; the switch only shows or hides them.

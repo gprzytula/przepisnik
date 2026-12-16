@@ -1,5 +1,7 @@
 ---
+import T from '../components/T.astro';
 import '../styles/global.css';
+import { homeUrl } from '../lib/site.ts';
 import type { Text } from '../lib/types.ts';
 
 interface Props {
@@ -18,6 +20,8 @@ const titleEn = en || pl;
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#FFF9F3" />
     <title>{titlePl}</title>
+    <link rel="manifest" href={`${homeUrl}manifest.webmanifest`} />
+    <link rel="icon" type="image/png" href={`${homeUrl}icon-192.png`} />
     <script is:inline>
       // Runs before the page is drawn, so the other language never flashes.
       (() => {
@@ -58,6 +62,10 @@ const titleEn = en || pl;
     </script>
   </head>
   <body>
+    <div id="update" class="update" role="status" hidden>
+      <span><T text={{ pl: 'Są nowe przepisy.', en: 'New recipes available.' }} /></span>
+      <button type="button"><T text={{ pl: 'Odśwież', en: 'Refresh' }} /></button>
+    </div>
     <header>
       <slot name="header" />
       <div class="switch">
@@ -70,3 +78,10 @@ const titleEn = en || pl;
     </main>
   </body>
 </html>
+
+<script>
+  import { offline } from '../lib/offline.ts';
+
+  // There is no service worker while developing.
+  if (import.meta.env.PROD) offline();
+</script>

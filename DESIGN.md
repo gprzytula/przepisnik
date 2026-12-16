@@ -2,7 +2,7 @@
 
 A personal recipe app that replaces paper notebooks. It is searchable, can suggest a random meal, and works offline on an Android phone.
 
-Status: design finished (2026-12-16). The recipe data exists; there is no app code yet. Next: task 2 in the build plan.
+Status: tasks 1-6 of the build plan are built. Next: task 7, the shopping list.
 
 ## Decisions
 

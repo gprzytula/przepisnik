@@ -1,0 +1,42 @@
+title:
+  pl: Stek z kalafiora
+category: main
+icon: pancake
+issue: 3
+servings: 2
+time:
+  total: 45
+source: Ania gotuje
+parts:
+  - ingredients:
+      - text:
+          pl: Kalafior 500 g
+      - text:
+          pl: Olej rzepakowy 4 łyżka
+      - text:
+          pl: Słodka papryka 1 łyżka
+      - id: salt
+        qty: 1/2
+        unit: tsp
+      - id: cumin
+        qty: 1/2
+        unit: tsp
+      - text:
+          pl: Kolendra 1/2 łyżeczka
+      - text:
+          pl: Ostra papryka 1/2 łyżeczka
+      - text:
+          pl: Pieprz czarny 1/2 łyżeczka
+      - id: garlic-granules
+        qty: 1/2
+        unit: tsp
+      - id: honey
+        qty: 1
+        unit: tbsp
+steps:
+  - phase: prep
+    text:
+      pl: Kalafiora umyć i pokroić na steki. Przyprawy wymieszać z miodem i oliwą. Posmarować steki.
+  - phase: bake
+    text:
+      pl: Piec w temp. 180 stopni góra-dół lub 170 stopni termoobieg przez 30-35 min.

@@ -125,7 +125,7 @@ There are four screens. The PL/EN switch is in the header of each.
 - A name the catalog does not have can be described: its name in the other language, shop section and, if known, kcal per 100 g. The issue then adds it to `data/ingredients.yaml` (marked `added: <issue>`). Such an entry has no weights, so amounts in spoons or pieces are shown and listed but give no calories until the owner adds `grams`. A name already in the catalog is never changed this way.
 - Each is kept and sent as one line of text: `mąka pszenna 3/4 szkl.`, `[smażenie] Smażyć z obu stron.` The GitHub page shows the same lines.
 - "Add through GitHub" opens the filled-in issue form; a photo is attached there. Without an account, the form sends the recipe (and photo) through the phone's share sheet.
-- `.github/workflows/add-recipe.yml` turns an issue from an account in `.github/recipe-authors.txt` into a recipe, tests and builds it, commits it and publishes. No review. Editing the issue rewrites the recipe.
+- `.github/workflows/add-recipe.yml` turns an issue from an account in `.github/recipe-authors.txt` into a recipe, tests and builds it, commits it and publishes. No review. Editing the issue rewrites the recipe. For other accounts no runner starts (GitHub lists the run as skipped).
 - Lines that do not match the catalog exactly are kept as typed. The recipe then shows no calories and lists them under "To fill in". A step without a `[phase]` gets one guessed from its words.
 - The photo is redrawn on the phone before sharing, so it carries no location. The typed text stays on the phone until cleared.
 - The GitHub issue form (`CONTRIBUTING.md`) remains for people with a GitHub account.

@@ -1,7 +1,8 @@
 name: Add recipe
 
 # A recipe issue from an approved account becomes a recipe on the site.
-# Approved accounts are listed, one per line, in .github/recipe-authors.txt.
+# Approved accounts are listed, one per line, in .github/recipe-authors.txt,
+# and again in the job's "if" below.
 on:
   issues:
     types: [opened, edited]
@@ -13,7 +14,11 @@ permissions:
 
 jobs:
   add:
-    if: contains(github.event.issue.body, '### Nazwa / Name')
+    # For anyone else no runner starts. The names are the same as in the authors file (a test checks).
+    if: >-
+      contains(github.event.issue.body, '### Nazwa / Name') &&
+      contains(fromJSON('["gprzytula","anarojek"]'), github.event.issue.user.login) &&
+      contains(fromJSON('["gprzytula","anarojek"]'), github.event.sender.login)
     runs-on: ubuntu-latest
     env:
       COMMENT_FILE: /tmp/comment.md

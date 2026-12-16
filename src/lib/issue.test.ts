@@ -17,7 +17,7 @@ test('lines with a catalog name become catalog ingredients', () => {
 });
 
 test('everything else is kept as typed', () => {
-  assert.deepEqual(line('boczek wędzony 200 g'), { text: { pl: 'boczek wędzony 200 g' } });
+  assert.deepEqual(line('coś tajnego 200 g'), { text: { pl: 'coś tajnego 200 g' } });
   // The catalog has no weight for this unit.
   assert.deepEqual(line('1 szklanka jajko'), { text: { pl: '1 szklanka jajko' } });
 });

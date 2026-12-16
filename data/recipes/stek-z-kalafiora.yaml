@@ -1,42 +1,69 @@
 title:
   pl: Stek z kalafiora
+  en: Cauliflower steak
 category: main
 icon: pancake
 issue: 3
-servings: 2
+servings: 4
+makes: { pl: 4 steki, en: 4 steaks }
 time:
-  total: 45
+  active: 15
+  total: 55
 source: Ania gotuje
 parts:
   - ingredients:
-      - text:
-          pl: Kalafior 500 g
-      - text:
-          pl: Olej rzepakowy 4 łyżka
-      - text:
-          pl: Słodka papryka 1 łyżka
-      - id: salt
-        qty: 1/2
-        unit: tsp
-      - id: cumin
-        qty: 1/2
-        unit: tsp
-      - text:
-          pl: Kolendra 1/2 łyżeczka
-      - text:
-          pl: Ostra papryka 1/2 łyżeczka
-      - text:
-          pl: Pieprz czarny 1/2 łyżeczka
-      - id: garlic-granules
-        qty: 1/2
-        unit: tsp
-      - id: honey
-        qty: 1
-        unit: tbsp
+      - { id: cauliflower, qty: 2, unit: pcs, note: { pl: "spore; z każdego wychodzą 2 steki", en: "large; each gives 2 steaks" } }
+      - { id: olive-oil, qty: 4, unit: tbsp }
+      - { id: honey, qty: 1, unit: tbsp, note: { pl: płynny, en: runny } }
+  - name: { pl: Przyprawy, en: Spices }
+    ingredients:
+      - { id: sweet-paprika, qty: 1, unit: tbsp }
+      - { id: salt, qty: 1/2, unit: tsp }
+      - { id: cumin, qty: 1/2, unit: tsp }
+      - { id: coriander-ground, qty: 1/2, unit: tsp }
+      - { id: hot-paprika, qty: 1/3, unit: tsp }
+      - { id: black-pepper, qty: 1/3, unit: tsp }
+      - { id: garlic-granules, qty: 1/3, unit: tsp }
+  - name: { pl: Do podania, en: To serve }
+    ingredients:
+      - { id: pomegranate, optional: true, note: { pl: lub czerwone porzeczki, en: or redcurrants } }
+      - { id: parsley, optional: true, note: { pl: lub kolendra, en: or coriander } }
+      - { id: sesame, optional: true }
+  - name: { pl: Sos sezamowy, en: Sesame sauce }
+    ingredients:
+      - { id: tahini, qty: 1, unit: tbsp, optional: true }
+      - { id: lemon-juice, qty: 1, unit: tsp, optional: true }
+      - { id: honey, qty: 1, unit: tsp, optional: true, note: { pl: lub syrop, en: or syrup } }
+      - { id: olive-oil, optional: true, note: { pl: odrobina, en: a little } }
+      - { id: water, optional: true, note: { pl: w razie potrzeby, en: if needed } }
 steps:
   - phase: prep
+    equipment: [board]
     text:
-      pl: Kalafiora umyć i pokroić na steki. Przyprawy wymieszać z miodem i oliwą. Posmarować steki.
+      pl: Kalafiory obrać z liści, odciąć wystający głąb, umyć i dobrze osuszyć. Każdy przekroić na pół wzdłuż głąba.
+      en: Remove the leaves and the protruding stalk, wash the cauliflowers and dry them well. Cut each in half through the stalk.
+  - phase: prep
+    equipment: [board]
+    text:
+      pl: Z każdej połówki wykroić jeden plaster grubości 2-2,5 cm, razem z głąbem. Resztę różyczek zużyć do czegoś innego.
+      en: Cut one 2-2.5 cm thick slice from each half, keeping the stalk. Use the remaining florets for something else.
+  - phase: prep
+    equipment: [bowl]
+    text:
+      pl: Surowe steki dokładnie posmarować z obu stron oliwą i miodem. Przyprawy wymieszać i posypać nimi steki, mniej od spodu, więcej od góry.
+      en: Brush the raw steaks well on both sides with olive oil and honey. Mix the spices and sprinkle them on, less underneath and more on top.
   - phase: bake
+    equipment: [oven]
+    minutes: 35
     text:
-      pl: Piec w temp. 180 stopni góra-dół lub 170 stopni termoobieg przez 30-35 min.
+      pl: Ułożyć bezpośrednio na najcieńszej blaszce. Piec 30-35 min w 180 stopniach (góra-dół) lub 170 (termoobieg), na środku piekarnika lub trochę niżej. Nie obracać; czasem posmarować olejem, który spłynął.
+      en: Lay them straight on your thinnest baking tray. Bake 30-35 min at 180°C (top and bottom heat) or 170°C (fan), in the middle of the oven or a bit lower. Do not flip; now and then brush with the oil from the tray.
+  - phase: bake
+    equipment: [oven]
+    text:
+      pl: Na ostatnie kilka minut włączyć grzałkę od góry, żeby steki się zrumieniły.
+      en: Switch on the top grill for the last few minutes to brown them.
+  - phase: serve
+    text:
+      pl: Posypać sezamem, natką i granatem. Na sos wymieszać tahini, sok z cytryny, miód i odrobinę oliwy, w razie potrzeby rozrzedzić wodą. Dobre na ciepło i na zimno.
+      en: Top with sesame, parsley and pomegranate. For the sauce, mix tahini, lemon juice, honey and a little olive oil, thinning with water if needed. Good warm or cold.

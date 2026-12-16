@@ -1,0 +1,24 @@
+title: { pl: Bibimguksu, en: Bibimguksu }
+category: main
+icon: noodles
+servings: 2
+equipment: [board, pot, bowl]
+parts:
+  - ingredients:
+      - { id: noodles, qty: 170, unit: g }
+      - { id: carrot, qty: 1, unit: pcs }
+      - { id: cucumber, qty: 1, unit: pcs }
+      - { id: lettuce }
+      - { id: chives }
+      - { id: nori }
+      - { id: kimchi }
+      - { id: egg, qty: 2, unit: pcs }
+  - name: { pl: Sos, en: Sauce }
+    ingredients:
+      - { id: sugar, qty: 1, unit: tbsp }
+      - { id: garlic, qty: 1, unit: clove }
+      - { id: sesame, qty: 1, unit: tbsp }
+      - { id: sesame-oil, qty: 1, unit: tbsp }
+      - { id: gochujang, qty: 2, unit: tbsp }
+      - { id: soy-sauce, qty: 1, unit: tbsp }
+      - { id: rice-vinegar, qty: 2, unit: tbsp }

@@ -1,0 +1,270 @@
+---
+import T from '../../components/T.astro';
+import Layout from '../../layouts/Layout.astro';
+import { DEFAULT_FRYING, formatAmount, parseQty } from '../../lib/amounts.ts';
+import { calories } from '../../lib/calories.ts';
+import { loadData } from '../../lib/data.ts';
+import { formatMinutes, mealWord, recipeEquipment, recipeTime } from '../../lib/format.ts';
+import { homeUrl, iconSvg, recipeUrl } from '../../lib/site.ts';
+import type { Qty, Recipe } from '../../lib/types.ts';
+
+export function getStaticPaths() {
+  return loadData().recipes.map((recipe) => ({ params: { id: recipe.id }, props: { recipe } }));
+}
+
+interface Props {
+  recipe: Recipe;
+}
+
+const { recipe } = Astro.props;
+const { recipes, catalog, labels } = loadData();
+const { servings, steps = [] } = recipe;
+
+const { total, perServing, missing } = calories(recipe, catalog);
+const time = recipeTime(recipe);
+const equipment = recipeEquipment(recipe);
+const goesWith = (recipe.goes_with ?? []).map((id) => recipes.find((other) => other.id === id)!);
+const parts = recipe.parts.map((part) => ({
+  name: part.type ? labels.part_types[part.type] : part.name,
+  ingredients: part.ingredients ?? (part.type === 'frying' ? [DEFAULT_FRYING] : []),
+}));
+
+const LANGS = ['pl', 'en'] as const;
+const amount = (qty: Qty, unit: string) =>
+  LANGS.map((lang) => {
+    const range = parseQty(qty);
+    return { lang, range, number: formatAmount(range, unit, lang) };
+  });
+
+const about = missing.length > 0;
+---
+
+<Layout title={recipe.title}>
+  <a slot="header" class="back" href={homeUrl}>
+    <span aria-hidden="true">←</span>
+    <T text={{ pl: 'wróć', en: 'back' }} />
+  </a>
+
+  <article data-servings={servings}>
+    <span class="icon big" aria-hidden="true" set:html={iconSvg(recipe.icon)} />
+    <h1><T text={recipe.title} /></h1>
+
+    <div class="facts">
+      {
+        perServing !== undefined ? (
+          <p>
+            {about && <T text={{ pl: 'ok.', en: 'about' }} />} {Math.round(perServing)} kcal /{' '}
+            <T text={{ pl: 'porcja', en: 'serving' }} />
+          </p>
+        ) : (
+          total !== undefined && (
+            <p>
+              {about && <T text={{ pl: 'ok.', en: 'about' }} />}{' '}
+              <span data-kcal={total}>{Math.round(total)}</span> kcal{' '}
+              <T text={{ pl: 'całość', en: 'in total' }} />
+            </p>
+          )
+        )
+      }
+      {
+        about && (
+          <p>
+            <T text={{ pl: 'bez:', en: 'without:' }} />{' '}
+            {missing.map((id, i) => (
+              <Fragment set:text={i > 0 ? ', ' : ''} />
+              <T text={catalog[id].name} />
+            ))}
+          </p>
+        )
+      }
+      {
+        time && (
+          <p>
+            {time.atLeast && <T text={{ pl: 'co najmniej', en: 'at least' }} />}{' '}
+            {formatMinutes(time.minutes)}
+          </p>
+        )
+      }
+      {
+        recipe.makes?.qty !== undefined && (
+          <p>
+            <T text={{ pl: recipe.makes.pl, en: recipe.makes.en }} />:{' '}
+            {LANGS.map((lang) => (
+              <span data-l={lang}>
+                <span data-n={lang} data-unit="pcs" {...{ 'data-min': parseQty(recipe.makes!.qty!).min, 'data-max': parseQty(recipe.makes!.qty!).max }}>
+                  {formatAmount(parseQty(recipe.makes!.qty!), 'pcs', lang)}
+                </span>
+              </span>
+            ))}
+          </p>
+        )
+      }
+      {recipe.source && <p><T text={{ pl: 'źródło:', en: 'source:' }} /> {recipe.source}</p>}
+    </div>
+
+    {
+      servings !== undefined ? (
+        <div class="scale">
+          <span><T text={{ pl: 'Porcje:', en: 'Servings:' }} /></span>
+          <button type="button" data-step="-1">
+            <span aria-hidden="true">−</span>
+            <span class="hidden"><T text={{ pl: 'mniej porcji', en: 'fewer servings' }} /></span>
+          </button>
+          <output>{servings}</output>
+          <button type="button" data-step="1">
+            <span aria-hidden="true">+</span>
+            <span class="hidden"><T text={{ pl: 'więcej porcji', en: 'more servings' }} /></span>
+          </button>
+          {recipe.category === 'main' && (
+            <span class="meals">
+              {LANGS.map((lang) => (
+                <span data-l={lang} data-meals={lang}>
+                  = {formatAmount(parseQty(servings / 2), 'pcs', lang)} {mealWord(servings / 2, lang)}
+                </span>
+              ))}
+            </span>
+          )}
+        </div>
+      ) : (
+        <div class="scale">
+          <span><T text={{ pl: 'Ilość:', en: 'Amount:' }} /></span>
+          {[0.5, 1, 2].map((factor) => (
+            <button type="button" data-factor={factor} aria-pressed={factor === 1 ? 'true' : 'false'}>
+              ×{factor === 0.5 ? '½' : factor}
+            </button>
+          ))}
+        </div>
+      )
+    }
+
+    {
+      equipment.length > 0 && (
+        <section>
+          <h2><T text={{ pl: 'Potrzebne', en: 'You need' }} /></h2>
+          <ul class="chips">
+            {equipment.map((id) => (
+              <li><T text={labels.equipment[id]} /></li>
+            ))}
+          </ul>
+        </section>
+      )
+    }
+
+    <section>
+      <h2><T text={{ pl: 'Składniki', en: 'Ingredients' }} /></h2>
+      {
+        parts.map((part) => (
+          <>
+            {part.name && <h3><T text={part.name} /></h3>}
+            <ul class="ingredients">
+              {part.ingredients.map(({ id, qty, unit, optional, note }) => (
+                <li>
+                  <span>
+                    <T text={catalog[id].name} />
+                    {note && <> (<T text={note} />)</>}
+                    {optional && <> – <T text={{ pl: 'opcjonalnie', en: 'optional' }} /></>}
+                  </span>
+                  <span class="amount">
+                    {qty !== undefined && unit !== undefined ? (
+                      amount(qty, unit).map(({ lang, range, number }) => (
+                        <span lang={lang} data-l={lang}>
+                          <span data-n={lang} data-unit={unit} data-min={range.min} data-max={range.max}>
+                            {number}
+                          </span>{' '}
+                          {labels.units[unit][lang]}
+                        </span>
+                      ))
+                    ) : (
+                      <T text={{ pl: 'do smaku', en: 'to taste' }} />
+                    )}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </>
+        ))
+      }
+    </section>
+
+    {
+      steps.length > 0 && (
+        <section>
+          <h2><T text={{ pl: 'Przygotowanie', en: 'Method' }} /></h2>
+          <ol class="steps">
+            {steps.map((step) => (
+              <li style={{ background: labels.phases[step.phase].color }}>
+                <p class="phase">
+                  <T text={labels.phases[step.phase]} />
+                  {step.minutes !== undefined && <> · {formatMinutes(step.minutes)}</>}
+                </p>
+                <p><T text={step.text} /></p>
+              </li>
+            ))}
+          </ol>
+        </section>
+      )
+    }
+
+    {
+      goesWith.length > 0 && (
+        <section>
+          <h2><T text={{ pl: 'Pasuje do', en: 'Goes with' }} /></h2>
+          <ul class="links">
+            {goesWith.map((other) => (
+              <li><a href={recipeUrl(other.id)}><T text={other.title} /></a></li>
+            ))}
+          </ul>
+        </section>
+      )
+    }
+  </article>
+</Layout>
+
+<script>
+  import { formatAmount } from '../../lib/amounts.ts';
+  import { mealWord } from '../../lib/format.ts';
+  import type { Text } from '../../lib/types.ts';
+
+  const article = document.querySelector('article')!;
+  const all = (selector: string) => article.querySelectorAll<HTMLElement>(selector);
+
+  /** Rewrites every amount for `factor` times the recipe. */
+  function scale(factor: number) {
+    for (const el of all('[data-n]')) {
+      const { min, max, unit, n } = el.dataset;
+      const range = { min: Number(min) * factor, max: Number(max) * factor };
+      el.textContent = formatAmount(range, unit!, n as keyof Text);
+    }
+    for (const el of all('[data-kcal]')) {
+      el.textContent = String(Math.round(Number(el.dataset.kcal) * factor));
+    }
+  }
+
+  const base = Number(article.dataset.servings);
+  let wanted = base;
+
+  article.addEventListener('click', (event) => {
+    const button = (event.target as Element).closest('button');
+    if (!button) return;
+    const { step, factor } = button.dataset;
+
+    if (factor) {
+      for (const other of all('[data-factor]')) {
+        other.setAttribute('aria-pressed', String(other === button));
+      }
+      scale(Number(factor));
+      return;
+    }
+
+    // Recipes for 1½ servings, say, still step down to the smallest amount.
+    wanted = Math.max(Math.min(base, 1), wanted + Number(step));
+    article.querySelector('output')!.textContent = String(wanted);
+    for (const el of all('[data-meals]')) {
+      const lang = el.dataset.meals as keyof Text;
+      const meals = wanted / 2;
+      const number = formatAmount({ min: meals, max: meals }, 'pcs', lang);
+      el.textContent = `= ${number} ${mealWord(meals, lang)}`;
+    }
+    scale(wanted / base);
+  });
+</script>

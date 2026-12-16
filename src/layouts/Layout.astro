@@ -1,0 +1,72 @@
+---
+import '../styles/global.css';
+import type { Text } from '../lib/types.ts';
+
+interface Props {
+  title: Text;
+}
+
+const { pl, en } = Astro.props.title;
+const titlePl = pl || en;
+const titleEn = en || pl;
+---
+
+<!doctype html>
+<html lang="pl" data-lang="pl" data-title-pl={titlePl} data-title-en={titleEn}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#FFF9F3" />
+    <title>{titlePl}</title>
+    <script is:inline>
+      // Runs before the page is drawn, so the other language never flashes.
+      (() => {
+        const root = document.documentElement;
+        const set = (lang) => {
+          root.lang = root.dataset.lang = lang;
+          document.title = root.getAttribute(`data-title-${lang}`);
+          for (const input of document.querySelectorAll('[data-placeholder-pl]')) {
+            input.placeholder = input.getAttribute(`data-placeholder-${lang}`);
+          }
+          for (const button of document.querySelectorAll('[data-set-lang]')) {
+            button.setAttribute('aria-pressed', button.dataset.setLang === lang);
+          }
+        };
+        const current = () => {
+          try {
+            const saved = localStorage.getItem('lang');
+            if (saved === 'pl' || saved === 'en') return saved;
+          } catch {}
+          // The first language follows the phone, with Polish as the fallback.
+          const phone = navigator.languages.find((l) => /^(pl|en)\b/i.test(l));
+          return phone?.toLowerCase().startsWith('en') ? 'en' : 'pl';
+        };
+
+        set(current());
+        document.addEventListener('DOMContentLoaded', () => set(current()));
+        // A page restored by the back button may have the old language.
+        addEventListener('pageshow', () => set(current()));
+        document.addEventListener('click', (event) => {
+          const lang = event.target.closest('[data-set-lang]')?.dataset.setLang;
+          if (!lang) return;
+          try {
+            localStorage.setItem('lang', lang);
+          } catch {}
+          set(lang);
+        });
+      })();
+    </script>
+  </head>
+  <body>
+    <header>
+      <slot name="header" />
+      <div class="switch">
+        <button type="button" data-set-lang="pl" aria-label="Polski">PL</button>
+        <button type="button" data-set-lang="en" aria-label="English">EN</button>
+      </div>
+    </header>
+    <main>
+      <slot />
+    </main>
+  </body>
+</html>

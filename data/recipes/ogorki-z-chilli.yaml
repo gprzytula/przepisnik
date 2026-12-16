@@ -1,0 +1,35 @@
+title: { pl: Ogórki z chilli, en: Chilli pickled cucumbers }
+category: preserve
+icon: jar
+parts:
+  - ingredients:
+      - { id: cucumber, qty: 3.5, unit: kg }
+      - { id: salt, qty: 5, unit: tsp }
+      - { id: garlic, qty: 2, unit: head }
+      - { id: chilli-powder, qty: 3, unit: tsp, note: { pl: płaskie, en: level } }
+  - name: { pl: Zalewa, en: Brine }
+    ingredients:
+      - { id: oil, qty: 6, unit: tbsp }
+      - { id: vinegar, qty: 2, unit: cup }
+      - { id: sugar, qty: 3, unit: cup }
+steps:
+  - phase: prep
+    equipment: [board, bowl]
+    text: { pl: Ogórki pokroić w krążki i posolić., en: Slice the cucumbers into rounds and salt them. }
+  - phase: rest
+    minutes: 360
+    text: { pl: Odstawić na 6 godzin., en: Leave for 6 hours. }
+  - phase: prep
+    equipment: [board]
+    text: { pl: "Odlać sok, dodać posiekany czosnek i chilli, wymieszać.", en: "Drain off the juice, add chopped garlic and chilli, and mix." }
+  - phase: cook
+    equipment: [pot]
+    text: { pl: Zagotować składniki zalewy i gorącą zalać ogórki., en: Boil the brine ingredients and pour it hot over the cucumbers. }
+  - phase: rest
+    minutes: 720
+    text: { pl: Odstawić na 12 godzin., en: Leave for 12 hours. }
+  - phase: cook
+    equipment: [jars, pot]
+    text: { pl: Przełożyć do słoików i pasteryzować., en: Transfer to jars and pasteurize. }
+review:
+  - Number of jars and pasteurizing time are not in the notebook.

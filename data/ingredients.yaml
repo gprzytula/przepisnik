@@ -1,0 +1,63 @@
+# Ingredient catalog: each ingredient is described once and used by every recipe.
+#
+# kcal:       per 100 g. Typical values, NOT checked against product labels yet.
+# grams:      weight of one unit (see units in labels.yaml)
+# aisle:      shop section, used to group the shopping list
+# staple:     usually at home, so listed under "check at home"
+# negligible: if the amount is missing, the calorie note doesn't mention it
+# shop:       false = never put on the shopping list
+
+# --- sauces and pastes ---
+soy-sauce:      { name: { pl: sos sojowy, en: soy sauce }, kcal: 60, grams: { tbsp: 18, tsp: 6 }, aisle: asian, staple: true }
+oyster-sauce:   { name: { pl: sos ostrygowy, en: oyster sauce }, kcal: 90, grams: { tbsp: 18, tsp: 6 }, aisle: asian, staple: true }
+worcestershire: { name: { pl: sos Worcestershire, en: Worcestershire sauce }, kcal: 78, grams: { tbsp: 17, tsp: 6 }, aisle: sauces }
+ketchup:        { name: { pl: ketchup, en: ketchup }, kcal: 110, grams: { tbsp: 17 }, aisle: sauces, staple: true }
+gochujang:      { name: { pl: pasta gochujang, en: gochujang paste }, kcal: 220, grams: { tbsp: 20 }, aisle: asian }
+tomato-paste:   { name: { pl: koncentrat pomidorowy, en: tomato paste }, kcal: 90, grams: { tbsp: 18 }, aisle: sauces }
+peanut-butter:  { name: { pl: masło orzechowe, en: peanut butter }, kcal: 600, grams: { tbsp: 20 }, aisle: sauces }  # 20 g per tbsp: from the notebook
+curry-roux:     { name: { pl: kostka curry, en: curry roux }, kcal: 510, grams: {}, aisle: asian }
+
+# --- oils, vinegars, sweet ---
+oil:            { name: { pl: olej, en: oil }, kcal: 884, grams: { tbsp: 14, tsp: 4.5 }, aisle: dry, staple: true }
+sesame-oil:     { name: { pl: olej sezamowy, en: sesame oil }, kcal: 884, grams: { tbsp: 14, tsp: 4.5 }, aisle: asian, staple: true }
+vinegar:        { name: { pl: ocet, en: vinegar }, kcal: 18, grams: { tbsp: 15, tsp: 5, cup: 240 }, aisle: dry, staple: true }
+rice-vinegar:   { name: { pl: ocet ryżowy, en: rice vinegar }, kcal: 18, grams: { tbsp: 15, tsp: 5 }, aisle: asian, staple: true }
+sugar:          { name: { pl: cukier, en: sugar }, kcal: 400, grams: { tbsp: 12.5, tsp: 4, cup: 200, pinch: 0.3 }, aisle: dry, staple: true }
+honey:          { name: { pl: miód, en: honey }, kcal: 304, grams: { tbsp: 21, tsp: 7 }, aisle: dry, staple: true }
+
+# --- spices ---
+salt:           { name: { pl: sól, en: salt }, kcal: 0, grams: { tbsp: 18, tsp: 6, pinch: 0.4 }, aisle: spices, staple: true, negligible: true }
+chilli:         { name: { pl: chilli w płatkach, en: chilli flakes }, kcal: 300, grams: { tbsp: 7, tsp: 2.5 }, aisle: spices, staple: true, negligible: true }
+chilli-powder:  { name: { pl: chilli mielone, en: chilli powder }, kcal: 300, grams: { tbsp: 8, tsp: 2.7 }, aisle: spices, staple: true, negligible: true }
+gochugaru:      { name: { pl: gochugaru, en: gochugaru }, kcal: 300, grams: { tbsp: 7, tsp: 2.5 }, aisle: asian, staple: true, negligible: true }
+cumin:          { name: { pl: kumin, en: cumin }, kcal: 375, grams: { tbsp: 7, tsp: 2.5 }, aisle: spices, staple: true, negligible: true }
+stock-cube:     { name: { pl: kostka rosołowa, en: stock cube }, kcal: 200, grams: { pcs: 10 }, aisle: spices, staple: true }
+sesame:         { name: { pl: sezam, en: sesame seeds }, kcal: 600, grams: { tbsp: 9, tsp: 3 }, aisle: dry, staple: true }
+
+# --- dry goods ---
+wheat-flour:    { name: { pl: mąka pszenna, en: wheat flour }, kcal: 350, grams: { cup: 125, tbsp: 8 }, aisle: dry, staple: true }
+rice-flour:     { name: { pl: mąka ryżowa, en: rice flour }, kcal: 360, grams: { cup: 150, tbsp: 10 }, aisle: dry }
+noodles:        { name: { pl: makaron, en: noodles }, kcal: 350, grams: {}, aisle: asian }
+udon:           { name: { pl: makaron udon, en: udon noodles }, kcal: 150, grams: { pack: 200 }, aisle: asian }  # from the package
+rice:           { name: { pl: ryż, en: rice }, kcal: 350, grams: { cup: 190 }, aisle: dry, staple: true }
+nori:           { name: { pl: nori, en: nori }, kcal: 300, grams: { pcs: 2.5 }, aisle: asian, negligible: true }
+
+# --- vegetables ---
+onion:          { name: { pl: cebula, en: onion }, kcal: 40, grams: { pcs: 110, large: 180 }, aisle: vegetables }
+spring-onion:   { name: { pl: dymka, en: spring onion }, kcal: 32, grams: { pcs: 15 }, aisle: vegetables, negligible: true }
+chives:         { name: { pl: szczypiorek, en: chives }, kcal: 30, grams: { tbsp: 3 }, aisle: vegetables, negligible: true }
+garlic:         { name: { pl: czosnek, en: garlic }, kcal: 149, grams: { clove: 4, head: 40 }, aisle: vegetables }
+ginger:         { name: { pl: imbir, en: ginger }, kcal: 80, grams: { tsp: 4, tbsp: 12 }, aisle: vegetables }
+carrot:         { name: { pl: marchew, en: carrot }, kcal: 41, grams: { pcs: 80 }, aisle: vegetables }
+potato:         { name: { pl: ziemniak, en: potato }, kcal: 77, grams: { pcs: 120 }, aisle: vegetables }
+cucumber:       { name: { pl: ogórek, en: cucumber }, kcal: 15, grams: { pcs: 200 }, aisle: vegetables }
+lettuce:        { name: { pl: sałata, en: lettuce }, kcal: 15, grams: { pcs: 300 }, aisle: vegetables, negligible: true }
+kimchi:         { name: { pl: kimchi, en: kimchi }, kcal: 20, grams: { cup: 150, tbsp: 10 }, aisle: asian }
+kimchi-juice:   { name: { pl: sok z kimchi, en: kimchi juice }, kcal: 15, grams: { tbsp: 15 }, aisle: asian, shop: false }
+
+# --- fridge and meat ---
+egg:            { name: { pl: jajko, en: egg }, kcal: 143, grams: { pcs: 55 }, aisle: fridge }
+butter:         { name: { pl: masło, en: butter }, kcal: 740, grams: { tbsp: 14, tsp: 5 }, aisle: fridge }
+chicken-cutlet: { name: { pl: kotlet z kurczaka, en: chicken cutlet }, kcal: 250, grams: { pcs: 150 }, aisle: meat }
+
+water:          { name: { pl: woda, en: water }, kcal: 0, grams: { tbsp: 15, tsp: 5, cup: 240 }, aisle: dry, shop: false, negligible: true }

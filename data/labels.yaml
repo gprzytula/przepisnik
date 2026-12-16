@@ -1,0 +1,54 @@
+# Words shared by all recipes, translated once.
+
+categories:
+  main:     { pl: danie, en: main dish }      # "surprise me" picks only from these by default
+  side:     { pl: dodatek, en: side }
+  sauce:    { pl: sos, en: sauce }
+  preserve: { pl: przetwory, en: preserve }
+  snack:    { pl: przekąska, en: snack }
+
+tags:         # a recipe can have any number of these, next to its one category
+  od-mamy: { pl: od mamy, en: from mum }
+  nasze:   { pl: nasze, en: ours }
+
+phases:       # color = pastel background of the step
+  prep:  { pl: przygotowanie, en: prep, color: "#CDEAD9" }
+  cook:  { pl: gotowanie, en: cooking, color: "#FFDCC2" }
+  fry:   { pl: smażenie, en: frying, color: "#FFCFD2" }
+  bake:  { pl: pieczenie, en: baking, color: "#FFEFB8" }
+  rest:  { pl: czekanie, en: resting, color: "#DDD6F3" }
+  serve: { pl: podanie, en: serving, color: "#CFE6F5" }
+
+equipment:
+  board:      { pl: deska i nóż, en: board and knife }
+  bowl:       { pl: miska, en: bowl }
+  frying-pan: { pl: patelnia, en: frying pan }
+  pot:        { pl: garnek, en: pot }
+  blender:    { pl: blender, en: blender }
+  jars:       { pl: słoiki, en: jars }
+
+units:        # ml is used for volumes; the notebook uses 1 cup = 240 ml (8 cups = 1920 ml)
+  g:     { pl: g, en: g }
+  kg:    { pl: kg, en: kg }
+  ml:    { pl: ml, en: ml }
+  tsp:   { pl: łyżeczka, en: tsp, ml: 5 }
+  tbsp:  { pl: łyżka, en: tbsp, ml: 15 }
+  cup:   { pl: szkl., en: cup, ml: 240 }
+  pcs:   { pl: szt., en: pcs }
+  large: { pl: szt. (duże), en: pcs (large) }
+  clove: { pl: ząbek, en: clove }
+  head:  { pl: główka, en: head }
+  pinch: { pl: szczypta, en: pinch }
+  pack:  { pl: opak., en: pack }
+
+aisles:
+  vegetables: { pl: warzywa, en: vegetables }
+  meat:       { pl: mięso, en: meat }
+  fridge:     { pl: lodówka, en: fridge }
+  asian:      { pl: kuchnia azjatycka, en: Asian food }
+  sauces:     { pl: sosy i pasty, en: sauces and pastes }
+  dry:        { pl: produkty suche, en: dry goods }
+  spices:     { pl: przyprawy, en: spices }
+
+part_types:   # ingredient groups with a fixed name
+  frying: { pl: Do smażenia, en: For frying }

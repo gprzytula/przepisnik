@@ -1,0 +1,19 @@
+title: { pl: Placek z kimchi, en: Kimchi pancake }
+category: main
+icon: pancake
+servings: 2
+makes: { qty: 2, pl: placki, en: pancakes }
+equipment: [board, bowl, frying-pan]
+goes_with: [sos-do-placka-z-kimchi]
+parts:
+  - ingredients:
+      - { id: wheat-flour, qty: 3/4, unit: cup }
+      - { id: rice-flour, qty: 1/4, unit: cup }
+      - { id: water, qty: 1/2, unit: cup }
+      - { id: egg, qty: 1, unit: pcs }
+      - { id: kimchi, qty: 1, unit: cup }
+      - { id: kimchi-juice, qty: 3-4, unit: tbsp }
+      - { id: spring-onion, qty: 1, unit: pcs }
+      - { id: salt, qty: 1, unit: pinch }
+      - { id: sugar, qty: 1, unit: pinch }
+  - type: frying

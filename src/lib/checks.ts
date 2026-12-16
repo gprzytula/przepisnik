@@ -1,0 +1,144 @@
+import { DEFAULT_FRYING } from './amounts.ts';
+import type { CatalogEntry, Labels, Recipe } from './types.ts';
+
+export interface CheckInput {
+  recipes: { file: string; recipe: Recipe }[];
+  catalog: Record<string, CatalogEntry>;
+  labels: Labels;
+  icons: Set<string>;
+}
+
+export interface CheckResult {
+  errors: string[];
+  warnings: string[];
+}
+
+// Units that are already a weight and never need one in the catalog.
+const WEIGHT_UNITS = new Set(['g', 'kg']);
+
+const QTY = /^\d+(\.\d+)?(\/\d+)?(-\d+(\.\d+)?(\/\d+)?)?$/;
+
+const isObject = (value: unknown): value is Record<string, unknown> =>
+  typeof value === 'object' && value !== null && !Array.isArray(value);
+
+export function checkRecipes({ recipes, catalog, labels, icons }: CheckInput): CheckResult {
+  const errors: string[] = [];
+  const warnings: string[] = [];
+  const recipeIds = new Set(recipes.map(({ recipe }) => recipe?.id));
+
+  for (const { file, recipe } of recipes) {
+    const error = (field: string, message: string) => errors.push(`${file}: ${field}: ${message}`);
+
+    const known = (field: string, kind: string, value: unknown, table: object) => {
+      if (typeof value !== 'string' || !Object.hasOwn(table, value)) {
+        error(field, value === undefined ? `missing ${kind}` : `unknown ${kind} "${value}"`);
+      }
+    };
+
+    const list = (field: string, value: unknown): unknown[] => {
+      if (value === undefined) return [];
+      if (Array.isArray(value)) return value;
+      error(field, 'must be a list');
+      return [];
+    };
+
+    // Catches typos, and unquoted commas that silently split a text in { pl, en }.
+    const text = (field: string, value: unknown, extra: string[] = []) => {
+      if (!isObject(value) || !(value.pl || value.en)) {
+        error(field, 'needs a "pl" or "en" text');
+        return;
+      }
+      for (const key of Object.keys(value)) {
+        if (!['pl', 'en', ...extra].includes(key)) {
+          error(`${field}.${key}`, 'unexpected key (a text with a comma must be in quotes)');
+        }
+      }
+    };
+
+    const equipment = (field: string, value: unknown) =>
+      list(field, value).forEach((item, i) =>
+        known(`${field}[${i}]`, 'equipment', item, labels.equipment),
+      );
+
+    const ingredient = (field: string, item: unknown) => {
+      if (!isObject(item)) return error(field, 'must be an ingredient { id, qty, unit }');
+      const { id, qty, unit, note } = item;
+      known(`${field}.id`, 'ingredient', id, catalog);
+      if (note !== undefined) text(`${field}.note`, note);
+      if (qty !== undefined && !(typeof qty === 'number' || (typeof qty === 'string' && QTY.test(qty)))) {
+        error(`${field}.qty`, `"${qty}" is not a number, fraction or range`);
+      }
+      if (unit === undefined) {
+        if (qty !== undefined) error(`${field}.unit`, 'an amount needs a unit');
+        return;
+      }
+      known(`${field}.unit`, 'unit', unit, labels.units);
+      const entry = typeof id === 'string' ? catalog[id] : undefined;
+      if (
+        entry &&
+        typeof unit === 'string' &&
+        Object.hasOwn(labels.units, unit) &&
+        !WEIGHT_UNITS.has(unit) &&
+        entry.grams?.[unit] === undefined
+      ) {
+        error(`${field}.unit`, `"${id}" has no weight for unit "${unit}" in ingredients.yaml`);
+      }
+    };
+
+    if (!isObject(recipe)) {
+      error('(file)', 'is empty or not a recipe');
+      continue;
+    }
+
+    text('title', recipe.title);
+    known('category', 'category', recipe.category, labels.categories);
+    list('tags', recipe.tags).forEach((tag, i) => known(`tags[${i}]`, 'tag', tag, labels.tags));
+    if (recipe.icon !== undefined && !icons.has(recipe.icon)) {
+      error('icon', `unknown icon "${recipe.icon}" (no icons/${recipe.icon}.svg)`);
+    }
+    if (recipe.makes !== undefined) text('makes', recipe.makes, ['qty']);
+    list('goes_with', recipe.goes_with).forEach((id, i) => {
+      if (!recipeIds.has(id as string)) error(`goes_with[${i}]`, `unknown recipe "${id}"`);
+    });
+    equipment('equipment', recipe.equipment);
+
+    const parts = list('parts', recipe.parts);
+    if (parts.length === 0) error('parts', 'at least one part is required');
+
+    let hasFryingPart = false;
+    parts.forEach((part, p) => {
+      const field = `parts[${p}]`;
+      if (!isObject(part)) return error(field, 'must be a part with ingredients');
+      if (part.name !== undefined) text(`${field}.name`, part.name);
+      if (part.type !== undefined) known(`${field}.type`, 'part type', part.type, labels.part_types);
+      if (part.type === 'frying') hasFryingPart = true;
+
+      if (part.ingredients === undefined) {
+        if (part.type === 'frying') ingredient(`${field} (default oil)`, DEFAULT_FRYING);
+        else error(`${field}.ingredients`, 'missing ingredients');
+        return;
+      }
+      list(`${field}.ingredients`, part.ingredients).forEach((item, i) =>
+        ingredient(`${field}.ingredients[${i}]`, item),
+      );
+    });
+
+    let fries = Array.isArray(recipe.equipment) && recipe.equipment.includes('frying-pan');
+    list('steps', recipe.steps).forEach((step, s) => {
+      const field = `steps[${s}]`;
+      if (!isObject(step)) return error(field, 'must be a step with text and phase');
+      text(`${field}.text`, step.text);
+      known(`${field}.phase`, 'phase', step.phase, labels.phases);
+      equipment(`${field}.equipment`, step.equipment);
+      if (step.phase === 'fry' || (Array.isArray(step.equipment) && step.equipment.includes('frying-pan'))) {
+        fries = true;
+      }
+    });
+
+    if (fries && !hasFryingPart) {
+      warnings.push(`${file}: parts: the recipe fries but has no "type: frying" part`);
+    }
+  }
+
+  return { errors, warnings };
+}

@@ -1,0 +1,60 @@
+title: { pl: Japońskie katsu curry, en: Japanese katsu curry }
+source: Aaron and Claire
+category: main
+icon: curry
+servings: 12
+parts:
+  - ingredients:
+      - { id: onion, qty: 4, unit: large }
+      - { id: carrot, qty: 200, unit: g }
+      - { id: potato, qty: 3, unit: pcs }
+      - { id: tomato-paste, qty: 3, unit: tbsp }
+      - { id: cumin, qty: 1, unit: tbsp }
+      - { id: water, qty: 8, unit: cup }
+      - { id: stock-cube, qty: 3, unit: pcs }
+      - { id: soy-sauce, qty: 1, unit: tbsp }
+      - { id: worcestershire, qty: 1, unit: tbsp }
+      - { id: curry-roux, qty: 220, unit: g, note: { pl: 1 opakowanie, en: 1 pack } }
+      - { id: butter, qty: 2, unit: tbsp }
+  - type: frying
+    ingredients:
+      - { id: oil, qty: 4, unit: tbsp }
+  - name: { pl: Do podania, en: To serve }
+    ingredients:
+      - { id: rice }
+      - { id: chicken-cutlet }
+  - name: { pl: Sos tonkatsu, en: Tonkatsu sauce }
+    ingredients:
+      - { id: worcestershire, qty: 4.5, unit: tbsp }
+      - { id: ketchup, qty: 5, unit: tbsp }
+      - { id: oyster-sauce, qty: 2, unit: tbsp }
+      - { id: sugar, qty: 2, unit: tbsp }
+steps:
+  - phase: prep
+    equipment: [board]
+    text: { pl: "Cebulę kroimy w cienkie piórka, marchew i ziemniaki w kwadraty.", en: "Slice the onions thinly; dice the carrots and potatoes." }
+  - phase: fry
+    equipment: [frying-pan]
+    minutes: 10
+    text: { pl: Na patelni rozgrzewamy 1 łyżkę oleju. Podsmażamy marchew i ziemniaki., en: Heat 1 tbsp of oil in a frying pan. Fry the carrots and potatoes. }
+  - phase: fry
+    equipment: [pot]
+    minutes: 40
+    text: { pl: W garnku rozgrzewamy 3 łyżki oleju i karmelizujemy cebulę., en: Heat 3 tbsp of oil in a pot and caramelize the onions. }
+  - phase: fry
+    equipment: [pot]
+    minutes: 1
+    text: { pl: "Do cebuli dodajemy koncentrat i kumin, mieszamy i smażymy.", en: "Add the tomato paste and cumin to the onions, stir and fry." }
+  - phase: cook
+    equipment: [pot]
+    minutes: 30
+    text: { pl: "Dodajemy wodę, kostki rosołowe, sos sojowy, sos Worcestershire, ziemniaki i marchew. Mieszamy, przykrywamy i gotujemy na średnim ogniu.", en: "Add the water, stock cubes, soy sauce, Worcestershire sauce, potatoes and carrots. Stir, cover and cook over medium heat." }
+  - phase: cook
+    equipment: [pot, blender]
+    text: { pl: "Zdejmujemy z ognia. Dodajemy masło i kostkę curry, mieszamy, aż się rozpuszczą. Blendujemy na gładko.", en: "Take off the heat. Add the butter and curry roux and stir until melted. Blend until smooth." }
+  - phase: cook
+    text: { pl: Przygotowujemy kotlety i ryż., en: Prepare the cutlets and rice. }
+  - phase: serve
+    text: { pl: Podajemy i polewamy sosem do curry., en: Serve and pour the curry sauce over the top. }
+review:
+  - The amounts of rice and cutlets are not in the notebook.

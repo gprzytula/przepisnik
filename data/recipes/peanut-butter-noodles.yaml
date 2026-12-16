@@ -1,0 +1,19 @@
+title: { pl: Makaron z masłem orzechowym, en: Peanut butter noodles }
+category: main
+icon: noodles
+servings: 2
+equipment: [pot, bowl]
+parts:
+  - ingredients:
+      - { id: udon, qty: 2, unit: pack }
+  - name: { pl: Sos, en: Sauce }
+    ingredients:
+      - { id: peanut-butter, qty: 3, unit: tbsp }
+      - { id: soy-sauce, qty: 1, unit: tbsp }
+      - { id: oyster-sauce, qty: 1, unit: tbsp }
+      - { id: stock-cube, qty: 1/2, unit: pcs }
+      - { id: vinegar, qty: 1, unit: tbsp }
+      - { id: sugar, qty: 1, unit: tsp }
+      - { id: gochugaru, qty: 1, unit: tbsp }
+      - { id: sesame-oil, qty: 1, unit: tbsp }
+      - { id: ginger, qty: 1/2, unit: tsp }

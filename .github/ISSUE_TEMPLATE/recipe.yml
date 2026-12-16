@@ -1,0 +1,59 @@
+name: "Przepis / Recipe"
+description: Zaproponuj przepis, po polsku lub angielsku. Suggest a recipe, in Polish or English.
+title: "[Recipe] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Napisz tak, jak masz w zeszycie, resztą zajmie się właściciel. Write it as it is in your notebook; the owner does the rest.
+
+        **To repozytorium jest publiczne**: bez nazwisk, adresów i innych prywatnych danych. **This repository is public**: no surnames, addresses or other private details.
+  - type: input
+    id: title
+    attributes:
+      label: Nazwa / Name
+    validations:
+      required: true
+  - type: dropdown
+    id: category
+    attributes:
+      label: Kategoria / Category
+      options:
+        - main (danie)
+        - side (dodatek)
+        - sauce (sos)
+        - preserve (przetwory)
+        - snack (przekąska)
+    validations:
+      required: true
+  - type: textarea
+    id: ingredients
+    attributes:
+      label: Składniki / Ingredients
+      description: Po jednym w linii, z ilością. One per line, with the amount.
+      placeholder: |
+        mąka pszenna 3/4 szklanki
+        jajko 1 szt.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Przygotowanie / Steps
+  - type: input
+    id: servings
+    attributes:
+      label: Liczba porcji / Servings
+  - type: input
+    id: time
+    attributes:
+      label: Czas / Time
+  - type: input
+    id: source
+    attributes:
+      label: Od kogo lub skąd / From whom or where
+      placeholder: od mamy
+  - type: textarea
+    id: notes
+    attributes:
+      label: Uwagi / Notes

@@ -1,0 +1,16 @@
+title: { pl: Sos do placka z kimchi, en: Dipping sauce for kimchi pancake }
+category: sauce
+icon: sauce
+servings: 1
+equipment: [bowl]
+goes_with: [placek-z-kimchi]
+parts:
+  - ingredients:
+      - { id: soy-sauce, qty: 2, unit: tbsp }
+      - { id: water, qty: 2, unit: tbsp }
+      - { id: sesame-oil, qty: 1, unit: tsp }
+      - { id: rice-vinegar, qty: 2, unit: tsp }
+      - { id: honey, qty: 1, unit: tsp }
+      - { id: chilli }
+      - { id: spring-onion, optional: true }
+      - { id: sesame, optional: true }

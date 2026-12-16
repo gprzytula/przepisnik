@@ -1,0 +1,372 @@
+/*
+ * Nunito, served with the app so it works offline. Only the Latin files are
+ * listed: latin-ext has the Polish letters, and other alphabets aren't needed.
+ */
+@font-face {
+  font-family: 'Nunito Variable';
+  font-weight: 200 1000;
+  font-display: swap;
+  src: url('@fontsource-variable/nunito/files/nunito-latin-wght-normal.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
+    U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215,
+    U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'Nunito Variable';
+  font-weight: 200 1000;
+  font-display: swap;
+  src: url('@fontsource-variable/nunito/files/nunito-latin-ext-wght-normal.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304,
+    U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0,
+    U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+:root {
+  --bg: #fff9f3;
+  --ink: #3b3340;
+  --card: #fff;
+  --pink: #ffcfd2;
+  --shadow: 0 3px 12px rgb(59 51 64 / 12%);
+  --radius: 16px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html[data-lang='pl'] [data-l='en'],
+html[data-lang='en'] [data-l='pl'] {
+  display: none;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 1.125rem/1.5 'Nunito Variable', ui-rounded, system-ui, sans-serif;
+  overflow-wrap: break-word;
+}
+
+header,
+main {
+  max-width: 40rem;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 8px;
+}
+
+main {
+  padding-bottom: 48px;
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.25;
+}
+
+h1 {
+  font-size: 1.7rem;
+}
+
+h2 {
+  margin: 32px 0 12px;
+  font-size: 1.35rem;
+}
+
+h3 {
+  margin: 20px 0 8px;
+  font-size: 1.125rem;
+}
+
+ul,
+ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+a {
+  color: var(--ink);
+}
+
+button {
+  min-width: 48px;
+  min-height: 48px;
+  border: 2px solid var(--ink);
+  border-radius: var(--radius);
+  background: var(--card);
+  color: var(--ink);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* The tick keeps the chosen button readable without color. */
+button[aria-pressed='true'] {
+  background: var(--pink);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.switch {
+  display: flex;
+  gap: 8px;
+}
+
+.back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 48px;
+  padding-right: 12px;
+  font-weight: 700;
+}
+
+.hidden {
+  position: absolute;
+  overflow: hidden;
+  clip-path: inset(50%);
+  width: 1px;
+  height: 1px;
+  white-space: nowrap;
+}
+
+.icon {
+  display: block;
+  width: 80px;
+  margin: 0 auto;
+}
+
+.icon svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.icon.big {
+  width: 128px;
+  margin-top: 16px;
+}
+
+/* `display` rules below must not bring back what is hidden. */
+[hidden] {
+  display: none !important;
+}
+
+/* Search, filters and "surprise me". */
+input,
+select {
+  width: 100%;
+  min-height: 48px;
+  padding: 8px 14px;
+  border: 2px solid var(--ink);
+  border-radius: var(--radius);
+  background: var(--card);
+  color: var(--ink);
+  font: inherit;
+}
+
+button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+.finder {
+  display: grid;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.toggles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.toggles button {
+  padding: 4px 14px;
+}
+
+.panel {
+  display: grid;
+  gap: 12px;
+  padding: 16px;
+  border-radius: var(--radius);
+  background: var(--card);
+  box-shadow: var(--shadow);
+}
+
+.panel h2 {
+  margin: 8px 0 0;
+  font-size: 1.125rem;
+}
+
+.picker {
+  max-height: 16rem;
+  padding: 4px;
+  overflow-y: auto;
+}
+
+#surprise {
+  background: #ffefb8;
+  font-size: 1.25rem;
+}
+
+.note {
+  margin: 0 0 12px;
+  text-align: center;
+}
+
+/* Recipe list: more columns on wider screens. */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 12px;
+}
+
+main:has(.cards) {
+  max-width: 64rem;
+}
+
+header:has(+ main .cards) {
+  max-width: 64rem;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  height: 100%;
+  padding: 16px 10px;
+  border-radius: var(--radius);
+  background: var(--card);
+  box-shadow: var(--shadow);
+  text-align: center;
+  text-decoration: none;
+  hyphens: auto;
+}
+
+.card-title {
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+article h1 {
+  margin: 12px 0;
+  text-align: center;
+}
+
+.facts {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  column-gap: 20px;
+}
+
+.facts p {
+  margin: 2px 0;
+}
+
+.scale {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 16px;
+  padding: 12px;
+  border-radius: var(--radius);
+  background: var(--card);
+  box-shadow: var(--shadow);
+}
+
+.scale output {
+  min-width: 2ch;
+  font-size: 1.4rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.chips li {
+  padding: 4px 14px;
+  border: 2px solid var(--ink);
+  border-radius: var(--radius);
+  background: #cfe6f5;
+}
+
+.ingredients {
+  padding: 4px 16px;
+  border-radius: var(--radius);
+  background: var(--card);
+  box-shadow: var(--shadow);
+}
+
+.ingredients li {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 8px 0;
+}
+
+.ingredients li + li {
+  border-top: 1px solid #eadfe6;
+}
+
+.amount {
+  flex: none;
+  max-width: 45%;
+  font-weight: 700;
+  text-align: right;
+}
+
+.steps {
+  display: grid;
+  gap: 12px;
+}
+
+.steps li {
+  padding: 12px 16px;
+  border-radius: var(--radius);
+}
+
+.steps p {
+  margin: 0;
+}
+
+.steps .phase {
+  font-weight: 700;
+}
+
+.links {
+  display: grid;
+  gap: 8px;
+}
+
+.links a {
+  display: flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 8px 16px;
+  border-radius: var(--radius);
+  background: var(--card);
+  box-shadow: var(--shadow);
+  font-weight: 700;
+}

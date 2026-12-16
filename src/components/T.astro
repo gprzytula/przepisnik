@@ -1,0 +1,22 @@
+---
+// A text in both languages; the switch in the header hides one of them.
+// A text that exists in only one language is always shown.
+import type { Text } from '../lib/types.ts';
+
+interface Props {
+  text: Text;
+}
+
+const { pl, en } = Astro.props.text;
+---
+
+{
+  pl && en && pl !== en ? (
+    <>
+      <span lang="pl" data-l="pl">{pl}</span>
+      <span lang="en" data-l="en">{en}</span>
+    </>
+  ) : (
+    <span lang={pl ? 'pl' : 'en'}>{pl || en}</span>
+  )
+}

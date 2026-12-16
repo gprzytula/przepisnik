@@ -13,7 +13,7 @@ oyster-sauce:   { name: { pl: sos ostrygowy, en: oyster sauce }, kcal: 90, grams
 worcestershire: { name: { pl: sos Worcestershire, en: Worcestershire sauce }, kcal: 78, grams: { tbsp: 17, tsp: 6 }, aisle: sauces }
 ketchup:        { name: { pl: ketchup, en: ketchup }, kcal: 110, grams: { tbsp: 17 }, aisle: sauces, staple: true }
 gochujang:      { name: { pl: pasta gochujang, en: gochujang paste }, kcal: 220, grams: { tbsp: 20 }, aisle: asian }
-tomato-paste:   { name: { pl: koncentrat pomidorowy, en: tomato paste }, kcal: 90, grams: { tbsp: 18, tsp: 6, jar: 200 }, aisle: sauces }
+tomato-paste:   { name: { pl: koncentrat pomidorowy, en: tomato paste }, kcal: 90, grams: { tbsp: 18, tsp: 6, jar: 190 }, aisle: sauces }
 peanut-butter:  { name: { pl: masło orzechowe, en: peanut butter }, kcal: 600, grams: { tbsp: 20 }, aisle: sauces }  # 20 g per tbsp: from the notebook
 curry-roux:     { name: { pl: kostka curry, en: curry roux }, kcal: 510, grams: {}, aisle: asian }
 
@@ -111,6 +111,7 @@ chilli-pepper:  { name: { pl: papryczki chilli, en: chilli peppers }, kcal: 40, 
 padron-pepper:  { name: { pl: papryczki padron, en: Padrón peppers }, kcal: 25, grams: { pcs: 15 }, aisle: vegetables }
 zucchini:       { name: { pl: cukinia, en: courgette }, kcal: 17, grams: { pcs: 300 }, aisle: vegetables }
 avocado:        { name: { pl: awokado, en: avocado }, kcal: 160, grams: { pcs: 140 }, aisle: vegetables }
+lime-juice:     { name: { pl: zagęszczony sok z limonki, en: lime juice concentrate }, kcal: 30, grams: { tbsp: 15, tsp: 5 }, aisle: dry }
 lime:           { name: { pl: limonka, en: lime }, kcal: 30, grams: { pcs: 65 }, aisle: vegetables }
 lemon:          { name: { pl: cytryna, en: lemon }, kcal: 29, grams: { pcs: 100 }, aisle: vegetables }
 coriander:      { name: { pl: kolendra, en: coriander }, kcal: 23, grams: {}, aisle: vegetables, negligible: true }

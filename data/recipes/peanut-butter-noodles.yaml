@@ -2,6 +2,8 @@ title: { pl: Makaron z masłem orzechowym, en: Peanut butter noodles }
 category: main
 icon: noodles
 servings: 2
+time:
+  total: 15
 equipment: [pot, bowl]
 parts:
   - ingredients:
@@ -17,3 +19,13 @@ parts:
       - { id: gochugaru, qty: 1, unit: tbsp }
       - { id: sesame-oil, qty: 1, unit: tbsp }
       - { id: ginger, qty: 1/2, unit: tsp }
+steps:
+  - phase: cook
+    equipment: [pot]
+    text: { pl: "Ugotować udon i zachować trochę wody z makaronu.", en: "Cook the udon and keep some of the cooking water." }
+  - phase: prep
+    equipment: [bowl]
+    text: { pl: "Kostkę rozpuścić w odrobinie wody z makaronu i wymieszać z resztą sosu.", en: "Dissolve the stock cube in a little noodle water and mix with the rest of the sauce." }
+  - phase: serve
+    equipment: [bowl]
+    text: { pl: "Wymieszać makaron z sosem i od razu podać.", en: "Toss the noodles with the sauce and serve at once." }

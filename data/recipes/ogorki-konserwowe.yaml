@@ -15,9 +15,9 @@ parts:
       - { id: salt, qty: 1, unit: tbsp }
   - name: { pl: Dodatki, en: To add }
     ingredients:
-      - { id: cucumber }
+      - { id: cucumber, qty: 3, unit: kg }
       - { id: dill }
-      - { id: garlic }
+      - { id: garlic, qty: 10, unit: clove }
       - { id: mustard-seed }
       - { id: bay-leaf }
       - { id: allspice }

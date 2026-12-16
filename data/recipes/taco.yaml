@@ -1,6 +1,9 @@
 title: { pl: Taco, en: Tacos }
 category: main
 icon: taco
+servings: 4
+time:
+  total: 40
 parts:
   - ingredients:
       - { id: beef, qty: 400, unit: g }
@@ -14,7 +17,7 @@ parts:
       - { id: tomato-paste, qty: 1, unit: tsp }
       - { id: coriander, note: { pl: garść, en: a handful } }
       - { id: lettuce }
-      - { id: wraps }
+      - { id: wraps, qty: 8, unit: pcs }
   - name: { pl: Przyprawy, en: Spices }
     ingredients:
       - { id: hot-paprika, qty: 1, unit: tbsp }

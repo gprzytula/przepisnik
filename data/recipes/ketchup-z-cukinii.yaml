@@ -34,5 +34,3 @@ steps:
   - phase: rest
     equipment: [jars]
     text: { pl: "Przełożyć do słoików, zakręcić i odstawić w kocu.", en: "Fill the jars, close them and leave wrapped in a blanket." }
-review:
-  - { pl: "Wielkość słoiczka koncentratu przyjęta jako 200 g.", en: "The tomato paste jars are assumed to be 200 g." }

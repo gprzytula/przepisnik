@@ -3,6 +3,8 @@ category: main
 icon: ramen
 servings: 2
 source: Miniuszki
+time:
+  total: 45
 equipment: [bowl, pot]
 parts:
   - name: { pl: Wywar, en: Broth }
@@ -25,16 +27,29 @@ parts:
       - { id: chilli-oil, qty: 2, unit: tbsp }
   - name: { pl: Reszta, en: The rest }
     ingredients:
-      - { id: noodles }
-      - { id: egg }
+      - { id: noodles, qty: 200, unit: g }
+      - { id: egg, qty: 2, unit: pcs }
       - { id: bean-sprouts, optional: true }
       - { id: lettuce, optional: true }
       - { id: nori, optional: true }
       - { id: corn-can, optional: true }
+  - type: frying
+    ingredients:
+      - { id: oil, qty: 1, unit: tbsp }
 steps:
   - phase: rest
     equipment: [bowl]
     minutes: 30
     text: { pl: Mięso z przyprawami marynować 30 minut., en: Marinate the meat with its seasonings for 30 minutes. }
-review:
-  - { pl: "W zeszycie jest tylko marynowanie: brakuje dalszych kroków i ilości makaronu.", en: "The notebook only has the marinating: the other steps and the amount of noodles are missing." }
+  - phase: fry
+    equipment: [frying-pan]
+    text: { pl: "Usmażyć mięso.", en: "Fry the meat." }
+  - phase: cook
+    equipment: [pot]
+    text: { pl: "Zagrzać mleko sojowe z wodą i kostką rosołową, nie gotować mocno.", en: "Heat the soy milk with the water and stock cube; do not boil hard." }
+  - phase: cook
+    equipment: [pot]
+    text: { pl: "Ugotować makaron i jajka (6,5 minuty).", en: "Cook the noodles and the eggs (6.5 minutes)." }
+  - phase: serve
+    equipment: [bowl]
+    text: { pl: "Do miski włożyć tare, wlać wywar, dodać makaron, mięso i dodatki.", en: "Put the tare in a bowl, pour in the broth, add the noodles, meat and toppings." }

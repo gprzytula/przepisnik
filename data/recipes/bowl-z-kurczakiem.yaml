@@ -1,10 +1,14 @@
 title: { pl: Bowl z kurczakiem, en: Chicken bowl }
 category: main
 icon: bowl
+servings: 2
+time:
+  total: 45
 parts:
   - name: { pl: Kurczak z sosem, en: Chicken and its sauce }
     ingredients:
-      - { id: chicken }
+      - { id: chicken, qty: 220, unit: g, note: { pl: pierś, en: breast } }
+      - { id: black-pepper }
       - { id: soy-sauce, qty: 33, unit: g }
       - { id: vinegar, qty: 27, unit: g }
       - { id: honey, qty: 26, unit: g }
@@ -20,15 +24,22 @@ parts:
       - { id: garlic, qty: 1, unit: clove, note: { pl: mały, en: small } }
   - name: { pl: Do podania, en: To serve }
     ingredients:
-      - { id: rice }
-      - { id: egg }
-      - { id: avocado }
-      - { id: lime }
-      - { id: carrot }
+      - { id: rice, qty: 150, unit: g }
+      - { id: egg, qty: 2, unit: pcs }
+      - { id: avocado, qty: 1, unit: pcs }
+      - { id: lime-juice, qty: 1, unit: tbsp }
+      - { id: carrot, qty: 1, unit: pcs }
       - { id: salt }
-      - { id: sesame-oil }
-      - { id: cucumber }
+      - { id: sesame-oil, qty: 1, unit: tsp }
+      - { id: cucumber, qty: 1/2, unit: pcs }
+  - type: frying
+    ingredients:
+      - { id: oil, qty: 1, unit: tbsp }
 steps:
+  - phase: fry
+    equipment: [board, frying-pan]
+    minutes: 10
+    text: { pl: "Pierś pokroić w kostkę, doprawić solą i pieprzem i smażyć na patelni 8-10 minut.", en: "Dice the chicken breast, season with salt and pepper and fry for 8-10 minutes." }
   - phase: cook
     equipment: [pot]
     minutes: 1
@@ -38,10 +49,10 @@ steps:
     text: { pl: "Sos orzechowy: najpierw zagotować ocet, cukier i sos sojowy, resztę dodać już nie na ogniu.", en: "Peanut sauce: boil the vinegar, sugar and soy sauce first, then add the rest off the heat." }
   - phase: cook
     equipment: [pot]
-    text: { pl: Ugotować ryż i jajko., en: Cook the rice and the egg. }
+    text: { pl: Ugotować ryż i jajka., en: Cook the rice and the eggs. }
+  - phase: cook
+    equipment: [frying-pan]
+    text: { pl: "Usmażonego kurczaka polać sosem.", en: "Pour the sauce over the fried chicken." }
   - phase: serve
     equipment: [board, bowl]
     text: { pl: "Podać z awokado (z sokiem z limonki i solą), marchewką (z solą i olejem sezamowym) i świeżym ogórkiem.", en: "Serve with avocado (lime juice and salt), carrot (salt and sesame oil) and fresh cucumber." }
-review:
-  - { pl: "Sosy to 1/3 porcji z oryginału; liczba porcji nieznana.", en: "The sauces are 1/3 of the original recipe; servings unknown." }
-  - { pl: "W zeszycie nie ma ilości i przygotowania kurczaka.", en: "The notebook has no amount or method for the chicken." }

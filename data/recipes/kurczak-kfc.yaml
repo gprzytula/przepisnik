@@ -2,6 +2,10 @@ title: { pl: Kurczak KFC, en: Korean fried chicken }
 category: main
 icon: chicken
 source: Aaron and Claire
+servings: 4
+kcal_per_serving: 800
+time:
+  total: 90
 parts:
   - name: { pl: Mieszanka, en: Coating mix }
     ingredients:
@@ -33,7 +37,7 @@ parts:
       - { id: maple-syrup, qty: 4, unit: tbsp }
   - type: frying
     ingredients:
-      - { id: oil, note: { pl: do głębokiego smażenia, en: for deep frying } }
+      - { id: oil, qty: 150, unit: ml, note: { pl: do głębokiego smażenia, en: for deep frying } }
 steps:
   - phase: prep
     equipment: [board, bowl]
@@ -43,7 +47,7 @@ steps:
     text: { pl: Odstawić na ok. 30 minut., en: Leave for about 30 minutes. }
   - phase: prep
     equipment: [bowl]
-    text: { pl: "Wymieszać składniki sosu. Część mieszanki rozrobić z wodą 1:1. Nie zużywać całej mieszanki.", en: "Mix the sauce. Stir part of the coating mix with water 1:1. Do not use all of the mix." }
+    text: { pl: "Wymieszać składniki sosu. Część mieszanki rozrobić z wodą 1:1. Zwykle zostaje ok. 50% mąki z mieszanki.", en: "Mix the sauce. Stir part of the coating mix with water 1:1. About 50% of the flour mix is usually left over." }
   - phase: prep
     equipment: [bowl]
     text: { pl: "Kurczaka zamoczyć w cieście, a potem obtoczyć w suchej mieszance.", en: "Dip the chicken in the batter, then coat it in the dry mix." }
@@ -53,5 +57,3 @@ steps:
   - phase: fry
     equipment: [frying-pan]
     text: { pl: "Gotowego kurczaka podsmażyć na patelni z sosem, dokładnie wymieszać.", en: "Fry the chicken briefly in a pan with the sauce and mix well." }
-review:
-  - { pl: "Nie cała mieszanka i olej są zużywane, więc kalorie są zawyżone.", en: "Not all of the coating mix is used, so the calories are too high." }

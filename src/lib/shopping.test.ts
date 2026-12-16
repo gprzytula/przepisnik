@@ -45,10 +45,11 @@ test('amounts follow the chosen servings and keep ranges', () => {
 });
 
 test('leaves out what is not bought, and keeps items without an amount', () => {
-  const result = list([chosen('placek-z-kimchi', 2), chosen('bibimguksu', 2)]);
+  const unmeasured = { source: { ingredients: [{ id: 'kimchi' }] }, amount: 1 };
+  const result = list([chosen('placek-z-kimchi', 2), chosen('bibimguksu', 2), unmeasured]);
   assert.ok(!lines(result).some((l) => l.id === 'water' || l.id === 'kimchi-juice'));
   assert.equal(line(result, 'lettuce').amount, undefined);
-  // Kimchi has an amount in one recipe and none in the other.
+  // Kimchi has an amount in the recipes and none in the extra source.
   assert.equal(line(result, 'kimchi').more, true);
 });
 

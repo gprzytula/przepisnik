@@ -26,6 +26,4 @@ steps:
   - phase: bake
     equipment: [oven]
     minutes: 25
-    text: { pl: "Piec w 180°C: 25 minut (góra-dół) lub 30 minut (termoobieg).", en: "Bake at 180°C: 25 minutes (top and bottom heat) or 30 minutes (fan)." }
-review:
-  - { pl: "W zeszycie nie ma wielkości formy.", en: "The tin size is not in the notebook." }
+    text: { pl: "Piec w blasze 25 × 35 cm w 180°C: 25 minut (góra-dół) lub 30 minut (termoobieg).", en: "Bake in a 25 × 35 cm tin at 180°C: 25 minutes (top and bottom heat) or 30 minutes (fan)." }

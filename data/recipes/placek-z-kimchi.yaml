@@ -2,6 +2,8 @@ title: { pl: Placek z kimchi, en: Kimchi pancake }
 category: main
 icon: pancake
 servings: 2
+time:
+  total: 30
 makes: { qty: 2, pl: placki, en: pancakes }
 equipment: [board, bowl, frying-pan]
 goes_with: [sos-do-placka-z-kimchi]
@@ -17,3 +19,15 @@ parts:
       - { id: salt, qty: 1, unit: pinch }
       - { id: sugar, qty: 1, unit: pinch }
   - type: frying
+    ingredients:
+      - { id: oil, qty: 2, unit: tbsp }
+steps:
+  - phase: prep
+    equipment: [board]
+    text: { pl: "Posiekać kimchi i szczypior.", en: "Chop the kimchi and spring onion." }
+  - phase: prep
+    equipment: [bowl]
+    text: { pl: "Wymieszać mąki, wodę, jajko, sok z kimchi, sól i cukier, dodać kimchi i szczypior.", en: "Mix the flours, water, egg, kimchi juice, salt and sugar, then add the kimchi and spring onion." }
+  - phase: fry
+    equipment: [frying-pan]
+    text: { pl: "Usmażyć 2 placki, po 3-4 minuty z każdej strony.", en: "Fry 2 pancakes, 3-4 minutes on each side." }

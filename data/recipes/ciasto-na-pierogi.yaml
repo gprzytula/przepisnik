@@ -2,6 +2,8 @@ title: { pl: Ciasto na pierogi, en: Pierogi dough }
 category: side
 icon: dumpling
 source: { pl: Babcia Wi, en: Nana Wi }
+time:
+  total: 45
 parts:
   - ingredients:
       - { id: wheat-flour, qty: 1, unit: kg }
@@ -24,5 +26,3 @@ steps:
     text: { pl: "Stopniowo dodawać ciepłą wodę i wyrabiać, aż ciasto będzie odchodzić. Ma być gęste.", en: "Add warm water gradually and knead until the dough comes away cleanly. It should be stiff." }
   - phase: rest
     text: { pl: Odłożyć na kilka minut i wyrobić jeszcze raz., en: Rest for a few minutes and knead again. }
-review:
-  - { pl: "Wielkość paczki drożdży przyjęta jako 100 g.", en: "The pack of yeast is assumed to be 100 g." }

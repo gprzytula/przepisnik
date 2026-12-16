@@ -137,12 +137,12 @@ Expected results with the current data, to use as tests:
 
 | Recipe | Total kcal | Servings | Per serving | Named as missing |
 |---|---|---|---|---|
-| bibimguksu | 1153 | 2 | 577 | kimchi |
-| japonskie-katsu-curry | 2916 | 12 | 243 | rice, chicken cutlet |
+| bibimguksu | 1168 | 2 | 584 | none |
+| japonskie-katsu-curry | 10566 | 12 | 880 | none |
 | ogorki-z-chilli | 3897 | none | none | none |
 | peanut-butter-noodles | 1162 | 2 | 581 | none |
-| placek-z-kimchi | 709 | 2 | 355 | none |
-| sos-do-placka-z-kimchi | 84 | 1 | 84 | none |
+| placek-z-kimchi | 833 | 2 | 417 | none |
+| sos-do-placka-z-kimchi | 92 | 1 | 92 | none |
 
 **Missing information** is shown on the recipe under "To fill in", and marked on its card: no time, no servings for a main dish, an ingredient amount that calories need, and every `review` question.
 

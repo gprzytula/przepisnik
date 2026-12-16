@@ -2,6 +2,8 @@ title: { pl: Bibimguksu, en: Bibimguksu }
 category: main
 icon: noodles
 servings: 2
+time:
+  total: 20
 equipment: [board, pot, bowl]
 parts:
   - ingredients:
@@ -11,7 +13,7 @@ parts:
       - { id: lettuce }
       - { id: chives }
       - { id: nori }
-      - { id: kimchi }
+      - { id: kimchi, qty: 1/2, unit: cup }
       - { id: egg, qty: 2, unit: pcs }
   - name: { pl: Sos, en: Sauce }
     ingredients:
@@ -22,3 +24,19 @@ parts:
       - { id: gochujang, qty: 2, unit: tbsp }
       - { id: soy-sauce, qty: 1, unit: tbsp }
       - { id: rice-vinegar, qty: 2, unit: tbsp }
+steps:
+  - phase: prep
+    equipment: [bowl]
+    text: { pl: "Wymieszać składniki sosu.", en: "Mix the sauce." }
+  - phase: cook
+    equipment: [pot]
+    text: { pl: "Ugotować jajka.", en: "Boil the eggs." }
+  - phase: prep
+    equipment: [board]
+    text: { pl: "Pokroić marchew, ogórek, sałatę, kimchi i szczypiorek.", en: "Cut the carrot, cucumber, lettuce, kimchi and chives." }
+  - phase: cook
+    equipment: [pot]
+    text: { pl: "Ugotować makaron i przelać zimną wodą.", en: "Cook the noodles and rinse them in cold water." }
+  - phase: serve
+    equipment: [bowl]
+    text: { pl: "Wymieszać makaron z sosem, podać z dodatkami i nori.", en: "Toss the noodles with the sauce and serve with the toppings and nori." }

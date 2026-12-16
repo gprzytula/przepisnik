@@ -47,10 +47,11 @@ test('category, equipment and ingredient filters narrow the list', () => {
 });
 
 test('a time filter lists recipes without a time separately', () => {
-  const { matches, unknownTime } = find({ maxMinutes: 120 });
-  assert.deepEqual(matches, ['japonskie-katsu-curry']);
-  assert.ok(unknownTime.includes('bibimguksu'));
-  assert.ok(!unknownTime.includes('ogorki-z-chilli'));
+  const dip = recipes.find((r) => r.id === 'sos-do-placka-z-kimchi')!;
+  const untimed = searchEntry({ ...dip, id: 'untimed', time: undefined, steps: undefined }, catalog);
+  const { matches, unknownTime } = filterEntries([...entries, untimed], { ...none, maxMinutes: 120 });
+  assert.deepEqual(matches.map((e) => e.id), KNOWN.filter((id) => id !== 'ogorki-z-chilli'));
+  assert.deepEqual(unknownTime.map((e) => e.id), ['untimed']);
 });
 
 test('surprise me picks only main dishes unless a category is chosen', () => {
@@ -58,8 +59,7 @@ test('surprise me picks only main dishes unless a category is chosen', () => {
   assert.deepEqual(pool({}), mains);
   assert.deepEqual(pool({ query: 'ogorki' }), []);
   assert.deepEqual(pool({ categories: ['sauce'] }), ['sos-do-placka-z-kimchi']);
-  assert.deepEqual(pool({ maxMinutes: 120 }), ['japonskie-katsu-curry']);
-  assert.ok(pool({ maxMinutes: 30 }).includes('bibimguksu'));
+  assert.deepEqual(pool({ maxMinutes: 20 }), ['bibimguksu', 'peanut-butter-noodles']);
 });
 
 test('surprise me does not repeat the last recipe unless it is the only one', () => {

@@ -1,6 +1,9 @@
 title: { pl: Kimchi jjigae, en: Kimchi jjigae }
 category: main
 icon: stew
+servings: 4
+time:
+  total: 40
 parts:
   - ingredients:
       - { id: pork-belly, qty: 200, unit: g }
@@ -9,10 +12,10 @@ parts:
       - { id: tofu, qty: 150, unit: g }
       - { id: spring-onion, qty: 1/2, unit: bunch }
       - { id: black-pepper, qty: 1, unit: tsp }
-      - { id: kimchi, qty: 3/4, unit: cup }
-      - { id: kimchi-juice }
-      - { id: water, qty: 1.5, unit: cup }
-      - { id: rice }
+      - { id: kimchi, qty: 1, unit: cup }
+      - { id: kimchi-juice, qty: 4, unit: tbsp }
+      - { id: water, qty: 2.5, unit: cup }
+      - { id: rice, qty: 300, unit: g }
   - name: { pl: Sos, en: Sauce }
     ingredients:
       - { id: gochugaru, qty: 1, unit: tsp }
@@ -38,5 +41,3 @@ steps:
     text: { pl: Dodać tofu i gotować ok. 25 minut., en: Add the tofu and cook for about 25 minutes. }
   - phase: serve
     text: { pl: Podać z dymką i ryżem., en: Serve with spring onion and rice. }
-review:
-  - { pl: "Ilość soku z kimchi jest w zeszycie nieczytelna.", en: "The amount of kimchi juice is hard to read in the notebook." }

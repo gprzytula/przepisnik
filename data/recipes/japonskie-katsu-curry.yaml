@@ -21,8 +21,8 @@ parts:
       - { id: oil, qty: 4, unit: tbsp }
   - name: { pl: Do podania, en: To serve }
     ingredients:
-      - { id: rice }
-      - { id: chicken-cutlet }
+      - { id: rice, qty: 900, unit: g }
+      - { id: chicken-cutlet, qty: 12, unit: pcs }
   - name: { pl: Sos tonkatsu, en: Tonkatsu sauce }
     ingredients:
       - { id: worcestershire, qty: 4.5, unit: tbsp }
@@ -56,5 +56,3 @@ steps:
     text: { pl: Przygotowujemy kotlety i ryż., en: Prepare the cutlets and rice. }
   - phase: serve
     text: { pl: Podajemy i polewamy sosem do curry., en: Serve and pour the curry sauce over the top. }
-review:
-  - { pl: "W zeszycie nie ma ilości ryżu i kotletów.", en: "The amounts of rice and cutlets are not in the notebook." }

@@ -1,6 +1,7 @@
 title: { pl: Ogórki z chilli, en: Chilli pickled cucumbers }
 category: preserve
 icon: jar
+makes: { qty: 8, pl: "słoików 0,5 l", en: "0.5 l jars" }
 parts:
   - ingredients:
       - { id: cucumber, qty: 3.5, unit: kg }
@@ -30,6 +31,5 @@ steps:
     text: { pl: Odstawić na 12 godzin., en: Leave for 12 hours. }
   - phase: cook
     equipment: [jars, pot]
-    text: { pl: Przełożyć do słoików i pasteryzować., en: Transfer to jars and pasteurize. }
-review:
-  - { pl: "W zeszycie nie ma liczby słoików ani czasu pasteryzacji.", en: "Number of jars and pasteurizing time are not in the notebook." }
+    minutes: 10
+    text: { pl: "Przełożyć do słoików i pasteryzować 10 minut.", en: "Transfer to jars and pasteurize for 10 minutes." }

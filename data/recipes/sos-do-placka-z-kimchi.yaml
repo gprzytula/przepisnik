@@ -2,6 +2,8 @@ title: { pl: Sos do placka z kimchi, en: Dipping sauce for kimchi pancake }
 category: sauce
 icon: sauce
 servings: 1
+time:
+  total: 5
 equipment: [bowl]
 goes_with: [placek-z-kimchi]
 parts:
@@ -11,6 +13,10 @@ parts:
       - { id: sesame-oil, qty: 1, unit: tsp }
       - { id: rice-vinegar, qty: 2, unit: tsp }
       - { id: honey, qty: 1, unit: tsp }
-      - { id: chilli }
+      - { id: chilli, qty: 1, unit: tsp }
       - { id: spring-onion, optional: true }
       - { id: sesame, optional: true }
+steps:
+  - phase: prep
+    equipment: [bowl]
+    text: { pl: "Wymieszać wszystkie składniki w miseczce, posypać dymką i sezamem.", en: "Mix everything in a small bowl and sprinkle with spring onion and sesame." }

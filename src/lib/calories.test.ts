@@ -16,12 +16,12 @@ const round = (value?: number) => (value === undefined ? undefined : Math.round(
 // The table in the Rules section of DESIGN.md.
 const expected: [string, number, number | undefined, number | undefined, string[]][] = [
   // id, total kcal, servings, per serving, named as missing
-  ['bibimguksu', 1153, 2, 577, ['kimchi']],
-  ['japonskie-katsu-curry', 2916, 12, 243, ['rice', 'chicken-cutlet']],
+  ['bibimguksu', 1168, 2, 584, []],
+  ['japonskie-katsu-curry', 10566, 12, 880, []],
   ['ogorki-z-chilli', 3897, undefined, undefined, []],
   ['peanut-butter-noodles', 1162, 2, 581, []],
-  ['placek-z-kimchi', 709, 2, 355, []],
-  ['sos-do-placka-z-kimchi', 84, 1, 84, []],
+  ['placek-z-kimchi', 833, 2, 417, []],
+  ['sos-do-placka-z-kimchi', 92, 1, 92, []],
 ];
 
 for (const [id, total, servings, perServing, missing] of expected) {

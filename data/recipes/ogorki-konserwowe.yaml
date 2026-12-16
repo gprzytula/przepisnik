@@ -1,0 +1,36 @@
+title:
+  pl: Ogórki konserwowe
+category: preserve
+issue: 1
+servings: 5
+time:
+  total: 60
+source: Mama Ag
+parts:
+  - ingredients:
+      - id: water
+        qty: 4
+        unit: cup
+      - text:
+          pl: ocet 1 sznklanki
+      - id: sugar
+        qty: 1
+        unit: cup
+      - id: salt
+        qty: 1
+        unit: tbsp
+      - text:
+          pl: koper
+      - id: garlic
+      - text:
+          pl: gorczyca
+      - text:
+          pl: listek
+      - text:
+          pl: ziele
+      - text:
+          pl: musztarda 4 łyżki
+steps:
+  - phase: cook
+    text:
+      pl: zagotować

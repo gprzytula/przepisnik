@@ -34,14 +34,14 @@ Required: `title`, `category`, `parts`. Everything else is optional.
 | Field | Meaning |
 |---|---|
 | `title` | `{ pl, en }` |
-| `category` | What kind of dish: `main`, `side`, `sauce`, `preserve` or `snack`. Exactly one. |
+| `category` | What kind of dish: `main`, `side`, `sauce`, `preserve`, `snack` or `dessert`. Exactly one. |
 | `tags` | Any number of own groups, e.g. `od-mamy` (from mum), `nasze` (ours). New ones are added in `labels.yaml`. |
 | `icon` / `image` | Icon name, or a photo that replaces it: a file name in `photos/`, added with `scripts/add-photo.ps1` |
 | `servings` | Number of servings the amounts are for. Usually 2. |
 | `makes` | Extra description of the result, e.g. 2 pancakes |
 | `time` | `{ active, total }` in minutes |
 | `kcal_per_serving` | Overrides the calculation |
-| `source` | Where the recipe comes from |
+| `source` | Where the recipe comes from: a name, or `{ pl, en }`. No surnames, the repo is public. |
 | `goes_with` | Ids of matching recipes, e.g. the sauce for a pancake |
 | `equipment` | For recipes without steps. Otherwise collected from the steps. |
 | `parts` | Ingredient groups, see below |

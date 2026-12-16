@@ -115,7 +115,7 @@ const listed = (other: Recipe) =>
           </p>
         )
       }
-      {recipe.source && <p><T text={{ pl: 'źródło:', en: 'source:' }} /> {recipe.source}</p>}
+      {recipe.source && <p><T text={{ pl: 'źródło:', en: 'source:' }} /> {typeof recipe.source === 'string' ? recipe.source : <T text={recipe.source} />}</p>}
     </div>
 
     {

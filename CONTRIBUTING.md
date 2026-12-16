@@ -39,7 +39,7 @@ Open **one issue per recipe**. Do not open a pull request and do not edit files.
 
 ```yaml
 title: { pl: "Placek z kimchi", en: "Kimchi pancake" }   # one language is enough
-category: main          # main, side, sauce, preserve or snack
+category: main          # main, side, sauce, preserve, snack or dessert
 tags: [od-mamy]         # optional; keys under "tags" in data/labels.yaml
 servings: 2             # optional
 source: "Mama"          # optional

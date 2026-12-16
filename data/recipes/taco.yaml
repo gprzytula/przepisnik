@@ -1,0 +1,41 @@
+title: { pl: Taco, en: Tacos }
+category: main
+icon: taco
+parts:
+  - ingredients:
+      - { id: beef, qty: 400, unit: g }
+      - { id: garlic, qty: 4-5, unit: clove }
+      - { id: cheddar, qty: 40, unit: g, note: { pl: starty, en: grated } }
+      - { id: tomato, qty: 2, unit: pcs }
+      - { id: padron-pepper, qty: 2, unit: pcs }
+      - { id: lemon, qty: 1/2, unit: pcs, note: { pl: sok, en: juice } }
+      - { id: avocado, qty: 1, unit: pcs }
+      - { id: red-onion, qty: 1, unit: pcs }
+      - { id: tomato-paste, qty: 1, unit: tsp }
+      - { id: coriander, note: { pl: garść, en: a handful } }
+      - { id: lettuce }
+      - { id: wraps }
+  - name: { pl: Przyprawy, en: Spices }
+    ingredients:
+      - { id: hot-paprika, qty: 1, unit: tbsp }
+      - { id: sweet-paprika, qty: 1, unit: tsp }
+      - { id: cumin, qty: 1, unit: tsp }
+      - { id: oregano, qty: 1, unit: tbsp }
+      - { id: salt }
+      - { id: black-pepper }
+  - type: frying
+    ingredients:
+      - { id: oil, qty: 20, unit: ml }
+steps:
+  - phase: fry
+    equipment: [frying-pan]
+    text: { pl: "Rozgrzać olej i podsmażyć czosnek. Dodać kumin i mięso, podsmażyć.", en: "Heat the oil and fry the garlic. Add the cumin and beef and brown it." }
+  - phase: prep
+    equipment: [board]
+    text: { pl: "Pomidora sparzyć, obrać i pokroić w kostkę.", en: "Scald, peel and dice a tomato." }
+  - phase: fry
+    equipment: [frying-pan]
+    text: { pl: "Do mięsa dodać oregano, papryki, sól i pieprz, potem pomidora i koncentrat. Smażyć, aż będzie zbity farsz.", en: "Add oregano, paprikas, salt and pepper, then the tomato and paste. Fry until the filling is thick." }
+  - phase: prep
+    equipment: [board, bowl]
+    text: { pl: "Zrobić salsę z awokado, pomidora, cebuli, papryczek, kolendry, soku z cytryny i soli.", en: "Make a salsa from the avocado, tomato, onion, Padrón peppers, coriander, lemon juice and salt." }

@@ -1,36 +1,28 @@
-title:
-  pl: Ogórki konserwowe
+title: { pl: Ogórki konserwowe, en: Pickled cucumbers }
 category: preserve
+icon: cucumber
 issue: 1
 servings: 5
 time:
   total: 60
-source: Mama Ag
+source: { pl: Mama Ag, en: Mom Ag }
 parts:
-  - ingredients:
-      - id: water
-        qty: 4
-        unit: cup
-      - text:
-          pl: ocet 1 sznklanki
-      - id: sugar
-        qty: 1
-        unit: cup
-      - id: salt
-        qty: 1
-        unit: tbsp
-      - text:
-          pl: koper
-      - id: garlic
-      - text:
-          pl: gorczyca
-      - text:
-          pl: listek
-      - text:
-          pl: ziele
-      - text:
-          pl: musztarda 4 łyżki
+  - name: { pl: Zalewa, en: Brine }
+    ingredients:
+      - { id: water, qty: 4, unit: cup }
+      - { id: vinegar, qty: 1, unit: cup }
+      - { id: sugar, qty: 1, unit: cup }
+      - { id: salt, qty: 1, unit: tbsp }
+  - name: { pl: Dodatki, en: To add }
+    ingredients:
+      - { id: cucumber }
+      - { id: dill }
+      - { id: garlic }
+      - { id: mustard-seed }
+      - { id: bay-leaf }
+      - { id: allspice }
+      - { id: mustard, qty: 4, unit: tbsp, optional: true, note: { pl: "duże, ostrej", en: "big spoons, hot" } }
 steps:
   - phase: cook
-    text:
-      pl: zagotować
+    equipment: [pot]
+    text: { pl: Zagotować zalewę., en: Boil the brine. }

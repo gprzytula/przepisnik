@@ -1,0 +1,42 @@
+title: { pl: Kimchi jjigae, en: Kimchi jjigae }
+category: main
+icon: stew
+parts:
+  - ingredients:
+      - { id: pork-belly, qty: 200, unit: g }
+      - { id: onion, qty: 1/2, unit: pcs }
+      - { id: shiitake, qty: 2, unit: pcs }
+      - { id: tofu, qty: 150, unit: g }
+      - { id: spring-onion, qty: 1/2, unit: bunch }
+      - { id: black-pepper, qty: 1, unit: tsp }
+      - { id: kimchi, qty: 3/4, unit: cup }
+      - { id: kimchi-juice }
+      - { id: water, qty: 1.5, unit: cup }
+      - { id: rice }
+  - name: { pl: Sos, en: Sauce }
+    ingredients:
+      - { id: gochugaru, qty: 1, unit: tsp }
+      - { id: soy-sauce, qty: 1, unit: tbsp }
+      - { id: gochujang, qty: 1, unit: tbsp }
+      - { id: garlic, qty: 1, unit: clove }
+steps:
+  - phase: prep
+    equipment: [board]
+    text: { pl: "Boczek pokroić w słupki, cebulę w piórka, grzyby w paski, a tofu w kostkę.", en: "Cut the pork belly into sticks, the onion into slivers, the mushrooms into strips and the tofu into cubes." }
+  - phase: prep
+    equipment: [bowl]
+    text: { pl: Wymieszać składniki sosu., en: Mix the sauce. }
+  - phase: cook
+    equipment: [pot]
+    text: { pl: "W garnku podsmażyć boczek, dodać cebulę i kimchi, smażyć chwilę.", en: "Fry the pork belly in a pot, add the onion and kimchi and fry for a moment." }
+  - phase: cook
+    equipment: [pot]
+    text: { pl: "Dodać grzyby, sok z kimchi, wodę i pastę z sosem, wymieszać i zagotować.", en: "Add the mushrooms, kimchi juice, water and the sauce, stir and bring to the boil." }
+  - phase: cook
+    equipment: [pot]
+    minutes: 25
+    text: { pl: Dodać tofu i gotować ok. 25 minut., en: Add the tofu and cook for about 25 minutes. }
+  - phase: serve
+    text: { pl: Podać z dymką i ryżem., en: Serve with spring onion and rice. }
+review:
+  - { pl: "Ilość soku z kimchi jest w zeszycie nieczytelna.", en: "The amount of kimchi juice is hard to read in the notebook." }

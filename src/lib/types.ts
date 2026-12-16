@@ -40,7 +40,8 @@ export interface Recipe {
   makes?: Text & { qty?: Qty };
   time?: { active?: number; total?: number };
   kcal_per_serving?: number;
-  source?: string;
+  /** A name, or { pl, en } when it reads differently in each language. */
+  source?: string | Text;
   /** The GitHub issue a recipe was added from. */
   issue?: number;
   goes_with?: string[];

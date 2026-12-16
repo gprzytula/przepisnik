@@ -1,0 +1,31 @@
+title: { pl: Sernik, en: Cheesecake }
+category: dessert
+tags: [od-mamy]
+icon: cake
+source: { pl: Mama An, en: Mom An }
+parts:
+  - ingredients:
+      - { id: cottage-cheese, qty: 1, unit: kg }
+      - { id: potato-starch, qty: 2, unit: tbsp, note: { pl: czubate, en: heaped } }
+      - { id: icing-sugar, qty: 3/4, unit: cup }
+      - { id: vanilla-sugar, qty: 1, unit: pack }
+      - { id: margarine, qty: 3/4, unit: block, note: { pl: Kasia, en: Kasia brand } }
+      - { id: egg, qty: 7, unit: pcs, note: { pl: "żółtka i białka osobno", en: "yolks and whites separated" } }
+      - { id: flavouring }
+      - { id: baking-powder, qty: 2, unit: tsp, note: { pl: płaskie, en: level } }
+steps:
+  - phase: prep
+    equipment: [bowl]
+    text: { pl: "Żółtka ubić z cukrem pudrem i wanilinowym.", en: "Beat the yolks with the icing and vanilla sugar." }
+  - phase: prep
+    equipment: [bowl]
+    text: { pl: "Dodać margarynę, proszek, twaróg, mąkę ziemniaczaną i aromat.", en: "Add the margarine, baking powder, curd cheese, potato starch and flavouring." }
+  - phase: prep
+    equipment: [bowl]
+    text: { pl: "Białka ubić, dodać do masy i wymieszać łyżką.", en: "Whisk the whites, add them and fold in with a spoon." }
+  - phase: bake
+    equipment: [oven]
+    minutes: 25
+    text: { pl: "Piec w 180°C: 25 minut (góra-dół) lub 30 minut (termoobieg).", en: "Bake at 180°C: 25 minutes (top and bottom heat) or 30 minutes (fan)." }
+review:
+  - { pl: "W zeszycie nie ma wielkości formy.", en: "The tin size is not in the notebook." }

@@ -1,0 +1,47 @@
+title: { pl: Bowl z kurczakiem, en: Chicken bowl }
+category: main
+icon: bowl
+parts:
+  - name: { pl: Kurczak z sosem, en: Chicken and its sauce }
+    ingredients:
+      - { id: chicken }
+      - { id: soy-sauce, qty: 33, unit: g }
+      - { id: vinegar, qty: 27, unit: g }
+      - { id: honey, qty: 26, unit: g }
+      - { id: corn-flour, qty: 4, unit: g }
+      - { id: water, qty: 5, unit: g }
+  - name: { pl: Sos orzechowy, en: Peanut sauce }
+    ingredients:
+      - { id: peanut-butter, qty: 76, unit: g }
+      - { id: vinegar, qty: 12, unit: g }
+      - { id: sugar, qty: 14, unit: g }
+      - { id: soy-sauce, qty: 17, unit: g }
+      - { id: sriracha, qty: 11, unit: g }
+      - { id: garlic, qty: 1, unit: clove, note: { pl: mały, en: small } }
+  - name: { pl: Do podania, en: To serve }
+    ingredients:
+      - { id: rice }
+      - { id: egg }
+      - { id: avocado }
+      - { id: lime }
+      - { id: carrot }
+      - { id: salt }
+      - { id: sesame-oil }
+      - { id: cucumber }
+steps:
+  - phase: cook
+    equipment: [pot]
+    minutes: 1
+    text: { pl: "Sos do kurczaka: sos sojowy, ocet i miód zagotować i po 1 minucie dodać mąkę kukurydzianą z wodą.", en: "Chicken sauce: boil the soy sauce, vinegar and honey; after 1 minute add the corn flour mixed with water." }
+  - phase: cook
+    equipment: [pot]
+    text: { pl: "Sos orzechowy: najpierw zagotować ocet, cukier i sos sojowy, resztę dodać już nie na ogniu.", en: "Peanut sauce: boil the vinegar, sugar and soy sauce first, then add the rest off the heat." }
+  - phase: cook
+    equipment: [pot]
+    text: { pl: Ugotować ryż i jajko., en: Cook the rice and the egg. }
+  - phase: serve
+    equipment: [board, bowl]
+    text: { pl: "Podać z awokado (z sokiem z limonki i solą), marchewką (z solą i olejem sezamowym) i świeżym ogórkiem.", en: "Serve with avocado (lime juice and salt), carrot (salt and sesame oil) and fresh cucumber." }
+review:
+  - { pl: "Sosy to 1/3 porcji z oryginału; liczba porcji nieznana.", en: "The sauces are 1/3 of the original recipe; servings unknown." }
+  - { pl: "W zeszycie nie ma ilości i przygotowania kurczaka.", en: "The notebook has no amount or method for the chicken." }

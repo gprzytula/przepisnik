@@ -1,0 +1,57 @@
+title: { pl: Kurczak KFC, en: Korean fried chicken }
+category: main
+icon: chicken
+source: Aaron and Claire
+parts:
+  - name: { pl: Mieszanka, en: Coating mix }
+    ingredients:
+      - { id: wheat-flour, qty: 600, unit: g }
+      - { id: corn-flour, qty: 140, unit: g }
+      - { id: gochugaru, qty: 1, unit: tbsp }
+      - { id: black-pepper, qty: 1, unit: tbsp }
+      - { id: garlic-granules, qty: 1, unit: tbsp }
+      - { id: onion-powder, qty: 1, unit: tbsp }
+      - { id: baking-powder, qty: 2, unit: tbsp }
+      - { id: salt, qty: 2, unit: tsp }
+      - { id: nutmeg, qty: 1, unit: tsp }
+      - { id: water, note: { pl: "1:1 z mieszanką, do ciasta", en: "1:1 with the mix, for the batter" } }
+  - name: { pl: Marynata, en: Marinade }
+    ingredients:
+      - { id: chicken, qty: 500-600, unit: g }
+      - { id: salt, qty: 1, unit: tsp }
+      - { id: black-pepper }
+      - { id: garlic, qty: 1/2, unit: tbsp }
+      - { id: vinegar, qty: 1, unit: tsp }
+  - name: { pl: Sos, en: Sauce }
+    ingredients:
+      - { id: gochujang, qty: 1, unit: tbsp }
+      - { id: ketchup, qty: 5, unit: tbsp }
+      - { id: soy-sauce, qty: 2, unit: tbsp }
+      - { id: gochugaru, qty: 1, unit: tbsp }
+      - { id: sugar, qty: 4, unit: tbsp }
+      - { id: garlic, qty: 1, unit: tbsp }
+      - { id: maple-syrup, qty: 4, unit: tbsp }
+  - type: frying
+    ingredients:
+      - { id: oil, note: { pl: do głębokiego smażenia, en: for deep frying } }
+steps:
+  - phase: prep
+    equipment: [board, bowl]
+    text: { pl: "Kurczaka pokroić, dodać składniki marynaty i wymieszać.", en: "Cut up the chicken, add the marinade ingredients and mix." }
+  - phase: rest
+    minutes: 30
+    text: { pl: Odstawić na ok. 30 minut., en: Leave for about 30 minutes. }
+  - phase: prep
+    equipment: [bowl]
+    text: { pl: "Wymieszać składniki sosu. Część mieszanki rozrobić z wodą 1:1. Nie zużywać całej mieszanki.", en: "Mix the sauce. Stir part of the coating mix with water 1:1. Do not use all of the mix." }
+  - phase: prep
+    equipment: [bowl]
+    text: { pl: "Kurczaka zamoczyć w cieście, a potem obtoczyć w suchej mieszance.", en: "Dip the chicken in the batter, then coat it in the dry mix." }
+  - phase: fry
+    equipment: [pot]
+    text: { pl: "Smażyć w głębokim oleju, najlepiej 2 razy.", en: "Deep-fry, ideally twice." }
+  - phase: fry
+    equipment: [frying-pan]
+    text: { pl: "Gotowego kurczaka podsmażyć na patelni z sosem, dokładnie wymieszać.", en: "Fry the chicken briefly in a pan with the sauce and mix well." }
+review:
+  - { pl: "Nie cała mieszanka i olej są zużywane, więc kalorie są zawyżone.", en: "Not all of the coating mix is used, so the calories are too high." }

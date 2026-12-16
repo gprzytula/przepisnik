@@ -13,12 +13,12 @@ oyster-sauce:   { name: { pl: sos ostrygowy, en: oyster sauce }, kcal: 90, grams
 worcestershire: { name: { pl: sos Worcestershire, en: Worcestershire sauce }, kcal: 78, grams: { tbsp: 17, tsp: 6 }, aisle: sauces }
 ketchup:        { name: { pl: ketchup, en: ketchup }, kcal: 110, grams: { tbsp: 17 }, aisle: sauces, staple: true }
 gochujang:      { name: { pl: pasta gochujang, en: gochujang paste }, kcal: 220, grams: { tbsp: 20 }, aisle: asian }
-tomato-paste:   { name: { pl: koncentrat pomidorowy, en: tomato paste }, kcal: 90, grams: { tbsp: 18 }, aisle: sauces }
+tomato-paste:   { name: { pl: koncentrat pomidorowy, en: tomato paste }, kcal: 90, grams: { tbsp: 18, tsp: 6, jar: 200 }, aisle: sauces }
 peanut-butter:  { name: { pl: masło orzechowe, en: peanut butter }, kcal: 600, grams: { tbsp: 20 }, aisle: sauces }  # 20 g per tbsp: from the notebook
 curry-roux:     { name: { pl: kostka curry, en: curry roux }, kcal: 510, grams: {}, aisle: asian }
 
 # --- oils, vinegars, sweet ---
-oil:            { name: { pl: olej, en: oil }, kcal: 884, grams: { tbsp: 14, tsp: 4.5 }, aisle: dry, staple: true }
+oil:            { name: { pl: olej, en: oil }, kcal: 884, grams: { tbsp: 14, tsp: 4.5, cup: 220, ml: 0.92 }, aisle: dry, staple: true }
 sesame-oil:     { name: { pl: olej sezamowy, en: sesame oil }, kcal: 884, grams: { tbsp: 14, tsp: 4.5 }, aisle: asian, staple: true }
 vinegar:        { name: { pl: ocet, en: vinegar }, kcal: 18, grams: { tbsp: 15, tsp: 5, cup: 240 }, aisle: dry, staple: true }
 rice-vinegar:   { name: { pl: ocet ryżowy, en: rice vinegar }, kcal: 18, grams: { tbsp: 15, tsp: 5 }, aisle: asian, staple: true }
@@ -44,9 +44,9 @@ nori:           { name: { pl: nori, en: nori }, kcal: 300, grams: { pcs: 2.5 }, 
 
 # --- vegetables ---
 onion:          { name: { pl: cebula, en: onion }, kcal: 40, grams: { pcs: 110, large: 180 }, aisle: vegetables }
-spring-onion:   { name: { pl: dymka, en: spring onion }, kcal: 32, grams: { pcs: 15 }, aisle: vegetables, negligible: true }
+spring-onion:   { name: { pl: dymka, en: spring onion }, kcal: 32, grams: { pcs: 15, bunch: 100 }, aisle: vegetables, negligible: true }
 chives:         { name: { pl: szczypiorek, en: chives }, kcal: 30, grams: { tbsp: 3 }, aisle: vegetables, negligible: true }
-garlic:         { name: { pl: czosnek, en: garlic }, kcal: 149, grams: { clove: 4, head: 40 }, aisle: vegetables }
+garlic:         { name: { pl: czosnek, en: garlic }, kcal: 149, grams: { clove: 4, head: 40, tbsp: 12, tsp: 4 }, aisle: vegetables }
 ginger:         { name: { pl: imbir, en: ginger }, kcal: 80, grams: { tsp: 4, tbsp: 12 }, aisle: vegetables }
 carrot:         { name: { pl: marchew, en: carrot }, kcal: 41, grams: { pcs: 80 }, aisle: vegetables }
 potato:         { name: { pl: ziemniak, en: potato }, kcal: 77, grams: { pcs: 120 }, aisle: vegetables }
@@ -60,4 +60,69 @@ egg:            { name: { pl: jajko, en: egg }, kcal: 143, grams: { pcs: 55 }, a
 butter:         { name: { pl: masło, en: butter }, kcal: 740, grams: { tbsp: 14, tsp: 5 }, aisle: fridge }
 chicken-cutlet: { name: { pl: kotlet z kurczaka, en: chicken cutlet }, kcal: 250, grams: { pcs: 150 }, aisle: meat }
 
-water:          { name: { pl: woda, en: water }, kcal: 0, grams: { tbsp: 15, tsp: 5, cup: 240 }, aisle: dry, shop: false, negligible: true }
+water:          { name: { pl: woda, en: water }, kcal: 0, grams: { tbsp: 15, tsp: 5, cup: 240, ml: 1 }, aisle: dry, shop: false, negligible: true }
+
+# --- added with the second batch of notebook recipes ---
+mustard:        { name: { pl: musztarda, en: mustard }, kcal: 100, grams: { tbsp: 16, tsp: 6 }, aisle: sauces, staple: true }
+fish-sauce:     { name: { pl: sos rybny, en: fish sauce }, kcal: 35, grams: { tbsp: 18 }, aisle: asian }
+tamarind:       { name: { pl: pasta z tamaryndowca, en: tamarind paste }, kcal: 240, grams: { tbsp: 16 }, aisle: asian }
+sriracha:       { name: { pl: sriracha, en: sriracha }, kcal: 93, grams: { tbsp: 17 }, aisle: asian }
+doubanjiang:    { name: { pl: pasta doubanjiang, en: doubanjiang paste }, kcal: 180, grams: { tbsp: 17 }, aisle: asian }
+mirin:          { name: { pl: mirin, en: mirin }, kcal: 240, grams: { tbsp: 18 }, aisle: asian }
+tahini:         { name: { pl: tahini, en: tahini }, kcal: 600, grams: { tbsp: 15 }, aisle: sauces }
+chilli-oil:     { name: { pl: olej chilli, en: chilli oil }, kcal: 884, grams: { tbsp: 14 }, aisle: asian }
+maple-syrup:    { name: { pl: syrop klonowy lub miód, en: maple syrup or honey }, kcal: 270, grams: { tbsp: 20 }, aisle: dry }
+
+black-pepper:   { name: { pl: pieprz, en: black pepper }, kcal: 250, grams: { tbsp: 7, tsp: 2.5 }, aisle: spices, staple: true, negligible: true }
+sweet-paprika:  { name: { pl: papryka słodka mielona, en: sweet paprika }, kcal: 280, grams: { tbsp: 7, tsp: 2.5 }, aisle: spices, staple: true, negligible: true }
+hot-paprika:    { name: { pl: papryka ostra mielona, en: hot paprika }, kcal: 300, grams: { tbsp: 7, tsp: 2.5 }, aisle: spices, staple: true, negligible: true }
+curry-powder:   { name: { pl: przyprawa curry, en: curry powder }, kcal: 325, grams: { tbsp: 6, tsp: 2 }, aisle: spices, staple: true, negligible: true }
+ginger-ground:  { name: { pl: imbir mielony, en: ground ginger }, kcal: 335, grams: { tsp: 2 }, aisle: spices, staple: true, negligible: true }
+nutmeg:         { name: { pl: gałka muszkatołowa, en: nutmeg }, kcal: 525, grams: { tsp: 2.2 }, aisle: spices, staple: true, negligible: true }
+oregano:        { name: { pl: oregano, en: oregano }, kcal: 265, grams: { tbsp: 3, tsp: 1 }, aisle: spices, staple: true, negligible: true }
+garlic-granules: { name: { pl: czosnek granulowany, en: garlic granules }, kcal: 330, grams: { tbsp: 9, tsp: 3 }, aisle: spices, staple: true, negligible: true }
+onion-powder:   { name: { pl: cebula w proszku, en: onion powder }, kcal: 340, grams: { tbsp: 7, tsp: 2.4 }, aisle: spices, staple: true, negligible: true }
+dill:           { name: { pl: koper, en: dill }, kcal: 43, grams: {}, aisle: vegetables, negligible: true }
+mustard-seed:   { name: { pl: gorczyca, en: mustard seed }, kcal: 500, grams: {}, aisle: spices, negligible: true }
+bay-leaf:       { name: { pl: liść laurowy, en: bay leaf }, kcal: 313, grams: {}, aisle: spices, staple: true, negligible: true }
+allspice:       { name: { pl: ziele angielskie, en: allspice }, kcal: 263, grams: {}, aisle: spices, staple: true, negligible: true }
+
+potato-starch:  { name: { pl: mąka ziemniaczana, en: potato starch }, kcal: 340, grams: { tbsp: 12 }, aisle: dry, staple: true }
+corn-flour:     { name: { pl: mąka kukurydziana, en: corn flour }, kcal: 360, grams: { tbsp: 9 }, aisle: dry }
+baking-powder:  { name: { pl: proszek do pieczenia, en: baking powder }, kcal: 100, grams: { tbsp: 12, tsp: 4 }, aisle: dry, staple: true, negligible: true }
+yeast:          { name: { pl: świeże drożdże, en: fresh yeast }, kcal: 105, grams: { pack: 100 }, aisle: fridge }
+icing-sugar:    { name: { pl: cukier puder, en: icing sugar }, kcal: 400, grams: { cup: 130 }, aisle: dry, staple: true }
+vanilla-sugar:  { name: { pl: cukier wanilinowy, en: vanilla sugar }, kcal: 390, grams: { pack: 16 }, aisle: dry }
+flavouring:     { name: { pl: aromat, en: flavouring }, kcal: 0, grams: {}, aisle: dry, negligible: true }
+rice-noodles:   { name: { pl: makaron ryżowy, en: rice noodles }, kcal: 360, grams: {}, aisle: asian }
+peanuts:        { name: { pl: orzeszki ziemne, en: peanuts }, kcal: 590, grams: {}, aisle: dry }
+wraps:          { name: { pl: wrapy, en: wraps }, kcal: 310, grams: { pcs: 60 }, aisle: dry }
+corn-can:       { name: { pl: kukurydza w puszce, en: canned sweetcorn }, kcal: 80, grams: { can: 285 }, aisle: dry }
+pineapple-can:  { name: { pl: ananas w puszce, en: canned pineapple }, kcal: 60, grams: { can: 340 }, aisle: dry }
+soy-milk:       { name: { pl: mleko sojowe, en: soy milk }, kcal: 40, grams: { ml: 1 }, aisle: fridge }
+
+tomato:         { name: { pl: pomidor, en: tomato }, kcal: 18, grams: { pcs: 120 }, aisle: vegetables }
+red-onion:      { name: { pl: czerwona cebula, en: red onion }, kcal: 40, grams: { pcs: 110 }, aisle: vegetables }
+shallot:        { name: { pl: szalotka, en: shallot }, kcal: 72, grams: { pcs: 30 }, aisle: vegetables }
+pepper:         { name: { pl: papryka, en: pepper }, kcal: 30, grams: { pcs: 180 }, aisle: vegetables }
+red-pepper:     { name: { pl: czerwona papryka, en: red pepper }, kcal: 31, grams: { pcs: 180 }, aisle: vegetables }
+yellow-pepper:  { name: { pl: żółta papryka, en: yellow pepper }, kcal: 27, grams: { pcs: 180 }, aisle: vegetables }
+chilli-pepper:  { name: { pl: papryczki chilli, en: chilli peppers }, kcal: 40, grams: { pcs: 15 }, aisle: vegetables }
+padron-pepper:  { name: { pl: papryczki padron, en: Padrón peppers }, kcal: 25, grams: { pcs: 15 }, aisle: vegetables }
+zucchini:       { name: { pl: cukinia, en: courgette }, kcal: 17, grams: { pcs: 300 }, aisle: vegetables }
+avocado:        { name: { pl: awokado, en: avocado }, kcal: 160, grams: { pcs: 140 }, aisle: vegetables }
+lime:           { name: { pl: limonka, en: lime }, kcal: 30, grams: { pcs: 65 }, aisle: vegetables }
+lemon:          { name: { pl: cytryna, en: lemon }, kcal: 29, grams: { pcs: 100 }, aisle: vegetables }
+coriander:      { name: { pl: kolendra, en: coriander }, kcal: 23, grams: {}, aisle: vegetables, negligible: true }
+bean-sprouts:   { name: { pl: kiełki fasoli mung, en: mung bean sprouts }, kcal: 30, grams: {}, aisle: vegetables }
+shiitake:       { name: { pl: grzyby shiitake, en: shiitake mushrooms }, kcal: 34, grams: { pcs: 20 }, aisle: vegetables }
+tofu:           { name: { pl: tofu, en: tofu }, kcal: 120, grams: {}, aisle: fridge }
+
+chicken:        { name: { pl: kurczak, en: chicken }, kcal: 130, grams: {}, aisle: meat }
+beef:           { name: { pl: wołowina mielona, en: minced beef }, kcal: 220, grams: {}, aisle: meat }
+minced-meat:    { name: { pl: mięso mielone lub posiekane, en: minced or chopped meat }, kcal: 220, grams: {}, aisle: meat }
+pork-belly:     { name: { pl: boczek, en: pork belly }, kcal: 450, grams: {}, aisle: meat }
+
+cheddar:        { name: { pl: ser cheddar, en: cheddar }, kcal: 400, grams: {}, aisle: fridge }
+cottage-cheese: { name: { pl: twaróg, en: curd cheese (twaróg) }, kcal: 130, grams: {}, aisle: fridge }
+margarine:      { name: { pl: margaryna, en: margarine }, kcal: 720, grams: { block: 250 }, aisle: fridge }

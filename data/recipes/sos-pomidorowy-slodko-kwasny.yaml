@@ -1,0 +1,42 @@
+title: { pl: Sos pomidorowy słodko-kwaśny, en: Sweet and sour tomato sauce }
+category: preserve
+icon: tomato
+parts:
+  - ingredients:
+      - { id: tomato, qty: 3, unit: kg }
+      - { id: onion, qty: 1, unit: kg }
+      - { id: red-pepper, qty: 2, unit: pcs }
+      - { id: yellow-pepper, qty: 1, unit: pcs }
+      - { id: corn-can, qty: 1, unit: can }
+      - { id: pineapple-can, qty: 1, unit: can }
+      - { id: mustard, qty: 1, unit: tbsp }
+      - { id: sugar, qty: 3, unit: cup }
+      - { id: vinegar, qty: 1, unit: cup }
+      - { id: black-pepper, qty: 1, unit: tsp }
+      - { id: salt, qty: 1.5, unit: tbsp }
+      - { id: sweet-paprika, qty: 1, unit: tsp }
+      - { id: garlic, qty: 1, unit: head, note: { pl: przez praskę, en: pressed } }
+      - { id: curry-powder, qty: 1, unit: tsp }
+  - name: { pl: Na zagęszczenie, en: To thicken }
+    ingredients:
+      - { id: potato-starch, qty: 3, unit: tbsp, note: { pl: rozpuścić w soku z ananasa, en: dissolved in the pineapple juice } }
+steps:
+  - phase: prep
+    equipment: [pot, board]
+    text: { pl: Pomidory sparzyć i obrać ze skórki., en: Scald the tomatoes and peel them. }
+  - phase: cook
+    equipment: [board, pot, blender]
+    text: { pl: "Cebulę pokroić w plastry, ugotować i zmiksować.", en: "Slice the onions, boil them and blend." }
+  - phase: prep
+    equipment: [board]
+    text: { pl: Papryki pokroić w drobną kostkę., en: Dice the peppers finely. }
+  - phase: cook
+    equipment: [pot]
+    minutes: 30
+    text: { pl: "Wszystko (oprócz soku z mąką ziemniaczaną) umieścić w garnku, zagotować i gotować 30 minut.", en: "Put everything (except the juice with starch) in a pot, bring to the boil and cook for 30 minutes." }
+  - phase: cook
+    equipment: [pot]
+    text: { pl: "Dodać sok z mąką, wymieszać i zagotować.", en: "Add the juice with starch, stir and bring to the boil." }
+  - phase: rest
+    equipment: [jars]
+    text: { pl: "Przełożyć do słoików, zakręcić, odstawić i zawinąć w koc. Nie pasteryzować.", en: "Fill the jars, close them and wrap in a blanket. Do not pasteurize." }

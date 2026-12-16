@@ -6,6 +6,7 @@ categories:
   sauce:    { pl: sos, en: sauce }
   preserve: { pl: przetwory, en: preserve }
   snack:    { pl: przekąska, en: snack }
+  dessert:  { pl: deser, en: dessert }
 
 tags:         # a recipe can have any number of these, next to its one category
   od-mamy: { pl: od mamy, en: from mum }
@@ -25,6 +26,7 @@ equipment:
   frying-pan: { pl: patelnia, en: frying pan }
   pot:        { pl: garnek, en: pot }
   blender:    { pl: blender, en: blender }
+  oven:       { pl: piekarnik, en: oven }
   jars:       { pl: słoiki, en: jars }
 
 units:        # ml is used for volumes; the notebook uses 1 cup = 240 ml (8 cups = 1920 ml)
@@ -40,6 +42,10 @@ units:        # ml is used for volumes; the notebook uses 1 cup = 240 ml (8 cups
   head:  { pl: główka, en: head }
   pinch: { pl: szczypta, en: pinch }
   pack:  { pl: opak., en: pack }
+  can:   { pl: puszka, en: can }
+  jar:   { pl: słoiczek, en: small jar }
+  block: { pl: kostka, en: block }
+  bunch: { pl: pęczek, en: bunch }
 
 aisles:
   vegetables: { pl: warzywa, en: vegetables }

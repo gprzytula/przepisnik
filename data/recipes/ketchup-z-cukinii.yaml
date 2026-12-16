@@ -1,0 +1,38 @@
+title: { pl: Ketchup z cukinii, en: Courgette ketchup }
+category: preserve
+tags: [od-mamy]
+icon: zucchini
+source: { pl: Mama Ag, en: Mom Ag }
+parts:
+  - ingredients:
+      - { id: zucchini, qty: 1.5, unit: kg }
+      - { id: onion, qty: 0.5, unit: kg }
+      - { id: garlic, qty: 2, unit: head }
+      - { id: sugar, qty: 1.5, unit: cup }
+  - name: { pl: Dodać po zmiksowaniu, en: Add after blending }
+    ingredients:
+      - { id: vinegar, qty: 1, unit: cup }
+      - { id: salt, qty: 2, unit: tbsp }
+      - { id: tomato-paste, qty: 3, unit: jar }
+      - { id: sweet-paprika, qty: 1, unit: tsp }
+      - { id: hot-paprika, qty: 1, unit: tsp }
+      - { id: ginger-ground, qty: 1, unit: tsp }
+      - { id: black-pepper, qty: 1, unit: tsp }
+      - { id: nutmeg, qty: 0.5, unit: tsp }
+steps:
+  - phase: cook
+    equipment: [board, pot]
+    minutes: 30
+    text: { pl: "Cukinię, cebulę, czosnek i cukier gotować 30 minut.", en: "Cook the courgettes, onions, garlic and sugar for 30 minutes." }
+  - phase: prep
+    equipment: [blender]
+    text: { pl: Zmiksować., en: Blend. }
+  - phase: cook
+    equipment: [pot]
+    minutes: 20
+    text: { pl: Dodać resztę składników i gotować 20 minut., en: Add the rest and cook for 20 minutes. }
+  - phase: rest
+    equipment: [jars]
+    text: { pl: "Przełożyć do słoików, zakręcić i odstawić w kocu.", en: "Fill the jars, close them and leave wrapped in a blanket." }
+review:
+  - { pl: "Wielkość słoiczka koncentratu przyjęta jako 200 g.", en: "The tomato paste jars are assumed to be 200 g." }

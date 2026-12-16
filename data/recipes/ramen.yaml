@@ -1,0 +1,40 @@
+title: { pl: Ramen, en: Ramen }
+category: main
+icon: ramen
+servings: 2
+source: Miniuszki
+equipment: [bowl, pot]
+parts:
+  - name: { pl: Wywar, en: Broth }
+    ingredients:
+      - { id: soy-milk, qty: 400, unit: ml }
+      - { id: water, qty: 200, unit: ml }
+      - { id: stock-cube, qty: 1, unit: pcs, optional: true }
+  - name: { pl: Mięso, en: Meat }
+    ingredients:
+      - { id: minced-meat, qty: 280, unit: g }
+      - { id: garlic, qty: 1, unit: tbsp, note: { pl: mielony, en: minced } }
+      - { id: gochugaru, qty: 1, unit: tbsp }
+      - { id: mirin, qty: 2, unit: tbsp }
+      - { id: soy-sauce, qty: 1, unit: tbsp }
+      - { id: doubanjiang, qty: 1.5, unit: tbsp }
+  - name: { pl: Tare, en: Tare }
+    ingredients:
+      - { id: tahini, qty: 4, unit: tbsp }
+      - { id: soy-sauce, qty: 2, unit: tbsp }
+      - { id: chilli-oil, qty: 2, unit: tbsp }
+  - name: { pl: Reszta, en: The rest }
+    ingredients:
+      - { id: noodles }
+      - { id: egg }
+      - { id: bean-sprouts, optional: true }
+      - { id: lettuce, optional: true }
+      - { id: nori, optional: true }
+      - { id: corn-can, optional: true }
+steps:
+  - phase: rest
+    equipment: [bowl]
+    minutes: 30
+    text: { pl: Mięso z przyprawami marynować 30 minut., en: Marinate the meat with its seasonings for 30 minutes. }
+review:
+  - { pl: "W zeszycie jest tylko marynowanie: brakuje dalszych kroków i ilości makaronu.", en: "The notebook only has the marinating: the other steps and the amount of noodles are missing." }

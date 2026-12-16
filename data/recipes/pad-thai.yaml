@@ -1,0 +1,50 @@
+title: { pl: Pad thai, en: Pad thai }
+category: main
+icon: padthai
+servings: 2
+source: Policzona Szama
+parts:
+  - ingredients:
+      - { id: chicken, qty: 260, unit: g }
+      - { id: rice-noodles, qty: 140, unit: g }
+      - { id: egg, qty: 2, unit: pcs }
+      - { id: garlic, qty: 4, unit: clove }
+      - { id: shallot, qty: 1, unit: pcs }
+      - { id: bean-sprouts, qty: 150, unit: g }
+      - { id: peanuts, qty: 20, unit: g }
+  - name: { pl: Marynata, en: Marinade }
+    ingredients:
+      - { id: soy-sauce, qty: 1, unit: tbsp }
+      - { id: black-pepper }
+  - name: { pl: Sos, en: Sauce }
+    ingredients:
+      - { id: tamarind, qty: 35, unit: g }
+      - { id: soy-sauce, qty: 30, unit: g }
+      - { id: fish-sauce, qty: 20, unit: g }
+      - { id: sugar, qty: 40, unit: g }
+      - { id: lime, qty: 1/2, unit: pcs }
+      - { id: chilli, qty: 1, unit: tsp }
+      - { id: water, qty: 50, unit: ml, note: { pl: z makaronu, en: from the noodles } }
+  - type: frying
+    ingredients:
+      - { id: oil, qty: 20, unit: ml }
+steps:
+  - phase: rest
+    equipment: [bowl]
+    minutes: 15
+    text: { pl: Makaron namoczyć w gorącej wodzie przez 15 minut., en: Soak the noodles in hot water for 15 minutes. }
+  - phase: prep
+    equipment: [board, bowl]
+    text: { pl: "Mięso pokroić, dodać 5-10 ml oleju, łyżkę sosu sojowego i pieprz, wymieszać i odłożyć.", en: "Cut the chicken, add 5-10 ml oil, a spoon of soy sauce and pepper, mix and set aside." }
+  - phase: prep
+    equipment: [board, bowl]
+    text: { pl: "Czosnek posiekać, szalotkę pokroić w cienkie plasterki, orzechy rozgnieść. Wymieszać składniki sosu.", en: "Chop the garlic, slice the shallot thinly, crush the peanuts. Mix the sauce." }
+  - phase: fry
+    equipment: [frying-pan]
+    text: { pl: "Podsmażyć kurczaka, wlać 10 ml oleju, dodać szalotkę i czosnek i zeszklić.", en: "Fry the chicken, add 10 ml oil, then the shallot and garlic and soften them." }
+  - phase: fry
+    equipment: [frying-pan]
+    text: { pl: "Dodać jajka, gdy się zetną, wymieszać. Dodać makaron z wodą, która została na rękach, i smażyć.", en: "Add the eggs and stir once set. Add the noodles with the water that clings to your hands and fry." }
+  - phase: fry
+    equipment: [frying-pan]
+    text: { pl: "Dodać sos i smażyć, aż makaron będzie miękki. Dodać kiełki i orzechy.", en: "Add the sauce and fry until the noodles are soft. Add the sprouts and peanuts." }

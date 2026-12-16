@@ -1,0 +1,33 @@
+title: { pl: Sos paprykowy, en: Pepper sauce }
+category: preserve
+tags: [od-mamy]
+icon: pepper
+source: { pl: Mama An, en: Mom An }
+parts:
+  - ingredients:
+      - { id: pepper, qty: 3, unit: kg }
+      - { id: chilli-pepper, qty: 200, unit: g }
+      - { id: garlic, qty: 3, unit: head }
+      - { id: tomato-paste, qty: 600, unit: g, note: { pl: 3 po 200 g, en: 3 of 200 g } }
+      - { id: vinegar, qty: 1, unit: cup }
+      - { id: oil, qty: 1.5, unit: cup }
+      - { id: salt, qty: 3, unit: tsp }
+      - { id: sugar, qty: 500, unit: g }
+      - { id: water, note: { pl: odrobina, en: a little } }
+steps:
+  - phase: cook
+    equipment: [board, pot]
+    text: { pl: "Paprykę i czosnek pokroić i gotować w garnku.", en: "Cut up the peppers and garlic and cook them in a pot." }
+  - phase: cook
+    equipment: [blender]
+    text: { pl: "Gdy trochę zmiękną, zblendować na gładką masę.", en: "Once they soften a little, blend until smooth." }
+  - phase: cook
+    equipment: [pot]
+    text: { pl: "Dodać pozostałe składniki (oprócz cukru) i zagotować.", en: "Add the other ingredients (except the sugar) and bring to the boil." }
+  - phase: cook
+    equipment: [pot]
+    text: { pl: "Dodać cukier i gotować, aż wszystko się rozpuści i będzie miękkie.", en: "Add the sugar and cook until it has dissolved and everything is soft." }
+  - phase: cook
+    equipment: [jars, pot]
+    minutes: 10
+    text: { pl: Przelać do słoików i pasteryzować 10 minut., en: Pour into jars and pasteurize for 10 minutes. }

@@ -1,43 +1,45 @@
 name: Add recipe
 
 # A recipe issue from an approved account becomes a recipe on the site.
-# Approved accounts are listed, one per line, in .github/recipe-authors.txt,
-# and again in the job's "if" below.
+# Approved accounts are listed by ID in .github/recipe-authors.txt,
+# and again in the first job's "if" below.
 on:
   issues:
     types: [opened, edited]
 
-permissions:
-  contents: write
-  issues: write
-  actions: write
+permissions: {}
 
 jobs:
+  # Installs and runs the packages, so it may only read the repository.
   add:
-    # For anyone else no runner starts. The names are the same as in the authors file (a test checks).
+    # For anyone else no runner starts. The IDs are the same as in the authors file (a test checks).
     if: >-
       contains(github.event.issue.body, '### Nazwa / Name') &&
-      contains(fromJSON('["gprzytula","anarojek"]'), github.event.issue.user.login) &&
-      contains(fromJSON('["gprzytula","anarojek"]'), github.event.sender.login)
+      contains(fromJSON('[369857878,119245902]'), github.event.issue.user.id) &&
+      contains(fromJSON('[369857878,119245902]'), github.event.sender.id)
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    outputs:
+      approved: ${{ steps.who.outputs.approved }}
+      base: ${{ steps.who.outputs.base }}
     env:
-      COMMENT_FILE: /tmp/comment.md
-      NUMBER: ${{ github.event.issue.number }}
+      COMMENT_FILE: /tmp/recipe/comment.md
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: main
-          fetch-depth: 0
           persist-credentials: false
       # Both who wrote the issue and who changed it last must be on the list.
       # The text of an issue is never put into a command.
       - id: who
         env:
-          AUTHOR: ${{ github.event.issue.user.login }}
-          SENDER: ${{ github.event.sender.login }}
+          AUTHOR: ${{ github.event.issue.user.id }}
+          SENDER: ${{ github.event.sender.id }}
         run: |
-          listed() { grep -qixF -- "$1" .github/recipe-authors.txt; }
+          listed() { grep -qxF -- "$1" .github/recipe-authors.txt; }
           if listed "$AUTHOR" && listed "$SENDER"; then echo "approved=true" >> "$GITHUB_OUTPUT"; fi
+          echo "base=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         if: steps.who.outputs.approved
         with:
@@ -46,18 +48,61 @@ jobs:
       - if: steps.who.outputs.approved
         run: npm ci
       - if: steps.who.outputs.approved
-        run: node scripts/add-from-issue.ts
+        run: mkdir -p /tmp/recipe && node scripts/add-from-issue.ts
       # A recipe that would break the site is never committed.
       - if: steps.who.outputs.approved
         run: npm test && npm run build
       - if: steps.who.outputs.approved
+        run: |
+          git add data/recipes data/ingredients.yaml photos
+          git diff --cached --binary --no-renames > /tmp/recipe/changes.patch
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: steps.who.outputs.approved
+        with:
+          name: recipe
+          path: /tmp/recipe
+          retention-days: 1
+
+  # Can write to the repository, so it installs and runs none of the packages.
+  publish:
+    needs: add
+    if: >-
+      !cancelled() &&
+      (needs.add.result == 'failure' || needs.add.outputs.approved)
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      issues: write
+      actions: write
+    env:
+      GH_REPO: ${{ github.repository }}
+      NUMBER: ${{ github.event.issue.number }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        if: needs.add.result == 'success'
+        with:
+          ref: ${{ needs.add.outputs.base }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        if: needs.add.result == 'success'
+        with:
+          name: recipe
+          path: /tmp/recipe
+      - if: needs.add.result == 'success'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          [ -s /tmp/recipe/changes.patch ] || exit 0
+          git apply --index --binary /tmp/recipe/changes.patch
+          # Nothing but recipes, the ingredient catalog and photos, as ordinary files.
+          allowed='^:[0-7]{6} 100644 [0-9a-f]+ [0-9a-f]+ [AM][[:space:]](data/recipes/[a-z0-9-]+\.yaml|data/ingredients\.yaml|photos/[a-z0-9-]+\.jpg)$'
+          if git diff --cached --raw --no-renames | grep -vE "$allowed"; then
+            echo "The change above is not allowed."
+            exit 1
+          fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/recipes data/ingredients.yaml photos
-          if git diff --cached --quiet; then exit 0; fi
           git commit -m "Add the recipe from issue #$NUMBER"
           # Another recipe may have been added meanwhile.
           url="https://x-access-token:$GH_TOKEN@github.com/$GITHUB_REPOSITORY.git"
@@ -68,9 +113,9 @@ jobs:
           done
           # A push by a workflow does not start other workflows by itself.
           gh workflow run pages.yml --ref main
-          gh issue comment "$NUMBER" --body-file "$COMMENT_FILE"
+          gh issue comment "$NUMBER" --body-file /tmp/recipe/comment.md
           gh issue close "$NUMBER"
-      - if: failure() && steps.who.outputs.approved
+      - if: failure() || needs.add.result == 'failure'
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh issue comment "$NUMBER" --body "Nie udało się dodać przepisu, sprawdzimy to. / The recipe could not be added; we will look into it."

@@ -82,7 +82,7 @@ nutmeg:         { name: { pl: gałka muszkatołowa, en: nutmeg }, kcal: 525, gra
 oregano:        { name: { pl: oregano, en: oregano }, kcal: 265, grams: { tbsp: 3, tsp: 1 }, aisle: spices, staple: true, negligible: true }
 garlic-granules: { name: { pl: czosnek granulowany, en: garlic granules }, kcal: 330, grams: { tbsp: 9, tsp: 3 }, aisle: spices, staple: true, negligible: true }
 onion-powder:   { name: { pl: cebula w proszku, en: onion powder }, kcal: 340, grams: { tbsp: 7, tsp: 2.4 }, aisle: spices, staple: true, negligible: true }
-dill:           { name: { pl: koper, en: dill }, kcal: 43, grams: {}, aisle: vegetables, negligible: true }
+dill:           { name: { pl: koper, en: dill }, kcal: 43, grams: { tsp: 1 }, aisle: vegetables, negligible: true }
 mustard-seed:   { name: { pl: gorczyca, en: mustard seed }, kcal: 500, grams: {}, aisle: spices, negligible: true }
 bay-leaf:       { name: { pl: liść laurowy, en: bay leaf }, kcal: 313, grams: {}, aisle: spices, staple: true, negligible: true }
 allspice:       { name: { pl: ziele angielskie, en: allspice }, kcal: 263, grams: {}, aisle: spices, staple: true, negligible: true }
@@ -289,3 +289,6 @@ herbes-de-provence: { name: { pl: zioła prowansalskie, en: herbes de Provence }
 caraway:        { name: { pl: kminek, en: caraway }, kcal: 333, grams: { tbsp: 7, tsp: 2.5 }, aisle: spices, staple: true, negligible: true }
 cardamom:       { name: { pl: kardamon, en: cardamom }, kcal: 311, grams: { tsp: 2 }, aisle: spices, negligible: true }
 vanilla-extract: { name: { pl: ekstrakt waniliowy, en: vanilla extract }, kcal: 288, grams: { tsp: 4, tbsp: 13 }, aisle: dry, negligible: true }
+skyr:           { name: { pl: skyr, en: skyr }, kcal: 64, grams: { tbsp: 18, pack: 150 }, aisle: fridge }
+panko:          { name: { pl: panko, en: panko breadcrumbs }, kcal: 390, grams: { cup: 60 }, aisle: asian }
+chicken-seasoning: { name: { pl: przyprawa do kurczaka, en: chicken seasoning }, kcal: 250, grams: { tsp: 3 }, aisle: spices, staple: true, negligible: true }

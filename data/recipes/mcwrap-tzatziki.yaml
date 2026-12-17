@@ -1,0 +1,50 @@
+title: { pl: McWrap tzatziki, en: Tzatziki McWrap }
+category: main
+icon: wrap
+servings: 4
+makes: { pl: 4 wrapy, en: 4 wraps }
+time:
+  total: 30
+source: Policzona Szama
+parts:
+  - name: { pl: Kurczak w panko, en: Panko chicken }
+    ingredients:
+      - { id: chicken-breast, qty: 560, unit: g, note: { pl: 8 polędwiczek, en: 8 tenderloins } }
+      - { id: egg, qty: 2, unit: pcs }
+      - { id: chicken-seasoning }
+      - { id: hot-paprika, qty: 1/2, unit: tsp }
+      - { id: panko, qty: 60, unit: g }
+  - name: { pl: Sos tzatziki, en: Tzatziki sauce }
+    ingredients:
+      - { id: skyr, qty: 300, unit: g }
+      - { id: garlic-granules, qty: 1/2-1, unit: tsp }
+      - { id: dill, qty: 1/2, unit: tsp, note: { pl: suszony, en: dried } }
+      - { id: black-pepper, note: { pl: "sporo, świeżo mielony", en: "plenty, freshly ground" } }
+      - { id: salt }
+  - name: { pl: Do wrapów, en: For the wraps }
+    ingredients:
+      - { id: wraps, qty: 4, unit: pcs }
+      - { id: feta, qty: 150, unit: g }
+      - { id: cucumber, qty: 1/2, unit: pcs }
+      - { id: red-onion, qty: 1/2, unit: pcs }
+      - { id: red-pepper, qty: 1/2, unit: pcs }
+      - { id: lettuce }
+steps:
+  - phase: prep
+    equipment: [board, bowl]
+    text: { pl: "Ogórka pokroić w plasterki, cebulę w piórka, a paprykę w krótkie cienkie paski. Fetę podzielić na 4 kostki.", en: "Slice the cucumber, cut the onion into thin wedges and the pepper into short thin strips. Cut the feta into 4 cubes." }
+  - phase: prep
+    equipment: [bowl]
+    text: { pl: "Sos: skyr wymieszać z czosnkiem, koprem, pieprzem i solą. Dodać kilka kropel zalewy z fety, żeby go rozrzedzić, i spróbować.", en: "Sauce: mix the skyr with the garlic, dill, pepper and salt. Add a few drops of the feta brine to thin it, then taste." }
+  - phase: prep
+    equipment: [bowl]
+    text: { pl: "Jajka rozbić w misce i wymieszać z przyprawą do kurczaka i ostrą papryką. Rozgrzać piekarnik do 200°C z termoobiegiem.", en: "Beat the eggs with the chicken seasoning and hot paprika. Heat the oven to 200°C with the fan on." }
+  - phase: prep
+    equipment: [bowl]
+    text: { pl: "Każdą polędwiczkę obtoczyć w jajku, potem dokładnie w panko i od razu układać na ruszcie.", en: "Dip each tenderloin in the egg, coat it well in panko and put it straight on the oven rack." }
+  - phase: bake
+    equipment: [oven]
+    minutes: 12
+    text: { pl: "Piec 10–12 minut.", en: "Bake for 10-12 minutes." }
+  - phase: serve
+    text: { pl: "Na dole każdego wrapa rozsmarować sos, dołożyć sałatę, paprykę, cebulę i ogórka, wkruszyć kostkę fety i położyć 2 polędwiczki. Zawinąć najpierw od dołu, potem boki.", en: "Spread sauce on the lower part of each wrap, add lettuce, pepper, onion and cucumber, crumble over a cube of feta and lay 2 tenderloins on top. Fold up the bottom first, then the sides." }

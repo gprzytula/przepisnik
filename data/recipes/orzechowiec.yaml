@@ -22,7 +22,7 @@ parts:
   - name: { pl: Polewa, en: Icing }
     ingredients:
       - { id: icing-sugar, qty: 200, unit: g }
-      - { id: lemon-juice }
+      - { id: lemon-juice, qty: 3, unit: tbsp }
 steps:
   - phase: prep
     equipment: [bowl]

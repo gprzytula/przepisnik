@@ -3,12 +3,13 @@ category: dessert
 tags: [od-mamy]
 icon: jelly-cheesecake
 source: { pl: Mama Ag, en: Mom Ag }
+time: { active: 30, total: 720 }
 servings: 12
 makes: { pl: "tortownica 24 cm", en: "24 cm springform tin" }
 parts:
   - name: { pl: Spód, en: Base }
     ingredients:
-      - { id: sponge-biscuits, note: { pl: "tyle, by zakryć dno", en: "enough to cover the bottom" } }
+      - { id: sponge-biscuits, qty: 120, unit: g, note: { pl: "tyle, by zakryć dno", en: "enough to cover the bottom" } }
   - name: { pl: Masa, en: Filling }
     ingredients:
       - { id: homogenised-cheese, qty: 800, unit: g }

@@ -3,6 +3,7 @@ category: [sauce, preserve]
 tags: [od-mamy]
 icon: pepper-sauce
 source: { pl: Mama An, en: Mom An }
+makes: { qty: 7, pl: "słoików 0,5 l", en: "0.5 l jars" }
 time: { total: 120 }
 parts:
   - ingredients:

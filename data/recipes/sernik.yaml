@@ -13,7 +13,7 @@ parts:
       - { id: vanilla-sugar, qty: 1, unit: pack }
       - { id: margarine, qty: 3/4, unit: block, note: { pl: Kasia, en: Kasia brand } }
       - { id: egg, qty: 7, unit: pcs, note: { pl: "żółtka i białka osobno", en: "yolks and whites separated" } }
-      - { id: flavouring }
+      - { id: flavouring, note: { pl: "kilka kropli, cytrynowy", en: "a few drops, lemon" } }
       - { id: baking-powder, qty: 2, unit: tsp, note: { pl: płaskie, en: level } }
 steps:
   - phase: prep

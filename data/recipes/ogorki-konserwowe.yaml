@@ -3,7 +3,7 @@ category: preserve
 tags: [od-mamy]
 icon: cucumber
 issue: 1
-servings: 5
+makes: { qty: 5, pl: "słoików 1 l", en: "1 l jars" }
 time:
   total: 60
 source: { pl: Mama Ag, en: Mom Ag }
@@ -17,11 +17,11 @@ parts:
   - name: { pl: Dodatki, en: To add }
     ingredients:
       - { id: cucumber, qty: 3, unit: kg }
-      - { id: dill }
+      - { id: dill, qty: 5, unit: pcs, note: { pl: baldachy, en: heads } }
       - { id: garlic, qty: 10, unit: clove }
-      - { id: mustard-seed }
-      - { id: bay-leaf }
-      - { id: allspice }
+      - { id: mustard-seed, qty: 5, unit: tsp }
+      - { id: bay-leaf, qty: 5, unit: pcs }
+      - { id: allspice, qty: 15, unit: pcs }
       - { id: mustard, qty: 4, unit: tbsp, optional: true, note: { pl: "duże, ostrej", en: "big spoons, hot" } }
 steps:
   - phase: prep

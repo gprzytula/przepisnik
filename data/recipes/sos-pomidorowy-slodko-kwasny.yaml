@@ -1,6 +1,7 @@
 title: { pl: Sos pomidorowy słodko-kwaśny, en: Sweet and sour tomato sauce }
 category: [sauce, preserve]
 icon: tomato-sauce
+makes: { qty: 9, pl: "słoików 0,5 l", en: "0.5 l jars" }
 time: { total: 90 }
 source: { pl: Mama Ag, en: Mom Ag }
 parts:

@@ -83,10 +83,10 @@ nutmeg:         { name: { pl: gałka muszkatołowa, en: nutmeg }, kcal: 525, gra
 oregano:        { name: { pl: oregano, en: oregano }, kcal: 265, grams: { tbsp: 3, tsp: 1 }, aisle: spices, staple: true, negligible: true }
 garlic-granules: { name: { pl: czosnek granulowany, en: garlic granules }, kcal: 330, grams: { tbsp: 9, tsp: 3 }, aisle: spices, staple: true, negligible: true }
 onion-powder:   { name: { pl: cebula w proszku, en: onion powder }, kcal: 340, grams: { tbsp: 7, tsp: 2.4 }, aisle: spices, staple: true, negligible: true }
-dill:           { name: { pl: koper, en: dill }, kcal: 43, grams: { tsp: 1 }, aisle: vegetables, negligible: true }
-mustard-seed:   { name: { pl: gorczyca, en: mustard seed }, kcal: 500, grams: {}, aisle: spices, negligible: true }
-bay-leaf:       { name: { pl: liść laurowy, en: bay leaf }, kcal: 313, grams: {}, aisle: spices, staple: true, negligible: true }
-allspice:       { name: { pl: ziele angielskie, en: allspice }, kcal: 263, grams: {}, aisle: spices, staple: true, negligible: true }
+dill:           { name: { pl: koper, en: dill }, kcal: 43, grams: { tsp: 1, pcs: 10 }, aisle: vegetables, negligible: true }
+mustard-seed:   { name: { pl: gorczyca, en: mustard seed }, kcal: 500, grams: { tsp: 4 }, aisle: spices, negligible: true }
+bay-leaf:       { name: { pl: liść laurowy, en: bay leaf }, kcal: 313, grams: { pcs: 0.2 }, aisle: spices, staple: true, negligible: true }
+allspice:       { name: { pl: ziele angielskie, en: allspice }, kcal: 263, grams: { pcs: 0.1 }, aisle: spices, staple: true, negligible: true }
 
 potato-starch:  { name: { pl: mąka ziemniaczana, en: potato starch }, kcal: 340, grams: { tbsp: 12 }, aisle: dry, staple: true }
 corn-flour:     { name: { pl: mąka kukurydziana, en: corn flour }, kcal: 360, grams: { tbsp: 9 }, aisle: dry }

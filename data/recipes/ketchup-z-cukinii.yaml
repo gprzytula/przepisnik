@@ -3,6 +3,7 @@ category: [sauce, preserve]
 tags: [od-mamy]
 icon: ketchup
 source: { pl: Mama Ag, en: Mom Ag }
+makes: { qty: 5, pl: "słoików 0,5 l", en: "0.5 l jars" }
 time: { total: 90 }
 parts:
   - ingredients:

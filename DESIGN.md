@@ -124,7 +124,7 @@ The **kcal** button shows and hides all calorie information: numbers on cards an
 
 - Chosen recipes with their servings, then ingredients grouped by shop section.
 - The same ingredient from several recipes is one line. Equal units are added. Different units are converted to grams using catalog weights.
-- Items marked `staple` go into a separate "check at home" group. Items with `shop: false` are left out.
+- Items marked `staple` go into a separate "check at home" group. Items with `shop: false` are left out: water, and what is assumed to be always at home (salt, black pepper, sugar, oil and rapeseed oil). They can still be written on the list by hand. Sugar is listed after all when the chosen recipes need 200 g or more, and either oil from 180 g (about 200 ml): `buy_from` in the catalog.
 - Items without an amount are listed by name only. Optional ingredients are marked as optional.
 - Adding a recipe also offers its `goes_with` recipes, scaled to the same servings.
 - Anything can be written on the list by hand, with suggestions from the catalog. A catalog name (either language) joins its ingredient's line and shop section, also when it is a staple; other text goes under "Added by us". Such items have their own remove button.

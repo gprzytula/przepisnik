@@ -87,6 +87,16 @@ function total(
   return { range, unit };
 }
 
+/** Whether so much is needed that it may well not be at home. */
+function aLot(uses: Use[], entry: CatalogEntry): boolean {
+  if (entry.buy_from === undefined) return false;
+  let grams = 0;
+  for (const { range, unit } of uses) {
+    if (range && unit && unitGrams(unit, entry) !== undefined) grams += toGrams(range.max, unit, entry);
+  }
+  return grams >= entry.buy_from;
+}
+
 /** The ingredient a typed name means, in either language. */
 export function catalogId(
   text: string,
@@ -131,7 +141,6 @@ export function shoppingList(
   for (const { source, amount } of chosen) {
     const factor = source.servings ? amount / source.servings : amount;
     for (const { id, qty, unit, optional } of source.ingredients) {
-      if (catalog[id].shop === false) continue;
       const range = qty === undefined ? undefined : scaleQty(qty, factor);
       found.set(id, [...(found.get(id) ?? []), { range, unit, optional }]);
     }
@@ -147,7 +156,12 @@ export function shoppingList(
 
   // The order of the catalog keeps related things together.
   const lines: Line[] = Object.keys(catalog)
-    .filter((id) => found.has(id) || written.has(id))
+    .filter((id) => {
+      if (written.has(id)) return true;
+      const uses = found.get(id);
+      if (!uses) return false;
+      return catalog[id].shop !== false || aLot(uses, catalog[id]);
+    })
     .map((id) => {
       const items = found.get(id) ?? [];
       const amounts = items.flatMap(({ range, unit }) => (range && unit ? [{ range, unit }] : []));

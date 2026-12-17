@@ -43,8 +43,12 @@ test('bibimguksu and peanut butter noodles give one soy sauce line with 2 tbsp',
 });
 
 test('different units are added in grams', () => {
-  // 1 tbsp (12.5 g) and 1 tsp (4 g) of sugar.
-  assert.deepEqual(line(noodles(), 'sugar').amount, { range: { min: 16.5, max: 16.5 }, unit: 'g' });
+  // 1 tbsp (21 g) and 1 tsp (7 g) of honey.
+  const spoons = ['tbsp', 'tsp'].map((unit) => ({
+    source: { ingredients: [{ id: 'honey', qty: 1, unit }] },
+    amount: 1,
+  }));
+  assert.deepEqual(line(list(spoons), 'honey').amount, { range: { min: 28, max: 28 }, unit: 'g' });
 });
 
 test('amounts follow the chosen servings and keep ranges', () => {
@@ -57,7 +61,7 @@ test('amounts follow the chosen servings and keep ranges', () => {
 test('leaves out what is not bought, and keeps items without an amount', () => {
   const unmeasured = { source: { ingredients: [{ id: 'kimchi' }] }, amount: 1 };
   const result = list([chosen('placek-z-kimchi', 2), chosen('bibimguksu', 2), unmeasured]);
-  assert.ok(!lines(result).some((l) => l.id === 'water' || l.id === 'kimchi-juice'));
+  assert.ok(!lines(result).some((l) => ['water', 'kimchi-juice', 'salt', 'sugar', 'oil'].includes(l.id)));
   assert.equal(line(result, 'lettuce').amount, undefined);
   // Kimchi has an amount in the recipes and none in the extra source.
   assert.equal(line(result, 'kimchi').more, true);
@@ -111,4 +115,13 @@ test('a received list adds to ours and unticks what is needed again', () => {
   const sent = { recipes: { a: 2, b: 2 }, ticks: ['salt'], own: ['mydło'] };
   const merged = mergeShared(mine, sent, () => ['egg'], catalog);
   assert.deepEqual(merged, { recipes: { a: 2, b: 2 }, ticks: ['oil', 'salt'], own: ['mydło'] });
+});
+
+test('sugar is assumed to be at home, unless a lot is needed', () => {
+  const sugar = (qty: number) => ({
+    source: { ingredients: [{ id: 'sugar', qty, unit: 'g' }] },
+    amount: 1,
+  });
+  assert.equal(lines(list([sugar(150)])).length, 0);
+  assert.deepEqual(line(list([sugar(150), sugar(50)]), 'sugar').amount?.range, { min: 200, max: 200 });
 });

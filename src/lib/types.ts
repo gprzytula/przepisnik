@@ -65,6 +65,8 @@ export interface CatalogEntry {
   staple?: boolean;
   negligible?: boolean;
   shop?: boolean;
+  /** With `shop: false`: listed all the same from this many grams. */
+  buy_from?: number;
   /** Made from a typed line: calories and weights are unknown. */
   custom?: boolean;
   /** The issue that added it through the form: calories and weights may be unknown. */

@@ -6,6 +6,7 @@
 # staple:     usually at home, so listed under "check at home"
 # negligible: if the amount is missing, the calorie note doesn't mention it
 # shop:       false = never put on the shopping list
+# buy_from:   with shop: false, listed after all when the recipes need this many grams
 
 # --- sauces and pastes ---
 soy-sauce:      { name: { pl: sos sojowy, en: soy sauce }, kcal: 60, grams: { tbsp: 18, tsp: 6 }, aisle: asian, staple: true }
@@ -18,15 +19,15 @@ peanut-butter:  { name: { pl: masło orzechowe, en: peanut butter }, kcal: 600, 
 curry-roux:     { name: { pl: kostka curry, en: curry roux }, kcal: 510, grams: {}, aisle: asian }
 
 # --- oils, vinegars, sweet ---
-oil:            { name: { pl: olej, en: oil }, kcal: 884, grams: { tbsp: 14, tsp: 4.5, cup: 220, ml: 0.92 }, aisle: dry, staple: true }
+oil:            { name: { pl: olej, en: oil }, kcal: 884, grams: { tbsp: 14, tsp: 4.5, cup: 220, ml: 0.92 }, aisle: dry, shop: false, buy_from: 180 }
 sesame-oil:     { name: { pl: olej sezamowy, en: sesame oil }, kcal: 884, grams: { tbsp: 14, tsp: 4.5 }, aisle: asian, staple: true }
 vinegar:        { name: { pl: ocet, en: vinegar }, kcal: 18, grams: { tbsp: 15, tsp: 5, cup: 240 }, aisle: dry, staple: true }
 rice-vinegar:   { name: { pl: ocet ryżowy, en: rice vinegar }, kcal: 18, grams: { tbsp: 15, tsp: 5 }, aisle: asian, staple: true }
-sugar:          { name: { pl: cukier, en: sugar }, kcal: 400, grams: { tbsp: 12.5, tsp: 4, cup: 200, pinch: 0.3 }, aisle: dry, staple: true }
+sugar:          { name: { pl: cukier, en: sugar }, kcal: 400, grams: { tbsp: 12.5, tsp: 4, cup: 200, pinch: 0.3 }, aisle: dry, shop: false, buy_from: 200 }
 honey:          { name: { pl: miód, en: honey }, kcal: 304, grams: { tbsp: 21, tsp: 7 }, aisle: dry, staple: true }
 
 # --- spices ---
-salt:           { name: { pl: sól, en: salt }, kcal: 0, grams: { tbsp: 18, tsp: 6, pinch: 0.4 }, aisle: spices, staple: true, negligible: true }
+salt:           { name: { pl: sól, en: salt }, kcal: 0, grams: { tbsp: 18, tsp: 6, pinch: 0.4 }, aisle: spices, shop: false, negligible: true }
 chilli:         { name: { pl: chilli w płatkach, en: chilli flakes }, kcal: 300, grams: { tbsp: 7, tsp: 2.5 }, aisle: spices, staple: true, negligible: true }
 chilli-powder:  { name: { pl: chilli mielone, en: chilli powder }, kcal: 300, grams: { tbsp: 8, tsp: 2.7 }, aisle: spices, staple: true, negligible: true }
 gochugaru:      { name: { pl: gochugaru, en: gochugaru }, kcal: 300, grams: { tbsp: 7, tsp: 2.5 }, aisle: asian, staple: true, negligible: true }
@@ -73,7 +74,7 @@ tahini:         { name: { pl: tahini, en: tahini }, kcal: 600, grams: { tbsp: 15
 chilli-oil:     { name: { pl: olej chilli, en: chilli oil }, kcal: 884, grams: { tbsp: 14 }, aisle: asian }
 maple-syrup:    { name: { pl: syrop klonowy lub miód, en: maple syrup or honey }, kcal: 270, grams: { tbsp: 20 }, aisle: dry }
 
-black-pepper:   { name: { pl: pieprz, en: black pepper }, kcal: 250, grams: { tbsp: 7, tsp: 2.5 }, aisle: spices, staple: true, negligible: true }
+black-pepper:   { name: { pl: pieprz, en: black pepper }, kcal: 250, grams: { tbsp: 7, tsp: 2.5 }, aisle: spices, shop: false, negligible: true }
 sweet-paprika:  { name: { pl: papryka słodka mielona, en: sweet paprika }, kcal: 280, grams: { tbsp: 7, tsp: 2.5 }, aisle: spices, staple: true, negligible: true }
 hot-paprika:    { name: { pl: papryka ostra mielona, en: hot paprika }, kcal: 300, grams: { tbsp: 7, tsp: 2.5 }, aisle: spices, staple: true, negligible: true }
 curry-powder:   { name: { pl: przyprawa curry, en: curry powder }, kcal: 325, grams: { tbsp: 6, tsp: 2 }, aisle: spices, staple: true, negligible: true }
@@ -264,7 +265,7 @@ coconut-flakes: { name: { pl: wiórki kokosowe, en: desiccated coconut }, kcal: 
 
 # oils, sauces, cans
 olive-oil:      { name: { pl: oliwa, en: olive oil }, kcal: 884, grams: { tbsp: 14, tsp: 4.5, cup: 216, ml: 0.91 }, aisle: dry, staple: true }
-rapeseed-oil:   { name: { pl: olej rzepakowy, en: rapeseed oil }, kcal: 884, grams: { tbsp: 14, tsp: 4.5, cup: 220, ml: 0.92 }, aisle: dry, staple: true }
+rapeseed-oil:   { name: { pl: olej rzepakowy, en: rapeseed oil }, kcal: 884, grams: { tbsp: 14, tsp: 4.5, cup: 220, ml: 0.92 }, aisle: dry, shop: false, buy_from: 180 }
 lard:           { name: { pl: smalec, en: lard }, kcal: 900, grams: { tbsp: 13, block: 250 }, aisle: fridge }
 apple-vinegar:  { name: { pl: ocet jabłkowy, en: cider vinegar }, kcal: 21, grams: { tbsp: 15, tsp: 5 }, aisle: dry }
 balsamic:       { name: { pl: ocet balsamiczny, en: balsamic vinegar }, kcal: 88, grams: { tbsp: 16, tsp: 5 }, aisle: dry }

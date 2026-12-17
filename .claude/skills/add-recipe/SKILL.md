@@ -27,6 +27,8 @@ The id is the Polish name in lowercase, without Polish letters, with hyphens (`n
   weights for the units used.
 - The repo is public. Leave out surnames and remarks about the family (such as who eats how much).
   Sources are written like `{ pl: Mama An, en: Mom An }`.
+  Every recipe needs a source. Use a name from `sources` in `data/labels.yaml`; add a new author there, with their
+  page as `url` if it is public and checked.
 - A recipe with an `issue:` field is rewritten when that issue is edited. Tell the user if you change one.
 
 ## Ask about what is missing

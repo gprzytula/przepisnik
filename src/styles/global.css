@@ -371,6 +371,16 @@ article h1 {
   margin: 2px 0;
 }
 
+/* A thank-you link to the author: quiet, but easy to tap. */
+.author {
+  display: inline-block;
+  padding-block: 10px;
+  margin-block: -10px;
+  color: inherit;
+  text-decoration: underline dotted;
+  text-underline-offset: 4px;
+}
+
 .scale {
   display: flex;
   flex-wrap: wrap;

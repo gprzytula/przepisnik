@@ -17,7 +17,7 @@ const KNOWN = [
 const recipes = all.filter((recipe) => KNOWN.includes(recipe.id));
 const entries = recipes.map((recipe) => searchEntry(recipe, catalog));
 
-const none: Filters = { query: '', categories: [], tags: [], without: [], have: [] };
+const none: Filters = { query: '', categories: [], tags: [], sources: [], have: [] };
 const find = (filters: Partial<Filters>) => {
   const { matches, unknownTime } = filterEntries(entries, { ...none, ...filters });
   return { matches: matches.map((e) => e.id), unknownTime: unknownTime.map((e) => e.id) };
@@ -37,12 +37,12 @@ test('search covers titles and ingredients in both languages', () => {
   assert.deepEqual(find({ query: 'no such dish' }).matches, []);
 });
 
-test('category, equipment and ingredient filters narrow the list', () => {
+test('category, source and ingredient filters narrow the list', () => {
   assert.deepEqual(find({ categories: ['preserve', 'sauce'] }).matches, [
     'ogorki-z-chilli',
     'sos-do-placka-z-kimchi',
   ]);
-  assert.ok(!find({ without: ['frying-pan'] }).matches.includes('placek-z-kimchi'));
+  assert.deepEqual(find({ sources: ['nobody'] }).matches, []);
   assert.deepEqual(find({ have: ['kimchi', 'egg'] }).matches, ['bibimguksu', 'placek-z-kimchi']);
 });
 

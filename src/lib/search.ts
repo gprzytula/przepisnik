@@ -1,7 +1,8 @@
 // Search, filters and "surprise me". Used by the build, the list page and tests.
 import { recipeIngredients } from './amounts.ts';
-import { categoriesOf, recipeEquipment, recipeTime } from './format.ts';
-import type { CatalogEntry, Recipe } from './types.ts';
+import { categoriesOf, recipeTime } from './format.ts';
+import { sourceOf } from './sources.ts';
+import type { CatalogEntry, Labels, Recipe } from './types.ts';
 
 /** What the list page needs to know about one recipe. */
 export interface Entry {
@@ -11,7 +12,8 @@ export interface Entry {
   categories: string[];
   tags: string[];
   minutes?: number;
-  equipment: string[];
+  /** The id of who it is from. */
+  source?: string;
   ingredients: string[];
 }
 
@@ -22,8 +24,8 @@ export interface Filters {
   /** Same for tags. */
   tags: string[];
   maxMinutes?: number;
-  /** Equipment I don't want to use. */
-  without: string[];
+  /** A recipe is from any of the chosen sources; none chosen means all. */
+  sources: string[];
   /** Ingredients I have; a recipe must use every one of them. */
   have: string[];
 }
@@ -45,17 +47,22 @@ export const matchesQuery = (text: string, query: string) =>
     .split(/\s+/)
     .every((word) => text.includes(word));
 
-export function searchEntry(recipe: Recipe, catalog: Record<string, CatalogEntry>): Entry {
+export function searchEntry(
+  recipe: Recipe,
+  catalog: Record<string, CatalogEntry>,
+  sources: Labels['sources'] = {},
+): Entry {
   const ingredients = [...new Set(recipeIngredients(recipe).map(({ id }) => id))];
   const names = [recipe.title, ...ingredients.map((id) => catalog[id].name)];
+  const source = sourceOf(recipe, sources);
   return {
     id: recipe.id,
     // One name per line, so a word cannot match across two names.
     text: normalize(names.flatMap(({ pl, en }) => [pl, en]).filter(Boolean).join('\n')),
     categories: categoriesOf(recipe),
-    tags: recipe.tags ?? [],
+    tags: [...new Set([...(recipe.tags ?? []), ...(source?.tag ? [source.tag] : [])])],
     minutes: recipeTime(recipe)?.minutes,
-    equipment: recipeEquipment(recipe),
+    source: source?.id,
     ingredients,
   };
 }
@@ -65,7 +72,7 @@ export function searchEntry(recipe: Recipe, catalog: Record<string, CatalogEntry
  * because their time is not known; it is empty without a time filter.
  */
 export function filterEntries(entries: Entry[], filters: Filters) {
-  const { query, categories, tags, maxMinutes, without, have } = filters;
+  const { query, categories, tags, maxMinutes, sources, have } = filters;
   const matches: Entry[] = [];
   const unknownTime: Entry[] = [];
 
@@ -74,7 +81,7 @@ export function filterEntries(entries: Entry[], filters: Filters) {
       matchesQuery(entry.text, query) &&
       (categories.length === 0 || entry.categories.some((id) => categories.includes(id))) &&
       (tags.length === 0 || tags.some((tag) => entry.tags.includes(tag))) &&
-      !without.some((id) => entry.equipment.includes(id)) &&
+      (sources.length === 0 || sources.includes(entry.source!)) &&
       have.every((id) => entry.ingredients.includes(id));
     if (!fits) continue;
 

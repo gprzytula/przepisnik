@@ -6,6 +6,7 @@ time:
   total: 5
 equipment: [bowl]
 goes_with: [placek-z-kimchi]
+source: Aaron and Claire
 parts:
   - ingredients:
       - { id: soy-sauce, qty: 2, unit: tbsp }

@@ -46,7 +46,7 @@ title: { pl: "Placek z kimchi", en: "Kimchi pancake" }   # one language is enoug
 category: main          # main, side, sauce, preserve, snack or dessert; or a list: [sauce, preserve]
 tags: [od-mamy]         # optional; keys under "tags" in data/labels.yaml
 servings: 2             # optional
-source: "Mama"          # optional
+source: "Mama An"       # who it is from; known names are under "sources" in data/labels.yaml
 parts:
   - ingredients:
       - { id: wheat-flour, qty: 3/4, unit: cup }

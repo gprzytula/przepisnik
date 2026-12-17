@@ -4,6 +4,7 @@ icon: taco
 servings: 4
 time:
   total: 40
+source: Policzona Szama
 parts:
   - ingredients:
       - { id: beef, qty: 400, unit: g }

@@ -7,6 +7,7 @@ import { calories, ingredientKcal } from '../../lib/calories.ts';
 import { loadData } from '../../lib/data.ts';
 import { gaps } from '../../lib/gaps.ts';
 import { categoriesOf, formatMinutes, mealWord, recipeEquipment, recipeTime, unitWord } from '../../lib/format.ts';
+import { sourceOf } from '../../lib/sources.ts';
 import { homeUrl, iconSvg, photoUrl, recipeUrl, shoppingUrl, tintStyle } from '../../lib/site.ts';
 import type { Qty, Recipe } from '../../lib/types.ts';
 
@@ -24,6 +25,7 @@ const { servings, steps = [] } = recipe;
 
 const { total, perServing, missing } = calories(recipe, catalog);
 const time = recipeTime(recipe);
+const source = sourceOf(recipe, labels.sources);
 const equipment = recipeEquipment(recipe);
 const goesWith = (recipe.goes_with ?? []).map((id) => recipes.find((other) => other.id === id)!);
 const parts = recipe.parts.map((part) => ({
@@ -121,7 +123,20 @@ const listed = (other: Recipe) =>
           </p>
         )
       }
-      {recipe.source && <p><T text={{ pl: 'źródło:', en: 'source:' }} /> {typeof recipe.source === 'string' ? recipe.source : <T text={recipe.source} />}</p>}
+      {
+        source && (
+          <p>
+            <T text={{ pl: 'źródło:', en: 'source:' }} />{' '}
+            {source.url ? (
+              <a class="author" href={source.url} target="_blank" rel="noopener noreferrer">
+                <T text={source} /> <span aria-hidden="true">♡</span>
+              </a>
+            ) : (
+              <T text={source} />
+            )}
+          </p>
+        )
+      }
     </div>
 
     {

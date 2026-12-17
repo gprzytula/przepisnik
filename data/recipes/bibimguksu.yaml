@@ -5,6 +5,7 @@ servings: 2
 time:
   total: 20
 equipment: [board, pot, bowl]
+source: Aaron and Claire
 parts:
   - ingredients:
       - { id: noodles, qty: 170, unit: g }

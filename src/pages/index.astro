@@ -6,6 +6,7 @@ import { calories } from '../lib/calories.ts';
 import { loadData } from '../lib/data.ts';
 import { gaps } from '../lib/gaps.ts';
 import { searchEntry } from '../lib/search.ts';
+import { sourceOf } from '../lib/sources.ts';
 import { addUrl, homeUrl, iconSvg, photoUrl, recipeUrl, shoppingUrl, tintStyle } from '../lib/site.ts';
 import type { Text } from '../lib/types.ts';
 
@@ -14,7 +15,7 @@ const { recipes, catalog, labels } = loadData();
 const collator = new Intl.Collator('pl');
 const name = (text: Text) => text.pl ?? text.en!;
 const cards = recipes
-  .map((recipe) => ({ recipe, entry: searchEntry(recipe, catalog), ...calories(recipe, catalog) }))
+  .map((recipe) => ({ recipe, entry: searchEntry(recipe, catalog, labels.sources), ...calories(recipe, catalog) }))
   .sort((a, b) => collator.compare(name(a.recipe.title), name(b.recipe.title)));
 
 // Only filters that can find something are offered, in the order of labels.yaml.
@@ -22,7 +23,18 @@ const used = (all: Record<string, Text>, ids: string[]) =>
   Object.keys(all).filter((id) => ids.includes(id));
 const categories = used(labels.categories, cards.flatMap(({ entry }) => entry.categories));
 const tags = used(labels.tags, cards.flatMap(({ entry }) => entry.tags));
-const equipment = used(labels.equipment, cards.flatMap(({ entry }) => entry.equipment));
+// Known authors in the order of labels.yaml, then the others by name.
+const authors = new Map(
+  cards.flatMap(({ recipe }) => {
+    const source = sourceOf(recipe, labels.sources);
+    return source ? [[source.id, source] as const] : [];
+  }),
+);
+const order = Object.keys(labels.sources);
+const rank = (id: string) => (order.includes(id) ? order.indexOf(id) : order.length);
+const sources = [...authors.values()].sort(
+  (a, b) => rank(a.id) - rank(b.id) || collator.compare(name(a), name(b)),
+);
 const ingredients = [...new Set(cards.flatMap(({ entry }) => entry.ingredients))]
   .filter((id) => !catalog[id].custom)
   .sort((a, b) =>
@@ -93,12 +105,12 @@ const times = [15, 30, 60, 120];
         {times.map((minutes) => <option value={minutes}>{minutes} min</option>)}
       </select>
 
-      <h2><T text={{ pl: 'Nie chcę używać', en: "I don't want to use" }} /></h2>
+      <h2><T text={{ pl: 'Od kogo', en: 'From whom' }} /></h2>
       <div class="toggles">
         {
-          equipment.map((id) => (
-            <button type="button" data-without={id} aria-pressed="false">
-              <T text={labels.equipment[id]} />
+          sources.map((source) => (
+            <button type="button" data-source={source.id} aria-pressed="false">
+              <T text={source} />
             </button>
           ))
         }
@@ -252,7 +264,7 @@ const times = [15, 30, 60, 120];
     categories: pressed('category'),
     tags: pressed('tag'),
     maxMinutes: time.value ? Number(time.value) : undefined,
-    without: pressed('without'),
+    sources: pressed('source'),
     have: pressed('have'),
   });
 
@@ -272,7 +284,7 @@ const times = [15, 30, 60, 120];
     one('#no-surprise').hidden = !none;
 
     // How many filters from the panel are on, so a closed panel hides nothing.
-    const count = current.without.length + current.have.length + (time.value ? 1 : 0);
+    const count = current.sources.length + current.have.length + (time.value ? 1 : 0);
     one('#active').textContent = count ? `(${count})` : '';
   }
 
@@ -324,7 +336,7 @@ const times = [15, 30, 60, 120];
   // Filters and the place in the list are kept while the app is open, so "back" returns to them.
   const KEPT = 'list';
   const chosen = () =>
-    ['category', 'tag', 'without', 'have'].flatMap((key) =>
+    ['category', 'tag', 'source', 'have'].flatMap((key) =>
       pressed(key).map((value) => `[data-${key}="${value}"]`),
     );
   addEventListener('pagehide', () => {

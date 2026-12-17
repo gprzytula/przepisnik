@@ -42,7 +42,7 @@
 
 | | |
 |---|---|
-| 🔍 **Find** | Search by dish or ingredient. Filter by category, time, tools or what you have at home. |
+| 🔍 **Find** | Search by dish or ingredient. Filter by category, time, who the recipe is from or what you have at home. |
 | 🎲 **Surprise me** | Can't decide? Let the app pick dinner. |
 | ⚖️ **Servings** | Tap `+` or `−` and the amounts follow. |
 | 🛒 **Shopping list** | Pick a few recipes and get one combined list to tick off. |

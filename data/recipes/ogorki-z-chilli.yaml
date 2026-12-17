@@ -3,6 +3,7 @@ category: preserve
 icon: jar
 makes: { qty: 8, pl: "słoików 0,5 l", en: "0.5 l jars" }
 time: { total: 1140 }
+source: { pl: Mama Ag, en: Mom Ag }
 parts:
   - ingredients:
       - { id: cucumber, qty: 3.5, unit: kg }

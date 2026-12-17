@@ -4,6 +4,7 @@ icon: kimchi-stew
 servings: 4
 time:
   total: 40
+source: Aaron and Claire
 parts:
   - ingredients:
       - { id: pork-belly, qty: 200, unit: g }

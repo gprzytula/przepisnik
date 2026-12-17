@@ -5,6 +5,7 @@ servings: 2
 time:
   total: 15
 equipment: [pot, bowl]
+source: Aaron and Claire
 parts:
   - ingredients:
       - { id: udon, qty: 2, unit: pack }

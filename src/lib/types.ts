@@ -72,7 +72,11 @@ export interface CatalogEntry {
 /** The words of a unit: `pl` and `en` follow 1, the rest are its other forms. */
 export type Unit = Text & { ml?: number; few?: string; many?: string; part?: string; en_many?: string };
 
+/** A known author. `tag` is a key of `tags`. */
+export type Source = Text & { url?: string; tag?: string };
+
 export interface Labels {
+  sources: Record<string, Source>;
   categories: Record<string, Text>;
   tags: Record<string, Text>;
   colors: Record<string, Text & { color: string }>;

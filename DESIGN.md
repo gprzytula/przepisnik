@@ -22,7 +22,7 @@ Status: everything described here is built. What is missing in a recipe is shown
 
 ```
 data/ingredients.yaml    ingredient catalog: names, calories, weights, shop section
-data/labels.yaml         translations of phases, equipment, units, shop sections; icon colours
+data/labels.yaml         translations of phases, equipment, units, shop sections; icon colours; recipe authors
 data/recipes/*.yaml      one file per recipe; the file name is its id
 icons/*.svg              minimal icons for recipes without a photo
 photos/*.jpg             recipe photos, without metadata, at most 500 KB
@@ -43,7 +43,7 @@ Required: `title`, `category`, `parts`. Everything else is optional.
 | `makes` | Extra description of the result, e.g. 2 pancakes |
 | `time` | `{ active, total }` in minutes |
 | `kcal_per_serving` | Overrides the calculation |
-| `source` | Where the recipe comes from: a name, or `{ pl, en }`. No surnames, the repo is public. |
+| `source` | Who the recipe is from: a name, or `{ pl, en }`. Every recipe should have one. A name listed under `sources` in `labels.yaml` (either language, any capitals) gets its link and its tag, e.g. Mama Ag counts as "from mom". Other names are shown as written. No surnames, the repo is public. |
 | `goes_with` | Ids of matching recipes, e.g. the sauce for a pancake |
 | `equipment` | For recipes without steps. Otherwise collected from the steps. |
 | `parts` | Ingredient groups, see below |
@@ -85,7 +85,8 @@ The **kcal** button shows and hides all calorie information: numbers on cards an
 ```
 
 - Search covers titles and ingredients in both languages and ignores Polish accents ("ogorki" finds "ogórki", "zolty" finds "żółty"; note that `ł` needs explicit handling).
-- Filters: category and tags (one tap each), maximum time, equipment I don't want to use, ingredients I have.
+- Filters: category and tags (one tap each), maximum time, from whom (any of the chosen), ingredients I have. The tags "from mom" and "ours" are on the main screen; single authors are under "filters".
+- On a recipe, the source links to the author's page if `labels.yaml` has one. These are the only links to other sites.
 - "Surprise me" opens a random recipe from the current filters. With no category chosen it picks only main dishes. It does not pick the same recipe twice in a row unless it is the only match.
 - The search, filters and place in the list are kept until the app is closed, so "back" returns to them.
 

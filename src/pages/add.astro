@@ -146,7 +146,10 @@ const aisles = Object.entries(labels.aisles);
     </label>
     <label>
       <T text={{ pl: 'Od kogo lub skąd', en: 'From whom or where' }} />
-      <input name="source" autocomplete="off" />
+      <input name="source" autocomplete="off" list="sources" />
+      <datalist id="sources">
+        {Object.values(labels.sources).map((source) => <option value={source.pl} />)}
+      </datalist>
     </label>
     <label>
       <T text={{ pl: 'Uwagi', en: 'Notes' }} />

@@ -293,3 +293,4 @@ vanilla-extract: { name: { pl: ekstrakt waniliowy, en: vanilla extract }, kcal: 
 skyr:           { name: { pl: skyr, en: skyr }, kcal: 64, grams: { tbsp: 18, pack: 150 }, aisle: fridge }
 panko:          { name: { pl: panko, en: panko breadcrumbs }, kcal: 390, grams: { cup: 60 }, aisle: asian }
 chicken-seasoning: { name: { pl: przyprawa do kurczaka, en: chicken seasoning }, kcal: 250, grams: { tsp: 3 }, aisle: spices, staple: true, negligible: true }
+beef-stewing:   { name: { pl: wołowina rosołowa, en: stewing beef }, kcal: 200, grams: {}, aisle: meat }

@@ -2,8 +2,10 @@ title: { pl: Pierogi, en: Pierogi }
 category: main
 icon: dumpling
 source: { pl: Babcia Wi, en: Nana Wi }
+servings: 8
+makes: { qty: 40, pl: "dużych pierogów", en: "big pierogi" }
 time:
-  total: 45
+  total: 150
 parts:
   - ingredients:
       - { id: wheat-flour, qty: 1, unit: kg }
@@ -14,7 +16,30 @@ parts:
       - { id: yeast, qty: 1/2, unit: pack }
       - { id: water, qty: 1, unit: cup, note: { pl: ciepła, en: warm } }
       - { id: sugar, qty: 2-3, unit: tsp }
+  - name: { pl: Farsz mięsny, en: Meat filling }
+    ingredients:
+      - { id: pork-shoulder, qty: 250, unit: g }
+      - { id: beef-stewing, qty: 250, unit: g }
+      - { id: onion, qty: 1, unit: pcs }
+      - { id: stock, qty: 2, unit: tbsp }
+      - { id: salt }
+      - { id: black-pepper }
+      - { id: garlic, qty: 1, unit: clove, optional: true }
+      - { id: marjoram, optional: true, note: { pl: szczypta, en: a pinch } }
+  - type: frying
+    ingredients:
+      - { id: oil, qty: 1, unit: tbsp }
 steps:
+  - phase: cook
+    equipment: [pot]
+    minutes: 90
+    text: { pl: "Mięso ugotować do miękkości i ostudzić.", en: "Boil the meat until soft and let it cool." }
+  - phase: fry
+    equipment: [board, frying-pan]
+    text: { pl: "Cebulę posiekać i zeszklić na złoto.", en: "Chop the onion and fry until golden." }
+  - phase: prep
+    equipment: [bowl]
+    text: { pl: "Mięso zmielić z cebulą, dodać bulion i doprawić.", en: "Mince the meat with the onion, add the stock and season." }
   - phase: prep
     equipment: [bowl]
     text: { pl: "Drożdże rozpuścić w ciepłej wodzie z cukrem.", en: "Dissolve the yeast in the warm water with the sugar." }
@@ -26,3 +51,10 @@ steps:
     text: { pl: "Stopniowo dodawać ciepłą wodę i wyrabiać, aż ciasto będzie odchodzić. Ma być gęste.", en: "Add warm water gradually and knead until the dough comes away cleanly. It should be stiff." }
   - phase: rest
     text: { pl: Odłożyć na kilka minut i wyrobić jeszcze raz., en: Rest for a few minutes and knead again. }
+  - phase: prep
+    equipment: [board]
+    text: { pl: "Ciasto rozwałkować grubo (ok. 5 mm), wyciąć duże koła, nałożyć trochę farszu i dokładnie zlepić.", en: "Roll the dough out thick (about 5 mm), cut large circles, add a little filling and seal well." }
+  - phase: cook
+    equipment: [pot]
+    minutes: 8
+    text: { pl: "Gotować w osolonej wodzie; po wypłynięciu jeszcze 7-8 minut.", en: "Boil in salted water; cook 7-8 minutes more after they float." }

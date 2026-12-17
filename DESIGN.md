@@ -21,7 +21,7 @@ Status: everything described here is built. What is missing in a recipe is shown
 
 ```
 data/ingredients.yaml    ingredient catalog: names, calories, weights, shop section
-data/labels.yaml         translations of phases, equipment, units, shop sections
+data/labels.yaml         translations of phases, equipment, units, shop sections; icon colours
 data/recipes/*.yaml      one file per recipe; the file name is its id
 icons/*.svg              minimal icons for recipes without a photo
 photos/*.jpg             recipe photos, without metadata, at most 500 KB
@@ -37,6 +37,7 @@ Required: `title`, `category`, `parts`. Everything else is optional.
 | `category` | What kind of dish: `main`, `side`, `sauce`, `preserve`, `snack` or `dessert`. Exactly one. |
 | `tags` | Any number of own groups, e.g. `od-mamy` (from mum), `nasze` (ours). New ones are added in `labels.yaml`. |
 | `icon` / `image` | Icon name (the add form shows them to pick from), or a photo that replaces it: a file name in `photos/`, added with `scripts/add-photo.ps1` |
+| `color` | Replaces the main colour of the icon: a key of `colors` in `labels.yaml`. Without it the icon keeps its own. |
 | `servings` | Number of servings the amounts are for. Usually 2. |
 | `makes` | Extra description of the result, e.g. 2 pancakes |
 | `time` | `{ active, total }` in minutes |
@@ -60,7 +61,7 @@ Required: `title`, `category`, `parts`. Everything else is optional.
 
 If a recipe needs a different amount, the part lists its own `ingredients`, which replace the default (see katsu curry). Oil that is not for frying, such as in a brine or sauce, stays in its normal part.
 
-**Build checks.** Stop with a clear error (file and field) for an unknown ingredient, unit, phase, equipment, category, tag, icon or `goes_with` id, or a unit that has no weight in the catalog. `g` and `kg` never need a catalog weight. Warn if a recipe has a `fry` step or uses a `frying-pan` but has no frying part.
+**Build checks.** Stop with a clear error (file and field) for an unknown ingredient, unit, phase, equipment, category, tag, icon, color or `goes_with` id, or a unit that has no weight in the catalog. `g` and `kg` never need a catalog weight. Warn if a recipe has a `fry` step or uses a `frying-pan` but has no frying part.
 
 ## Screens
 
@@ -127,6 +128,7 @@ The **kcal** button shows and hides all calorie information: numbers on cards an
 - Ingredients are added one at a time: name (suggested from the catalog), amount (typed, or tapped: ¼ ⅓ ½ ¾ 1 2 3) and unit (teaspoon, tablespoon and pieces have a button each, the rest are in a drop-down; the last one stays chosen for the next ingredient). Steps too: phase, then text. Lines can be edited and removed, and steps moved up.
 - A name the catalog does not have can be described: its name in the other language, shop section and, if known, kcal per 100 g. The issue then adds it to `data/ingredients.yaml` (marked `added: <issue>`). Such an entry has no weights, so amounts in spoons or pieces are shown and listed but give no calories until the owner adds `grams`. A name already in the catalog is never changed this way.
 - Each is kept and sent as one line of text: `mąka pszenna 3/4 szkl.`, `[smażenie] Smażyć z obu stron.` The GitHub page shows the same lines.
+- Without a photo, an icon can be picked, and one of the pastel colours for it; the pictures show the colour at once.
 - "Add through GitHub" opens the filled-in issue form; a photo is attached there. Without an account, the form sends the recipe (and photo) through the phone's share sheet.
 - `.github/workflows/add-recipe.yml` turns an issue from an account in `.github/recipe-authors.txt` into a recipe, tests and builds it, commits it and publishes. No review. Editing the issue rewrites the recipe. For other accounts no runner starts (GitHub lists the run as skipped).
 - Lines that do not match the catalog exactly are kept as typed. The recipe then shows no calories and lists them under "To fill in". A step without a `[phase]` gets one guessed from its words.
@@ -158,6 +160,7 @@ Expected results with the current data, to use as tests:
 
 - Background `#FFF9F3`, text and outlines `#3B3340`. Phase colors are in `labels.yaml`.
 - Text at least 18 px on recipe pages, contrast at least 7:1, touch targets at least 48 px.
+- In every icon the main shape is filled with `style="fill:var(--tint,#XXXXXX)"`, so a recipe can recolour it.
 - Rounded cards (16 px), soft shadows, simple outline icons with pastel fills.
 - One rounded font, e.g. Nunito, included in the app so it works offline. It must support Polish letters.
 - Color is never the only signal: every phase also has its name.

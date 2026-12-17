@@ -159,6 +159,21 @@ const aisles = Object.entries(labels.aisles);
 
     <fieldset class="icons">
       <legend><T text={{ pl: 'Nie masz zdjęcia? Wybierz ikonkę', en: 'No photo? Pick an icon' }} /></legend>
+      <div class="colors" role="group" aria-labelledby="color-title">
+        <span id="color-title"><T text={{ pl: 'Kolor', en: 'Colour' }} /></span>
+        <label class="swatch own">
+          <input type="radio" name="color" value="" checked />
+          <T text={{ pl: 'zwykły', en: 'usual' }} />
+        </label>
+        {
+          Object.entries(labels.colors).map(([id, text]) => (
+            <label class="swatch" style={`background:${text.color}`}>
+              <input type="radio" name="color" value={id} data-color={text.color} />
+              <span class="hidden"><T text={text} /></span>
+            </label>
+          ))
+        }
+      </div>
       <label class="pick none">
         <input type="radio" name="icon" value="" checked />
         <T text={{ pl: 'bez', en: 'none' }} />
@@ -207,7 +222,7 @@ const aisles = Object.entries(labels.aisles);
   };
   const values = () => {
     const data = new FormData(form);
-    const names = ['name', 'category', 'ingredients', 'new_ingredients', 'steps', 'servings', 'time', 'source', 'icon', 'notes'];
+    const names = ['name', 'category', 'ingredients', 'new_ingredients', 'steps', 'servings', 'time', 'source', 'icon', 'color', 'notes'];
     return Object.fromEntries(names.map((name) => [name, String(data.get(name) ?? '')])) as unknown as Submission;
   };
 
@@ -221,6 +236,16 @@ const aisles = Object.entries(labels.aisles);
     }
   } catch {}
   form.addEventListener('input', () => save());
+
+  // The pictures to pick from show the chosen colour.
+  function paint() {
+    const chosen = form.querySelector<HTMLInputElement>('input[name="color"]:checked');
+    const box = form.querySelector<HTMLElement>('.icons')!;
+    if (chosen?.dataset.color) box.style.setProperty('--tint', chosen.dataset.color);
+    else box.style.removeProperty('--tint');
+  }
+  paint();
+  form.addEventListener('change', paint);
 
   interface Word {
     pl: string;
@@ -581,6 +606,7 @@ const aisles = Object.entries(labels.aisles);
     // A reset does not empty hidden fields.
     for (const name of ['ingredients', 'new_ingredients', 'steps']) (form.elements.namedItem(name) as HTMLInputElement).value = '';
     ingredients.reset();
+    paint();
     setUnit('');
     steps.reset();
     attached = Promise.resolve(undefined);

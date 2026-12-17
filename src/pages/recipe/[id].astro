@@ -6,7 +6,7 @@ import { calories, ingredientKcal } from '../../lib/calories.ts';
 import { loadData } from '../../lib/data.ts';
 import { gaps } from '../../lib/gaps.ts';
 import { formatMinutes, mealWord, recipeEquipment, recipeTime } from '../../lib/format.ts';
-import { homeUrl, iconSvg, photoUrl, recipeUrl, shoppingUrl } from '../../lib/site.ts';
+import { homeUrl, iconSvg, photoUrl, recipeUrl, shoppingUrl, tintStyle } from '../../lib/site.ts';
 import type { Qty, Recipe } from '../../lib/types.ts';
 
 export function getStaticPaths() {
@@ -60,7 +60,12 @@ const listed = (other: Recipe) =>
       recipe.image ? (
         <img class="photo big" src={photoUrl(recipe.image)} alt="" />
       ) : (
-        <span class="icon big" aria-hidden="true" set:html={iconSvg(recipe.icon)} />
+        <span
+          class="icon big"
+          aria-hidden="true"
+          style={tintStyle(labels.colors[recipe.color ?? '']?.color)}
+          set:html={iconSvg(recipe.icon)}
+        />
       )
     }
     <h1><T text={recipe.title} /></h1>

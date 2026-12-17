@@ -15,6 +15,7 @@ const HEADINGS = {
   time: 'Czas / Time',
   source: 'Od kogo lub skąd / From whom or where',
   icon: 'Ikonka / Icon',
+  color: 'Kolor ikonki / Icon colour',
   photo: 'Zdjęcie / Photo',
   new_ingredients: 'Nowe składniki / New ingredients',
   // Read so that it does not run into the answer before it.
@@ -127,6 +128,7 @@ export function recipeFromIssue(
   categories: Record<string, Text>,
   icons: Set<string> = new Set(),
   phases: Record<string, Text> = {},
+  colors: Record<string, Text> = {},
 ): Omit<Recipe, 'id'> {
   const fields = issueFields(body);
   const title = fields.name?.replace(/\s+/g, ' ').slice(0, 100);
@@ -142,6 +144,11 @@ export function recipeFromIssue(
   if (!category) throw new Error(`Nieznana kategoria. / Unknown category: "${fields.category ?? ''}"`);
   // Only a name of an existing icon; anything else typed there is ignored.
   const icon = fields.icon?.toLowerCase();
+  // The id or its name in either language; without an icon there is nothing to colour.
+  const shade = normalize(fields.color ?? '');
+  const color = Object.keys(colors).find((id) =>
+    [id, colors[id].pl, colors[id].en].some((known) => known && normalize(known) === shade),
+  );
   const servings = Number(/\d+/.exec(fields.servings ?? '')?.[0] ?? 0);
   const minutes = minutesOf(fields.time ?? '');
   const steps = lines(fields.steps).map((line) => {
@@ -163,6 +170,7 @@ export function recipeFromIssue(
     title: { pl: title },
     category,
     ...(icon && icons.has(icon) && { icon }),
+    ...(color && { color }),
     issue,
     ...(servings > 0 && servings <= 100 && { servings }),
     ...(minutes && { time: { total: minutes } }),

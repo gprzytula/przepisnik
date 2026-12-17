@@ -20,6 +20,16 @@ phases:       # color = pastel background of the step
   rest:  { pl: czekanie, en: resting, color: "#DDD6F3" }
   serve: { pl: podanie, en: serving, color: "#CFE6F5" }
 
+colors:       # pastels that can replace the main colour of a recipe's icon
+  pink:     { pl: różowy, en: pink, color: "#FFCFD2" }
+  peach:    { pl: brzoskwiniowy, en: peach, color: "#FFDCC2" }
+  orange:   { pl: pomarańczowy, en: orange, color: "#FFC58F" }
+  yellow:   { pl: żółty, en: yellow, color: "#FFEFB8" }
+  mint:     { pl: miętowy, en: mint, color: "#CDEAD9" }
+  blue:     { pl: niebieski, en: blue, color: "#CFE6F5" }
+  lavender: { pl: lawendowy, en: lavender, color: "#DDD6F3" }
+  choco:    { pl: czekoladowy, en: chocolate, color: "#D9B8A3" }
+
 equipment:
   board:      { pl: deska i nóż, en: board and knife }
   bowl:       { pl: miska, en: bowl }

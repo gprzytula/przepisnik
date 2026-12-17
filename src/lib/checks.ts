@@ -106,6 +106,7 @@ export function checkRecipes({ recipes, catalog, labels, icons, photos = new Map
     if (recipe.icon !== undefined && !icons.has(recipe.icon)) {
       error('icon', `unknown icon "${recipe.icon}" (no icons/${recipe.icon}.svg)`);
     }
+    if (recipe.color !== undefined) known('color', 'color', recipe.color, labels.colors);
     if (recipe.image !== undefined && !photos.has(recipe.image)) {
       error('image', `no photo "photos/${recipe.image}"`);
     }

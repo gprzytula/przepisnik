@@ -585,6 +585,50 @@ article h1 {
   gap: 8px;
 }
 
+#add .colors {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+#add .swatch {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-width: 48px;
+  min-height: 48px;
+  border: 2px solid var(--ink);
+  border-radius: 50%;
+}
+
+#add .swatch.own {
+  padding: 0 12px;
+  border-radius: var(--radius);
+  background: var(--card);
+}
+
+#add .swatch input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+/* A ring, so the chosen one is not told by colour alone. */
+#add .swatch:has(input:checked) {
+  box-shadow: 0 0 0 3px var(--bg), 0 0 0 6px var(--ink);
+}
+
+#add .swatch:has(input:focus-visible) {
+  outline: 3px dashed var(--ink);
+  outline-offset: 8px;
+}
+
 /* The radio covers its tile: the whole picture is the button. */
 #add .pick {
   position: relative;

@@ -61,6 +61,11 @@ body:
     attributes:
       label: Ikonka / Icon
       description: Gdy nie ma zdjęcia; wybiera się ją w aplikacji. Used when there is no photo; pick it in the app.
+  - type: input
+    id: color
+    attributes:
+      label: Kolor ikonki / Icon colour
+      description: Niekoniecznie; wybiera się go w aplikacji. Optional; pick it in the app.
   - type: textarea
     id: photo
     attributes:

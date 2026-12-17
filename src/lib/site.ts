@@ -26,6 +26,9 @@ export const iconNames = Object.keys(icons)
   .map((path) => path.slice(path.lastIndexOf('/') + 1, -'.svg'.length))
   .sort();
 
+/** The style that paints the main part of an icon in a colour; nothing without one. */
+export const tintStyle = (color: string | undefined) => (color ? `--tint:${color}` : undefined);
+
 /** The SVG source of an icon, or undefined for a recipe without one. */
 export const iconSvg = (name: string | undefined) =>
   name ? icons[`../../icons/${name}.svg`] : undefined;

@@ -35,6 +35,8 @@ export interface Recipe {
   category: string;
   tags?: string[];
   icon?: string;
+  /** A key of `colors` in labels.yaml; replaces the main colour of the icon. */
+  color?: string;
   image?: string;
   servings?: number;
   makes?: Text & { qty?: Qty };
@@ -69,6 +71,7 @@ export interface CatalogEntry {
 export interface Labels {
   categories: Record<string, Text>;
   tags: Record<string, Text>;
+  colors: Record<string, Text & { color: string }>;
   phases: Record<string, Text & { color: string }>;
   equipment: Record<string, Text>;
   units: Record<string, Text & { ml?: number }>;

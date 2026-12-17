@@ -62,6 +62,15 @@ test('only an existing icon is taken', () => {
   assert.equal(pick('_No response_'), undefined);
 });
 
+test('an icon colour is taken only if it is in the list', () => {
+  const pick = (name: string) =>
+    recipeFromIssue(`${body}\n\n### Kolor ikonki / Icon colour\n\n${name}`, 7, catalog, labels.categories, new Set(), {}, labels.colors)
+      .color;
+  assert.equal(pick('mint'), 'mint');
+  assert.equal(pick('Różowy'), 'pink');
+  assert.equal(pick('#000000'), undefined);
+});
+
 test('only pictures attached on GitHub are fetched', () => {
   assert.equal(photoLink('![a](https://example.com/a.jpg)'), undefined);
   assert.match(photoLink('<img src="https://github.com/user-attachments/assets/ab-12">')!, /ab-12$/);

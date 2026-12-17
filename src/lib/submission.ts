@@ -10,6 +10,7 @@ export interface Submission {
   time: string;
   source: string;
   icon: string;
+  color?: string;
   notes: string;
 }
 
@@ -21,6 +22,7 @@ export function submissionText(recipe: Submission): string {
     ['Czas w minutach / Time in minutes', recipe.time],
     ['Od kogo / From', recipe.source],
     ['Ikonka / Icon', recipe.icon],
+    ['Kolor ikonki / Icon colour', recipe.color],
     ['Składniki / Ingredients', recipe.ingredients],
     ['Nowe składniki / New ingredients', recipe.new_ingredients],
     ['Przygotowanie / Steps', recipe.steps],

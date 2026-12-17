@@ -5,7 +5,7 @@ import { calories } from '../lib/calories.ts';
 import { loadData } from '../lib/data.ts';
 import { gaps } from '../lib/gaps.ts';
 import { searchEntry } from '../lib/search.ts';
-import { addUrl, iconSvg, photoUrl, recipeUrl, shoppingUrl } from '../lib/site.ts';
+import { addUrl, iconSvg, photoUrl, recipeUrl, shoppingUrl, tintStyle } from '../lib/site.ts';
 import type { Text } from '../lib/types.ts';
 
 const { recipes, catalog, labels } = loadData();
@@ -150,7 +150,12 @@ const times = [15, 30, 60, 120];
             {recipe.image ? (
               <img class="photo" src={photoUrl(recipe.image)} alt="" />
             ) : (
-              <span class="icon" aria-hidden="true" set:html={iconSvg(recipe.icon)} />
+              <span
+                class="icon"
+                aria-hidden="true"
+                style={tintStyle(labels.colors[recipe.color ?? '']?.color)}
+                set:html={iconSvg(recipe.icon)}
+              />
             )}
             <span class="card-title">
               <T text={recipe.title} />

@@ -16,7 +16,7 @@ const added = newEntries(
   issue.number,
 );
 Object.assign(catalog, added);
-const recipe = recipeFromIssue(issue.body, issue.number, catalog, labels.categories, icons, labels.phases);
+const recipe = recipeFromIssue(issue.body, issue.number, catalog, labels.categories, icons, labels.phases, labels.colors);
 
 // Editing the issue rewrites the recipe it made before.
 const read = (file: string) => parse(readFileSync(`data/recipes/${file}`, 'utf8'));
@@ -25,6 +25,7 @@ let id = earlier?.replace(/\.yaml$/, '') ?? (slug(recipe.title.pl!) || `przepis-
 if (!earlier && existsSync(`data/recipes/${id}.yaml`)) id = `${id}-${issue.number}`;
 if (earlier && read(earlier).image) recipe.image = read(earlier).image;
 if (earlier && !recipe.icon && read(earlier).icon) recipe.icon = read(earlier).icon;
+if (earlier && !recipe.color && read(earlier).color) recipe.color = read(earlier).color;
 
 let note = '';
 const link = photoLink(issueFields(issue.body).photo);

@@ -395,8 +395,8 @@ const aisles = Object.entries(labels.aisles);
     name: string;
     /** The line made of the inputs: "" when they are empty, null when they can't be read. */
     take: () => string | null;
-    /** Puts a line back into the inputs; "" empties them. */
-    fill: (line: string) => void;
+    /** Puts a line back into the inputs; "" empties them, or only those `added` came from. */
+    fill: (line: string, added?: string) => void;
     show: (line: string) => HTMLElement[];
   }
 
@@ -468,10 +468,11 @@ const aisles = Object.entries(labels.aisles);
       if (!line) return true;
       const next = lines();
       // A group typed while an ingredient is being edited is a new line, and the other way round.
-      if (editing >= 0 && Boolean(groupParts(next[editing])) === Boolean(groupParts(line))) next[editing] = line;
-      else next.push(line);
-      editing = -1;
-      fill('');
+      if (editing >= 0 && Boolean(groupParts(next[editing])) === Boolean(groupParts(line))) {
+        next[editing] = line;
+        editing = -1;
+      } else next.push(line);
+      fill('', line);
       write(next);
       return true;
     };
@@ -515,8 +516,23 @@ const aisles = Object.entries(labels.aisles);
         optional: itemOptional.checked,
       });
     },
-    fill(line) {
+    fill(line, added) {
       const group = groupParts(line);
+      // Adding a group leaves a half-typed ingredient alone, and the other way round.
+      if (added && groupParts(added)) {
+        groupName.value = groupNameEn.value = '';
+        element<HTMLDetailsElement>('#group-more').open = false;
+        complain('');
+        return;
+      }
+      if (added && (groupName.value.trim() || groupNameEn.value.trim())) {
+        itemName.value = itemQty.value = itemNote.value = itemNoteEn.value = '';
+        itemOptional.checked = false;
+        element<HTMLDetailsElement>('#item-more').open = false;
+        offerNew();
+        complain('');
+        return;
+      }
       groupName.value = group?.pl ?? '';
       groupNameEn.value = group?.en ?? '';
       const part = partsOfLine(group ? '' : line);

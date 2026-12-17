@@ -100,3 +100,25 @@ test('an ingredient described in the form joins the catalog', () => {
   assert.ok(file.startsWith('# note\nsalt: { kcal: 0 }\n'));
   assert.equal(catalogWith(file, made), file);
 });
+
+test('a typed line of another recipe is not taken for a catalog ingredient', () => {
+  const typed = { 'typed:coś': { name: { pl: 'coś' }, grams: {}, aisle: 'other', custom: true } };
+  assert.deepEqual(ingredientLine('coś', typed), { text: { pl: 'coś' } });
+});
+
+test('a step phase is not guessed from a similar word', () => {
+  const steps = 'Przygotuj sos\nPokrój pieczarki\nGotowe ciasto rozwałkować\nUgotować ryż\nPiec 20 minut';
+  const recipe = recipeFromIssue(body.replace('1. Pokroić.', steps), 7, catalog, labels.categories);
+  assert.deepEqual(recipe.steps!.map((step) => step.phase), ['prep', 'prep', 'prep', 'cook', 'bake', 'fry']);
+});
+
+test('a time may have a part of an hour', () => {
+  const time = (typed: string) => recipeFromIssue(body.replace('1 godz 20 min', typed), 7, catalog, labels.categories).time;
+  assert.deepEqual(time('1,5 h'), { total: 90 });
+  assert.deepEqual(time('1/2 godz'), { total: 30 });
+});
+
+test('a number at the start of a step is kept unless it numbers the list', () => {
+  const recipe = recipeFromIssue(body.replace('1. Pokroić.', '1.5 godziny dusić\n2)Pokroić'), 7, catalog, labels.categories);
+  assert.deepEqual(recipe.steps!.slice(0, 2).map((step) => step.text.pl), ['1.5 godziny dusić', 'Pokroić']);
+});

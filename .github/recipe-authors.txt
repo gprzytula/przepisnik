@@ -2,5 +2,5 @@
 # Find one at https://api.github.com/users/<name>
 # gprzytula
 369857878
-# anarojek
+# a family member
 119245902

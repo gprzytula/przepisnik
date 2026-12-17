@@ -125,3 +125,9 @@ test('sugar is assumed to be at home, unless a lot is needed', () => {
   assert.equal(lines(list([sugar(150)])).length, 0);
   assert.deepEqual(line(list([sugar(150), sugar(50)]), 'sugar').amount?.range, { min: 200, max: 200 });
 });
+
+test('ticks of long items survive the trip through a link', () => {
+  const own = 'a'.repeat(80);
+  const saved = { recipes: {}, ticks: [`own:${own}`, `typed:${'b'.repeat(200)}`], own: [own] };
+  assert.deepEqual(readShared(shareHash(saved)), saved);
+});

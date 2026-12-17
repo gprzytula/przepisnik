@@ -22,3 +22,13 @@ test('a missing time and a missing amount are named', () => {
 test('open questions of a recipe are listed', () => {
   assert.deepEqual(gapsOf({ review: [{ en: 'How many jars?' }] }), ['How many jars?']);
 });
+
+test('an added ingredient with calories and no amount asks for the amount', () => {
+  const own = { x: { name: { en: 'x' }, kcal: 25, grams: {}, aisle: 'other', added: 1 } };
+  const ask = (line: object) => {
+    const parts = [{ ingredients: [{ id: 'x', ...line }] }];
+    return gaps({ id: 'x', title: { en: 'X' }, category: 'side', time: { total: 10 }, parts }, own).map((gap) => gap.en);
+  };
+  assert.deepEqual(ask({}), ['amount: x']);
+  assert.deepEqual(ask({ qty: 2, unit: 'pcs' }), ['calories: no data for "x"']);
+});

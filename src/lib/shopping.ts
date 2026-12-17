@@ -234,10 +234,10 @@ export function readShared(hash: string): Saved | undefined {
   if (!hash.startsWith(SHARED)) return undefined;
   try {
     const sent = JSON.parse(decodeURIComponent(hash.slice(SHARED.length))) as Partial<Saved>;
-    const strings = (list: unknown) =>
+    const strings = (list: unknown, length: number) =>
       (Array.isArray(list) ? list : [])
         .filter((item): item is string => typeof item === 'string')
-        .map((item) => item.trim().slice(0, 80))
+        .map((item) => item.trim().slice(0, length))
         .filter(Boolean)
         .slice(0, 200);
     const recipes = Object.entries(sent.recipes ?? {}).filter(
@@ -245,8 +245,9 @@ export function readShared(hash: string): Saved | undefined {
     );
     const saved = {
       recipes: Object.fromEntries(recipes),
-      ticks: strings(sent.ticks),
-      own: strings(sent.own),
+      // A tick is the id of a line: "typed:" or "own:" and then the whole text.
+      ticks: strings(sent.ticks, 300),
+      own: strings(sent.own, 80),
     };
     return recipes.length || saved.own.length ? saved : undefined;
   } catch {

@@ -9,6 +9,12 @@ on:
 
 permissions: {}
 
+# One recipe at a time, so each run starts from what the one before it committed.
+# Waiting runs are all kept, not only the newest.
+concurrency:
+  group: add-recipe
+  queue: max
+
 jobs:
   # Installs and runs the packages, so it may only read the repository.
   add:

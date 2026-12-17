@@ -87,8 +87,9 @@ function catalogLine(typed: string, catalog: Record<string, CatalogEntry>): Ingr
     : tidy;
   const find = (words: string) => {
     const name = normalize(words).replace(/[,:;–-]+/g, ' ').replace(/\s+/g, ' ').trim();
+    // A typed line of another recipe is not a catalog ingredient.
     return Object.keys(catalog).find((key) =>
-      Object.values(catalog[key].name).some((known) => normalize(known) === name),
+      !catalog[key].custom && Object.values(catalog[key].name).some((known) => normalize(known) === name),
     );
   };
   let id = find(rest);
@@ -112,18 +113,22 @@ function catalogLine(typed: string, catalog: Record<string, CatalogEntry>): Ingr
 function phaseOf(step: string): string {
   const text = normalize(step);
   if (/smaz|\bfry|saute/.test(text)) return 'fry';
-  if (/piekarnik|upiec|\bpiec|\bbake/.test(text)) return 'bake';
+  // Not "pieczarki" (mushrooms) or "pieczywo" (bread).
+  if (/piekarnik|upiec|\bpiec(?!zar|zyw)|\bbake/.test(text)) return 'bake';
   if (/odstaw|chlodz|marynuj|\brest\b|marinate|chill for/.test(text)) return 'rest';
-  if (/gotu|gotow|zagot|\bboil|\bcook|simmer/.test(text)) return 'cook';
+  // Not "przygotuj" (prepare) or "gotowe" (ready).
+  if (/(?<!przy)got(?:u|ow(?!(?:y|e|a|ych|ym)\b))|\bboil|\bcook|simmer/.test(text)) return 'cook';
   if (/podaw|podac|\bserve/.test(text)) return 'serve';
   return 'prep';
 }
 
 function minutesOf(text: string): number | undefined {
-  const hours = /(\d+)\s*(?:h|godz)/i.exec(text);
+  const hours = /(\d+(?:[.,/]\d+)?)\s*(?:h|godz)/i.exec(text);
   const minutes = /(\d+)\s*min/i.exec(text) ?? (hours ? null : /^\s*(\d+)\s*$/.exec(text));
-  const total = Number(hours?.[1] ?? 0) * 60 + Number(minutes?.[1] ?? 0);
-  return total > 0 ? total : undefined;
+  // "2", "1,5" or "1/2".
+  const [top, bottom = '1'] = (hours?.[1] ?? '0').replace(',', '.').split('/');
+  const total = Math.round((Number(top) / Number(bottom)) * 60) + Number(minutes?.[1] ?? 0);
+  return total > 0 && Number.isFinite(total) ? total : undefined;
 }
 
 const lines = (text = '') => text.split('\n').map((line) => line.trim()).filter(Boolean).slice(0, 80);
@@ -181,7 +186,8 @@ export function recipeFromIssue(
   const servings = Number(/\d+/.exec(fields.servings ?? '')?.[0] ?? 0);
   const minutes = minutesOf(fields.time ?? '');
   const steps = lines(fields.steps).map((line) => {
-    const typed = line.replace(/^(\d+[.)]|[-*•])\s*/, '');
+    // A list mark or number, but not the start of a number such as "1.5".
+    const typed = line.replace(/^(\d+[.)](?!\d)|[-*•])\s*/, '');
     // "[smażenie] ..." names the phase; otherwise it is guessed from the words.
     const chosen = stepParts(typed);
     const en = chosen.en?.slice(0, 500);

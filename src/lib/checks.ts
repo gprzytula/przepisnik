@@ -100,7 +100,19 @@ export function checkRecipes({ recipes, catalog, labels, icons, photos = new Map
       continue;
     }
 
+    const positive = (field: string, value: unknown) => {
+      if (value !== undefined && !(typeof value === 'number' && value > 0 && Number.isFinite(value))) {
+        error(field, `"${value}" must be a number above 0, without quotes`);
+      }
+    };
+
     text('title', recipe.title);
+    positive('servings', recipe.servings);
+    positive('kcal_per_serving', recipe.kcal_per_serving);
+    positive('time.active', recipe.time?.active);
+    positive('time.total', recipe.time?.total);
+    const yields = recipe.makes?.qty;
+    if (typeof yields !== 'string' || !QTY.test(yields)) positive('makes.qty', yields);
     const categories = [recipe.category].flat();
     if (categories.length === 0) error('category', 'at least one category is required');
     categories.forEach((id) => known('category', 'category', id, labels.categories));
@@ -146,6 +158,7 @@ export function checkRecipes({ recipes, catalog, labels, icons, photos = new Map
       const field = `steps[${s}]`;
       if (!isObject(step)) return error(field, 'must be a step with text and phase');
       text(`${field}.text`, step.text);
+      positive(`${field}.minutes`, step.minutes);
       known(`${field}.phase`, 'phase', step.phase, labels.phases);
       equipment(`${field}.equipment`, step.equipment);
       if (step.phase === 'fry' || (Array.isArray(step.equipment) && step.equipment.includes('frying-pan'))) {

@@ -609,19 +609,62 @@ article h1 {
   border-radius: var(--radius);
 }
 
+/* "To fill in": a friendly pink note with a pencil, not a warning. */
 .gap {
-  padding: 0 0.5em;
-  border: 2px solid var(--ink);
-  border-radius: var(--radius);
-  background: #ffefb8;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25em;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #ffe1ea;
+  font-size: 0.875rem;
 }
 
 .gaps {
-  margin-block: 1rem;
-  padding: 0.5rem 1rem;
-  border: 2px solid var(--ink);
+  margin-block: 1.5rem;
+  padding: 0.75rem 1rem 1rem;
+  border: 3px dashed #e58fab;
+  border-radius: 24px;
+  background: #ffe1ea;
+}
+
+.gaps h2 {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin: 0 0 8px;
+}
+
+.pencil {
+  flex: none;
+  width: 1.4em;
+  height: 1.4em;
+}
+
+.gaps h2 .pencil {
+  width: 2em;
+  height: 2em;
+}
+
+.gaps ul {
+  display: grid;
+  gap: 6px;
+}
+
+.gaps li {
+  position: relative;
+  padding: 6px 12px 6px 36px;
   border-radius: var(--radius);
-  background: #ffefb8;
+  background: var(--card);
+}
+
+.gaps li::before {
+  position: absolute;
+  left: 14px;
+  color: #c2406f;
+  content: '♡' / '';
+  font-weight: 800;
 }
 
 /* The "add a recipe" form. */

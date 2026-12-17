@@ -1,4 +1,5 @@
 ---
+import Pencil from '../../components/Pencil.astro';
 import T from '../../components/T.astro';
 import Layout from '../../layouts/Layout.astro';
 import { DEFAULT_FRYING, formatAmount, parseQty, recipeIngredients } from '../../lib/amounts.ts';
@@ -127,7 +128,8 @@ const listed = (other: Recipe) =>
       todo.length > 0 && (
         <aside class:list={['gaps', { kcal: todo.every((gap) => gap.kcal) }]}>
           <h2>
-            <span aria-hidden="true">⚠</span> <T text={{ pl: 'Do uzupełnienia', en: 'To fill in' }} />
+            <Pencil />
+            <T text={{ pl: 'Do uzupełnienia', en: 'To fill in' }} />
           </h2>
           <ul>
             {todo.map((gap) => (

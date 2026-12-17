@@ -1,4 +1,5 @@
 ---
+import Pencil from '../components/Pencil.astro';
 import T from '../components/T.astro';
 import Layout from '../layouts/Layout.astro';
 import { calories } from '../lib/calories.ts';
@@ -175,7 +176,8 @@ const times = [15, 30, 60, 120];
             )}
             {gaps(recipe, catalog).length > 0 && (
               <span class:list={['gap', { kcal: gaps(recipe, catalog).every((gap) => gap.kcal) }]}>
-                <span aria-hidden="true">⚠</span> <T text={{ pl: 'do uzupełnienia', en: 'to fill in' }} />
+                <Pencil />
+                <T text={{ pl: 'do uzupełnienia', en: 'to fill in' }} />
               </span>
             )}
           </a>

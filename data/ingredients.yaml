@@ -186,6 +186,7 @@ dried-mushrooms: { name: { pl: grzyby suszone, en: dried mushrooms }, kcal: 280,
 apple:          { name: { pl: jabłko, en: apple }, kcal: 52, grams: { pcs: 180 }, aisle: vegetables }
 pear:           { name: { pl: gruszka, en: pear }, kcal: 57, grams: { pcs: 170 }, aisle: vegetables }
 orange:         { name: { pl: pomarańcza, en: orange }, kcal: 47, grams: { pcs: 180 }, aisle: vegetables }
+fruit:          { name: { pl: owoce, en: fruit }, kcal: 50, grams: {}, aisle: vegetables }
 strawberry:     { name: { pl: truskawki, en: strawberries }, kcal: 32, grams: { cup: 150, pcs: 12 }, aisle: vegetables }
 raspberry:      { name: { pl: maliny, en: raspberries }, kcal: 52, grams: { cup: 125 }, aisle: vegetables }
 blueberry:      { name: { pl: borówki, en: blueberries }, kcal: 57, grams: { cup: 150 }, aisle: vegetables }
@@ -209,6 +210,7 @@ yellow-cheese:  { name: { pl: ser żółty, en: hard cheese }, kcal: 350, grams:
 mozzarella:     { name: { pl: mozzarella, en: mozzarella }, kcal: 280, grams: { pcs: 125, pack: 125 }, aisle: fridge }
 feta:           { name: { pl: ser feta, en: feta }, kcal: 264, grams: { pack: 200, block: 200 }, aisle: fridge }
 cream-cheese:   { name: { pl: serek śmietankowy, en: cream cheese }, kcal: 250, grams: { tbsp: 15, pack: 150 }, aisle: fridge }
+homogenised-cheese: { name: { pl: serek homogenizowany, en: smooth sweet curd cheese }, kcal: 140, grams: {}, aisle: fridge }
 mascarpone:     { name: { pl: mascarpone, en: mascarpone }, kcal: 400, grams: { tbsp: 15, pack: 250 }, aisle: fridge }
 
 # meat and fish

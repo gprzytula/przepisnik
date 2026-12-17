@@ -1,0 +1,33 @@
+title: { pl: Sernik z serków homogenizowanych, en: No-bake cheesecake }
+category: dessert
+icon: jelly-cheesecake
+makes: { pl: "tortownica 24 cm", en: "24 cm springform tin" }
+parts:
+  - name: { pl: Spód, en: Base }
+    ingredients:
+      - { id: sponge-biscuits }
+  - name: { pl: Masa, en: Filling }
+    ingredients:
+      - { id: homogenised-cheese, qty: 800, unit: g }
+      - { id: jelly, qty: 2, unit: pack, note: { pl: cytrynowa, en: lemon } }
+      - { id: water, qty: 400, unit: ml, note: { pl: wrzątek, en: boiling } }
+  - name: { pl: Góra, en: Topping }
+    ingredients:
+      - { id: jelly, qty: 1, unit: pack, note: { pl: truskawkowa, en: strawberry } }
+      - { id: water, qty: 350, unit: ml, note: { pl: wrzątek, en: boiling } }
+      - { id: fruit, qty: 500, unit: g }
+steps:
+  - phase: prep
+    text: { pl: "Dno tortownicy (24 cm) wyłożyć papierem, a następnie biszkoptami.", en: "Line the bottom of a 24 cm springform tin with paper, then with sponge biscuits." }
+  - phase: prep
+    equipment: [bowl]
+    text: { pl: "Masa: w 400 ml zagotowanej wody rozpuścić 2 galaretki cytrynowe i ostudzić.", en: "Filling: dissolve the 2 lemon jellies in 400 ml of boiled water and let it cool." }
+  - phase: prep
+    equipment: [bowl]
+    text: { pl: "Do serków wlać przestudzoną galaretkę i mieszać rózgą kuchenną.", en: "Pour the cooled jelly into the cheese and mix with a whisk." }
+  - phase: rest
+    text: { pl: "Masę wylać do tortownicy i wstawić do lodówki.", en: "Pour the filling into the tin and put it in the fridge." }
+  - phase: serve
+    text: { pl: "Gdy masa zastygnie, ułożyć owoce i zalać galaretką truskawkową.", en: "Once the filling has set, arrange the fruit on top and pour over the strawberry jelly." }
+review:
+  - { pl: "Galaretka truskawkowa: rozpuścić w 350 ml wrzątku i ostudzić? Zeszyt tego nie opisuje.", en: "Strawberry jelly: dissolve in 350 ml of boiling water and cool? The notebook does not say." }

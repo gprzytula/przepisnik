@@ -32,7 +32,8 @@ export interface Step {
 export interface Recipe {
   id: string;
   title: Text;
-  category: string;
+  /** One category, or several: `[sauce, preserve]`. */
+  category: string | string[];
   tags?: string[];
   icon?: string;
   /** A key of `colors` in labels.yaml; replaces the main colour of the icon. */

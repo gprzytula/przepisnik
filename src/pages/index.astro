@@ -19,7 +19,7 @@ const cards = recipes
 // Only filters that can find something are offered, in the order of labels.yaml.
 const used = (all: Record<string, Text>, ids: string[]) =>
   Object.keys(all).filter((id) => ids.includes(id));
-const categories = used(labels.categories, cards.map(({ entry }) => entry.category));
+const categories = used(labels.categories, cards.flatMap(({ entry }) => entry.categories));
 const tags = used(labels.tags, cards.flatMap(({ entry }) => entry.tags));
 const equipment = used(labels.equipment, cards.flatMap(({ entry }) => entry.equipment));
 const ingredients = [...new Set(cards.flatMap(({ entry }) => entry.ingredients))]

@@ -1,8 +1,9 @@
 title: { pl: Ketchup z cukinii, en: Courgette ketchup }
-category: preserve
+category: [sauce, preserve]
 tags: [od-mamy]
 icon: zucchini
 source: { pl: Mama Ag, en: Mom Ag }
+time: { total: 90 }
 parts:
   - ingredients:
       - { id: zucchini, qty: 1.5, unit: kg }

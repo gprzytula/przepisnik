@@ -2,6 +2,7 @@ title: { pl: Ogórki z chilli, en: Chilli pickled cucumbers }
 category: preserve
 icon: jar
 makes: { qty: 8, pl: "słoików 0,5 l", en: "0.5 l jars" }
+time: { total: 1140 }
 parts:
   - ingredients:
       - { id: cucumber, qty: 3.5, unit: kg }

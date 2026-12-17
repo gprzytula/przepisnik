@@ -6,6 +6,7 @@ source: { pl: Mama Ag, en: Mom Ag }
 time:
   active: 30
   total: 110
+servings: 12
 parts:
   - ingredients:
       - { id: margarine, qty: 250, unit: g, note: { pl: Kasia, en: Kasia brand } }

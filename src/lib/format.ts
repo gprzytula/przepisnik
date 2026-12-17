@@ -46,3 +46,6 @@ export function mealWord(count: number, lang: keyof Text): string {
   const few = [2, 3, 4].includes(count % 10) && ![12, 13, 14].includes(count % 100);
   return few ? 'posiłki' : 'posiłków';
 }
+
+/** A recipe's category may be one id or a list of them. */
+export const categoriesOf = ({ category }: Pick<Recipe, 'category'>) => [category].flat();

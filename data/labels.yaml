@@ -9,7 +9,7 @@ categories:
   dessert:  { pl: deser, en: dessert }
 
 tags:         # a recipe can have any number of these, next to its one category
-  od-mamy: { pl: od mamy, en: from mum }
+  od-mamy: { pl: od mamy, en: from mom }
   nasze:   { pl: nasze, en: ours }
 
 phases:       # color = pastel background of the step

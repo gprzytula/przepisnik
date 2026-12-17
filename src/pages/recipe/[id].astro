@@ -5,7 +5,7 @@ import { DEFAULT_FRYING, formatAmount, parseQty, recipeIngredients } from '../..
 import { calories, ingredientKcal } from '../../lib/calories.ts';
 import { loadData } from '../../lib/data.ts';
 import { gaps } from '../../lib/gaps.ts';
-import { formatMinutes, mealWord, recipeEquipment, recipeTime, unitWord } from '../../lib/format.ts';
+import { categoriesOf, formatMinutes, mealWord, recipeEquipment, recipeTime, unitWord } from '../../lib/format.ts';
 import { homeUrl, iconSvg, photoUrl, recipeUrl, shoppingUrl, tintStyle } from '../../lib/site.ts';
 import type { Qty, Recipe } from '../../lib/types.ts';
 
@@ -151,7 +151,7 @@ const listed = (other: Recipe) =>
             <span aria-hidden="true">+</span>
             <span class="hidden"><T text={{ pl: 'więcej porcji', en: 'more servings' }} /></span>
           </button>
-          {recipe.category === 'main' && (
+          {categoriesOf(recipe).includes('main') && (
             <span class="meals">
               {LANGS.map((lang) => (
                 <span data-l={lang} data-meals={lang}>

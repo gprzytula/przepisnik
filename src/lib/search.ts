@@ -1,6 +1,6 @@
 // Search, filters and "surprise me". Used by the build, the list page and tests.
 import { recipeIngredients } from './amounts.ts';
-import { recipeEquipment, recipeTime } from './format.ts';
+import { categoriesOf, recipeEquipment, recipeTime } from './format.ts';
 import type { CatalogEntry, Recipe } from './types.ts';
 
 /** What the list page needs to know about one recipe. */
@@ -8,7 +8,7 @@ export interface Entry {
   id: string;
   /** Titles and ingredient names in both languages, normalized. */
   text: string;
-  category: string;
+  categories: string[];
   tags: string[];
   minutes?: number;
   equipment: string[];
@@ -52,7 +52,7 @@ export function searchEntry(recipe: Recipe, catalog: Record<string, CatalogEntry
     id: recipe.id,
     // One name per line, so a word cannot match across two names.
     text: normalize(names.flatMap(({ pl, en }) => [pl, en]).filter(Boolean).join('\n')),
-    category: recipe.category,
+    categories: categoriesOf(recipe),
     tags: recipe.tags ?? [],
     minutes: recipeTime(recipe)?.minutes,
     equipment: recipeEquipment(recipe),
@@ -72,7 +72,7 @@ export function filterEntries(entries: Entry[], filters: Filters) {
   for (const entry of entries) {
     const fits =
       matchesQuery(entry.text, query) &&
-      (categories.length === 0 || categories.includes(entry.category)) &&
+      (categories.length === 0 || entry.categories.some((id) => categories.includes(id))) &&
       (tags.length === 0 || tags.some((tag) => entry.tags.includes(tag))) &&
       !without.some((id) => entry.equipment.includes(id)) &&
       have.every((id) => entry.ingredients.includes(id));
@@ -90,7 +90,7 @@ export function filterEntries(entries: Entry[], filters: Filters) {
 export function surprisePool(entries: Entry[], filters: Filters): Entry[] {
   const { matches, unknownTime } = filterEntries(entries, filters);
   const wanted = (list: Entry[]) =>
-    filters.categories.length > 0 ? list : list.filter((entry) => entry.category === 'main');
+    filters.categories.length > 0 ? list : list.filter((entry) => entry.categories.includes('main'));
   // Recipes with an unknown time are used only when no other recipe fits.
   const known = wanted(matches);
   return known.length > 0 ? known : wanted(unknownTime);

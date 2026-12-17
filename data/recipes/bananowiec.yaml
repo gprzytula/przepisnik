@@ -4,6 +4,7 @@ icon: cake-green
 time:
   active: 30
   total: 240
+servings: 12
 parts:
   - ingredients:
       - { id: jelly, qty: 2, unit: pack, note: { pl: zielone, en: green } }

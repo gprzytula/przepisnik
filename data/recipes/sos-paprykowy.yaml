@@ -1,8 +1,9 @@
 title: { pl: Sos paprykowy, en: Pepper sauce }
-category: preserve
+category: [sauce, preserve]
 tags: [od-mamy]
 icon: pepper
 source: { pl: Mama An, en: Mom An }
+time: { total: 120 }
 parts:
   - ingredients:
       - { id: pepper, qty: 3, unit: kg }

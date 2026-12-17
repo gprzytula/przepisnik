@@ -6,6 +6,7 @@ makes: { qty: 100, pl: pierników, en: biscuits }
 time:
   active: 90
   total: 690
+servings: 100
 parts:
   - ingredients:
       - { id: wheat-flour, qty: 500, unit: g, note: { pl: ok. 3 szkl., en: about 3 cups } }

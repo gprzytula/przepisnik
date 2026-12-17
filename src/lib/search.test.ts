@@ -55,7 +55,7 @@ test('a time filter lists recipes without a time separately', () => {
 });
 
 test('surprise me picks only main dishes unless a category is chosen', () => {
-  const mains = recipes.filter((r) => r.category === 'main').map((r) => r.id);
+  const mains = recipes.filter((r) => [r.category].flat().includes('main')).map((r) => r.id);
   assert.deepEqual(pool({}), mains);
   assert.deepEqual(pool({ query: 'ogorki' }), []);
   assert.deepEqual(pool({ categories: ['sauce'] }), ['sos-do-placka-z-kimchi']);

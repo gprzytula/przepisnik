@@ -1,6 +1,7 @@
 title: { pl: Sos pomidorowy słodko-kwaśny, en: Sweet and sour tomato sauce }
-category: preserve
+category: [sauce, preserve]
 icon: tomato
+time: { total: 90 }
 parts:
   - ingredients:
       - { id: tomato, qty: 3, unit: kg }

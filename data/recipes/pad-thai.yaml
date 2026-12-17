@@ -3,6 +3,7 @@ category: main
 icon: padthai
 servings: 2
 source: Policzona Szama
+time: { total: 40 }
 parts:
   - ingredients:
       - { id: chicken, qty: 260, unit: g }

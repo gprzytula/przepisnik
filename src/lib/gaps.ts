@@ -1,5 +1,5 @@
 import { calories } from './calories.ts';
-import { recipeTime } from './format.ts';
+import { categoriesOf, recipeTime } from './format.ts';
 import type { CatalogEntry, Recipe, Text } from './types.ts';
 
 /** `kcal` marks a line that is only about calories, hidden while they are. */
@@ -9,7 +9,7 @@ export type Gap = Text & { kcal?: true };
 export function gaps(recipe: Recipe, catalog: Record<string, CatalogEntry>): Gap[] {
   const found: Gap[] = [];
   if (!recipeTime(recipe)) found.push({ pl: 'czas przygotowania', en: 'cooking time' });
-  if (recipe.category === 'main' && recipe.servings === undefined) {
+  if (categoriesOf(recipe).includes('main') && recipe.servings === undefined) {
     found.push({ pl: 'liczba porcji', en: 'number of servings' });
   }
   for (const id of calories(recipe, catalog).missing) {

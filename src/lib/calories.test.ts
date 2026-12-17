@@ -21,7 +21,7 @@ const expected: [string, number, number | undefined, number | undefined, string[
   ['ogorki-z-chilli', 3897, undefined, undefined, []],
   ['peanut-butter-noodles', 1162, 2, 581, []],
   ['placek-z-kimchi', 833, 2, 417, []],
-  ['sos-do-placka-z-kimchi', 92, 1, 92, []],
+  ['sos-do-placka-z-kimchi', 92, 4, 23, []],
 ];
 
 for (const [id, total, servings, perServing, missing] of expected) {

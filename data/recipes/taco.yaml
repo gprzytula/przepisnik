@@ -42,3 +42,5 @@ steps:
   - phase: prep
     equipment: [board, bowl]
     text: { pl: "Zrobić salsę z awokado, pomidora, cebuli, papryczek, kolendry, soku z cytryny i soli.", en: "Make a salsa from the avocado, tomato, onion, Padrón peppers, coriander, lemon juice and salt." }
+  - phase: serve
+    text: { pl: "Na wrapy nałożyć sałatę, farsz i salsę, posypać cheddarem.", en: "Fill the wraps with lettuce, the meat and salsa, and top with cheddar." }

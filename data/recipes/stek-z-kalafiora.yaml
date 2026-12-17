@@ -9,7 +9,7 @@ makes: { pl: 4 steki, en: 4 steaks }
 time:
   active: 15
   total: 55
-source: Ania gotuje
+source: Ania Gotuje
 parts:
   - ingredients:
       - { id: cauliflower, qty: 2, unit: pcs, note: { pl: "spore; z każdego wychodzą 2 steki", en: "large; each gives 2 steaks" } }

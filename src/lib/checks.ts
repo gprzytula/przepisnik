@@ -101,7 +101,9 @@ export function checkRecipes({ recipes, catalog, labels, icons, photos = new Map
     }
 
     text('title', recipe.title);
-    known('category', 'category', recipe.category, labels.categories);
+    const categories = [recipe.category].flat();
+    if (categories.length === 0) error('category', 'at least one category is required');
+    categories.forEach((id) => known('category', 'category', id, labels.categories));
     list('tags', recipe.tags).forEach((tag, i) => known(`tags[${i}]`, 'tag', tag, labels.tags));
     if (recipe.icon !== undefined && !icons.has(recipe.icon)) {
       error('icon', `unknown icon "${recipe.icon}" (no icons/${recipe.icon}.svg)`);

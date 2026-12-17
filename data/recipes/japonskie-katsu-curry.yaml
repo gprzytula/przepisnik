@@ -3,6 +3,7 @@ source: Aaron and Claire
 category: main
 icon: curry
 servings: 12
+time: { total: 105 }
 parts:
   - ingredients:
       - { id: onion, qty: 4, unit: large }
@@ -52,7 +53,10 @@ steps:
   - phase: cook
     equipment: [pot, blender]
     text: { pl: "Zdejmujemy z ognia. Dodajemy masło i kostkę curry, mieszamy, aż się rozpuszczą. Blendujemy na gładko.", en: "Take off the heat. Add the butter and curry roux and stir until melted. Blend until smooth." }
+  - phase: prep
+    equipment: [bowl]
+    text: { pl: Mieszamy składniki sosu tonkatsu., en: Mix the tonkatsu sauce. }
   - phase: cook
     text: { pl: Przygotowujemy kotlety i ryż., en: Prepare the cutlets and rice. }
   - phase: serve
-    text: { pl: Podajemy i polewamy sosem do curry., en: Serve and pour the curry sauce over the top. }
+    text: { pl: "Podajemy i polewamy sosem do curry, a kotlety sosem tonkatsu.", en: "Serve, pour the curry sauce over the top and the tonkatsu sauce on the cutlets." }

@@ -5,6 +5,7 @@ source: Kuchnia Lidla
 time:
   active: 20
   total: 70
+servings: 12
 parts:
   - ingredients:
       - { id: egg, qty: 4, unit: pcs }

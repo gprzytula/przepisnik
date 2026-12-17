@@ -3,6 +3,8 @@ category: dessert
 tags: [od-mamy]
 icon: cake
 source: { pl: Mama An, en: Mom An }
+servings: 20
+time: { total: 60 }
 parts:
   - ingredients:
       - { id: cottage-cheese, qty: 1, unit: kg }

@@ -35,8 +35,8 @@ Required: `title`, `category`, `parts`. Everything else is optional.
 | Field | Meaning |
 |---|---|
 | `title` | `{ pl, en }` |
-| `category` | What kind of dish: `main`, `side`, `sauce`, `preserve`, `snack` or `dessert`. Exactly one. |
-| `tags` | Any number of own groups, e.g. `od-mamy` (from mum), `nasze` (ours). New ones are added in `labels.yaml`. |
+| `category` | What kind of dish: `main`, `side`, `sauce`, `preserve`, `snack` or `dessert`. One, or a list such as `[sauce, preserve]`. |
+| `tags` | Any number of own groups, e.g. `od-mamy` (from mom), `nasze` (ours). New ones are added in `labels.yaml`. |
 | `icon` / `image` | Icon name (the add form shows them to pick from), or a photo that replaces it: a file name in `photos/`, added with `scripts/add-photo.ps1` |
 | `color` | Replaces the main colour of the icon: a key of `colors` in `labels.yaml`. Without it the icon keeps its own. |
 | `servings` | Number of servings the amounts are for. Usually 2. |
@@ -155,7 +155,7 @@ Expected results with the current data, to use as tests:
 | ogorki-z-chilli | 3897 | none | none | none |
 | peanut-butter-noodles | 1162 | 2 | 581 | none |
 | placek-z-kimchi | 833 | 2 | 417 | none |
-| sos-do-placka-z-kimchi | 92 | 1 | 92 | none |
+| sos-do-placka-z-kimchi | 92 | 4 | 23 | none |
 
 **Missing information** is shown on the recipe under "To fill in", and marked on its card: no time, no servings for a main dish, an ingredient amount that calories need, and every `review` question.
 

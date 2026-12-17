@@ -17,5 +17,7 @@ const offline = {
 // GitHub Pages serves the site from /<repo-name>/.
 export default defineConfig({
   base: '/przepisnik',
+  // Astro 7 would otherwise drop the space between words on separate lines.
+  compressHTML: true,
   integrations: [offline],
 });

@@ -172,5 +172,5 @@ Expected results with the current data, to use as tests:
 - The app asks for no phone permissions and runs in the browser's sandbox.
 - Two-factor login on GitHub, few libraries with locked versions, no third-party scripts.
 - The repo is public. Photos must have location data removed **before** they are committed, because git history keeps the original. Notebook photos stay out of the repo. The build refuses a photo with metadata, but only the script keeps one out of git history.
-- Dependency warnings (checked 2026-12-16): they concern Astro server and image features, its dev server and build tools. The published site is static files and uses none of them on a server. The fix needs Astro 7, which this PC blocks. Look again when that changes; do not leave the dev server running while browsing.
+- Dependency warnings (checked 2026-12-17, after moving to Astro 7): the 4 moderate ones left concern Astro and its SVG optimiser. The published site is static files and runs none of it on a server. Do not leave the dev server running while browsing.
 

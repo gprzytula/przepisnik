@@ -222,9 +222,7 @@ const listed = (other: Recipe) =>
                       '—'
                     ) : (
                       <>
-                        {optional && '('}
-                        <span data-kcal={kcal}>{Math.round(kcal)}</span> kcal
-                        {optional && ')'}
+                        {optional && '('}<span data-kcal={kcal}>{Math.round(kcal)}</span> kcal{optional && ')'}
                       </>
                     )}
                   </span>

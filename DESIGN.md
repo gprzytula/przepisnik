@@ -86,6 +86,7 @@ The **kcal** button shows and hides all calorie information: numbers on cards an
 - Search covers titles and ingredients in both languages and ignores Polish accents ("ogorki" finds "ogórki", "zolty" finds "żółty"; note that `ł` needs explicit handling).
 - Filters: category and tags (one tap each), maximum time, equipment I don't want to use, ingredients I have.
 - "Surprise me" opens a random recipe from the current filters. With no category chosen it picks only main dishes. It does not pick the same recipe twice in a row unless it is the only match.
+- The search, filters and place in the list are kept until the app is closed, so "back" returns to them.
 
 **2. Recipe** (`/recipe/<id>/`)
 
@@ -113,6 +114,8 @@ The **kcal** button shows and hides all calorie information: numbers on cards an
 - Changing servings scales all amounts. The meal count is servings / 2 and is shown only for main dishes. Without `servings`, scale with ×½, ×1, ×2 instead.
 - Show amounts as fractions (¼, ⅓, ½, ⅔, ¾) for spoons, cups and pieces. Ranges scale at both ends.
 - Amounts come after the ingredient name ("cebula: 4 szt."), which avoids Polish grammar cases.
+- Polish unit words follow the number (1 łyżka, 2 łyżki, 5 łyżek, ½ ząbka), and English ones have a plural. The forms are in `labels.yaml`.
+- The screen stays on while a recipe is open, if the phone allows it.
 
 **3. Shopping list** (`/shopping/`)
 
@@ -122,6 +125,7 @@ The **kcal** button shows and hides all calorie information: numbers on cards an
 - Items without an amount are listed by name only. Optional ingredients are marked as optional.
 - Adding a recipe also offers its `goes_with` recipes, scaled to the same servings.
 - Items can be ticked. There is a "clear list" button.
+- Clearing can be undone until something else is changed or the page is left.
 
 **4. Add a recipe** (`/add/`), for family and friends
 

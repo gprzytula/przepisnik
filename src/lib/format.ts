@@ -1,4 +1,4 @@
-import type { Recipe, Text } from './types.ts';
+import type { Recipe, Text, Unit } from './types.ts';
 
 /** Equipment of the recipe and of its steps, each once. */
 export function recipeEquipment(recipe: Recipe): string[] {
@@ -18,6 +18,24 @@ export function formatMinutes(total: number): string {
   const hours = Math.floor(total / 60);
   const minutes = total % 60;
   return [hours && `${hours} h`, (minutes || !hours) && `${minutes} min`].filter(Boolean).join(' ');
+}
+
+/**
+ * The unit word that follows an amount as it is shown, such as "½" or "3–4".
+ * A range takes the form of its upper end. A missing form falls back to the basic word.
+ */
+export function unitWord(unit: Unit, shown: string, lang: keyof Text): string {
+  const last = shown.split('–').pop()!;
+  const fraction = /[¼⅓½⅔¾,.]/.test(last);
+  if (lang === 'en') {
+    const many = fraction ? /^[1-9]/.test(last) : Number(last) > 1;
+    return (many && unit.en_many) || unit.en!;
+  }
+  if (fraction) return unit.part ?? unit.pl!;
+  const count = Number(last);
+  if (count === 1) return unit.pl!;
+  const few = [2, 3, 4].includes(count % 10) && ![12, 13, 14].includes(count % 100);
+  return (few ? unit.few : unit.many) ?? unit.pl!;
 }
 
 /** The word that follows a number of meals. */

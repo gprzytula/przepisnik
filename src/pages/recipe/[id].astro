@@ -5,7 +5,7 @@ import { DEFAULT_FRYING, formatAmount, parseQty, recipeIngredients } from '../..
 import { calories, ingredientKcal } from '../../lib/calories.ts';
 import { loadData } from '../../lib/data.ts';
 import { gaps } from '../../lib/gaps.ts';
-import { formatMinutes, mealWord, recipeEquipment, recipeTime } from '../../lib/format.ts';
+import { formatMinutes, mealWord, recipeEquipment, recipeTime, unitWord } from '../../lib/format.ts';
 import { homeUrl, iconSvg, photoUrl, recipeUrl, shoppingUrl, tintStyle } from '../../lib/site.ts';
 import type { Qty, Recipe } from '../../lib/types.ts';
 
@@ -55,7 +55,7 @@ const listed = (other: Recipe) =>
     <T text={{ pl: 'wróć', en: 'back' }} />
   </a>
 
-  <article data-servings={servings}>
+  <article data-servings={servings} data-units={JSON.stringify(labels.units)}>
     {
       recipe.image ? (
         <img class="photo big" src={photoUrl(recipe.image)} alt="" />
@@ -210,7 +210,7 @@ const listed = (other: Recipe) =>
                           <span data-n={lang} data-unit={unit} data-min={range.min} data-max={range.max}>
                             {number}
                           </span>{' '}
-                          {labels.units[unit][lang]}
+                          <span data-word={lang}>{unitWord(labels.units[unit], number, lang)}</span>
                         </span>
                       ))
                     ) : (
@@ -300,12 +300,13 @@ const listed = (other: Recipe) =>
 
 <script>
   import { formatAmount } from '../../lib/amounts.ts';
-  import { mealWord } from '../../lib/format.ts';
+  import { mealWord, unitWord } from '../../lib/format.ts';
   import { addRecipe, companionAmount, loadShopping, saveShopping } from '../../lib/shopping.ts';
-  import type { Text } from '../../lib/types.ts';
+  import type { Text, Unit } from '../../lib/types.ts';
 
   const article = document.querySelector('article')!;
   const all = (selector: string) => article.querySelectorAll<HTMLElement>(selector);
+  const units = JSON.parse(article.dataset.units!) as Record<string, Unit>;
 
   /** Rewrites every amount for `factor` times the recipe. */
   function scale(factor: number) {
@@ -313,6 +314,9 @@ const listed = (other: Recipe) =>
       const { min, max, unit, n } = el.dataset;
       const range = { min: Number(min) * factor, max: Number(max) * factor };
       el.textContent = formatAmount(range, unit!, n as keyof Text);
+      // The unit word changes with the number: 1 łyżka, 2 łyżki, 5 łyżek.
+      const word = el.parentElement!.querySelector('[data-word]');
+      if (word) word.textContent = unitWord(units[unit!], el.textContent, n as keyof Text);
     }
     for (const el of all('[data-kcal]')) {
       el.textContent = String(Math.round(Number(el.dataset.kcal) * factor));
@@ -343,6 +347,14 @@ const listed = (other: Recipe) =>
     article.querySelector<HTMLElement>('#added')!.hidden = true;
     for (const button of all('[data-companion]')) button.setAttribute('aria-pressed', 'false');
   }
+
+  // The screen stays on while a recipe is shown. The phone drops the lock when the
+  // app is left, so it is asked for again on return. Refusal (low battery) is fine.
+  const stayAwake = () => {
+    if (document.visibilityState === 'visible') navigator.wakeLock?.request('screen').catch(() => {});
+  };
+  document.addEventListener('visibilitychange', stayAwake);
+  stayAwake();
 
   article.addEventListener('click', (event) => {
     const button = (event.target as Element).closest('button');

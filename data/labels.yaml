@@ -40,22 +40,23 @@ equipment:
   jars:       { pl: słoiki, en: jars }
 
 units:        # ml is used for volumes; the notebook uses 1 cup = 240 ml (8 cups = 1920 ml)
+  # few (2–4), many (5+) and part (fractions) are the other Polish forms; en_many is the English plural
   g:     { pl: g, en: g }
   kg:    { pl: kg, en: kg }
   ml:    { pl: ml, en: ml }
-  tsp:   { pl: łyżeczka, en: tsp, ml: 5 }
-  tbsp:  { pl: łyżka, en: tbsp, ml: 15 }
-  cup:   { pl: szkl., en: cup, ml: 240 }
+  tsp:   { pl: łyżeczka, en: tsp, ml: 5, few: łyżeczki, many: łyżeczek, part: łyżeczki }
+  tbsp:  { pl: łyżka, en: tbsp, ml: 15, few: łyżki, many: łyżek, part: łyżki }
+  cup:   { pl: szkl., en: cup, ml: 240, en_many: cups }
   pcs:   { pl: szt., en: pcs }
   large: { pl: szt. (duże), en: pcs (large) }
-  clove: { pl: ząbek, en: clove }
-  head:  { pl: główka, en: head }
-  pinch: { pl: szczypta, en: pinch }
-  pack:  { pl: opak., en: pack }
-  can:   { pl: puszka, en: can }
-  jar:   { pl: słoiczek, en: small jar }
-  block: { pl: kostka, en: block }
-  bunch: { pl: pęczek, en: bunch }
+  clove: { pl: ząbek, en: clove, few: ząbki, many: ząbków, part: ząbka, en_many: cloves }
+  head:  { pl: główka, en: head, few: główki, many: główek, part: główki, en_many: heads }
+  pinch: { pl: szczypta, en: pinch, few: szczypty, many: szczypt, part: szczypty, en_many: pinches }
+  pack:  { pl: opak., en: pack, en_many: packs }
+  can:   { pl: puszka, en: can, few: puszki, many: puszek, part: puszki, en_many: cans }
+  jar:   { pl: słoiczek, en: small jar, few: słoiczki, many: słoiczków, part: słoiczka, en_many: small jars }
+  block: { pl: kostka, en: block, few: kostki, many: kostek, part: kostki, en_many: blocks }
+  bunch: { pl: pęczek, en: bunch, few: pęczki, many: pęczków, part: pęczka, en_many: bunches }
 
 aisles:
   vegetables: { pl: warzywa, en: vegetables }

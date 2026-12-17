@@ -68,13 +68,16 @@ export interface CatalogEntry {
   added?: number;
 }
 
+/** The words of a unit: `pl` and `en` follow 1, the rest are its other forms. */
+export type Unit = Text & { ml?: number; few?: string; many?: string; part?: string; en_many?: string };
+
 export interface Labels {
   categories: Record<string, Text>;
   tags: Record<string, Text>;
   colors: Record<string, Text & { color: string }>;
   phases: Record<string, Text & { color: string }>;
   equipment: Record<string, Text>;
-  units: Record<string, Text & { ml?: number }>;
+  units: Record<string, Unit>;
   aisles: Record<string, Text>;
   part_types: Record<string, Text>;
 }

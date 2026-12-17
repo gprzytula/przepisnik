@@ -30,6 +30,11 @@ const data = {
   <div id="shopping" data-shopping={JSON.stringify(data)}>
     <h1><T text={{ pl: 'Lista zakupów', en: 'Shopping list' }} /></h1>
 
+    <p id="cleared" class="note" role="status" hidden>
+      <T text={{ pl: 'Lista wyczyszczona.', en: 'List cleared.' }} />{' '}
+      <button type="button" id="undo"><T text={{ pl: 'Cofnij', en: 'Undo' }} /></button>
+    </p>
+
     <p id="empty" class="note" hidden>
       <T
         text={{
@@ -50,6 +55,7 @@ const data = {
 
 <script>
   import { formatAmount } from '../lib/amounts.ts';
+  import { unitWord } from '../lib/format.ts';
   import { loadShopping, saveShopping, shoppingList } from '../lib/shopping.ts';
   import type { Line, Source } from '../lib/shopping.ts';
   import type { CatalogEntry, Labels, Text } from '../lib/types.ts';
@@ -64,6 +70,8 @@ const data = {
   const one = (selector: string) => root.querySelector<HTMLElement>(selector)!;
 
   let saved = loadShopping();
+  // The list as it was before "clear", until something else happens.
+  let before: typeof saved | undefined;
 
   function element<K extends keyof HTMLElementTagNameMap>(
     tag: K,
@@ -103,7 +111,8 @@ const data = {
           'span',
           'amount',
           ...translated((lang) => {
-            const text = `${formatAmount(range, unit, lang)} ${data.units[unit][lang]}`;
+            const number = formatAmount(range, unit, lang);
+            const text = `${number} ${unitWord(data.units[unit], number, lang)}`;
             return more ? `${text} ${lang === 'pl' ? '+ więcej' : '+ more'}` : text;
           }),
         ),
@@ -165,7 +174,8 @@ const data = {
         : []),
     );
 
-    one('#empty').hidden = chosen.length > 0;
+    one('#cleared').hidden = !before;
+    one('#empty').hidden = chosen.length > 0 || !!before;
     one('#clear').hidden = chosen.length === 0;
   }
 
@@ -179,8 +189,10 @@ const data = {
   root.addEventListener('click', (event) => {
     const button = (event.target as Element).closest('button');
     if (!button) return;
+    if (button.id === 'undo') saved = before!;
+    before = button.id === 'clear' ? saved : undefined;
     if (button.id === 'clear') saved = { recipes: {}, ticks: [] };
-    else delete saved.recipes[button.dataset.remove!];
+    else if (button.dataset.remove) delete saved.recipes[button.dataset.remove];
     saveShopping(saved);
     render();
   });
@@ -188,6 +200,7 @@ const data = {
   // Also after "back", and when another tab changes the list.
   const reload = () => {
     saved = loadShopping();
+    before = undefined;
     render();
   };
   addEventListener('pageshow', reload);

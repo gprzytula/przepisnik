@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { formatMinutes, mealWord, recipeTime } from './format.ts';
+import { formatMinutes, mealWord, recipeTime, unitWord } from './format.ts';
 import type { Recipe } from './types.ts';
 
 const recipe = (extra: Partial<Recipe>): Recipe => ({
@@ -33,4 +33,13 @@ test('the word for meals follows the number', () => {
   );
   assert.equal(mealWord(0.5, 'en'), 'meal');
   assert.equal(mealWord(1.5, 'en'), 'meals');
+});
+
+test('unit words follow the number', () => {
+  const clove = { pl: 'ząbek', en: 'clove', few: 'ząbki', many: 'ząbków', part: 'ząbka', en_many: 'cloves' };
+  const pl = ['1', '2', '3–4', '5', '12', '22', '½', '1½', '1–2'].map((n) => unitWord(clove, n, 'pl'));
+  assert.deepEqual(pl, ['ząbek', 'ząbki', 'ząbki', 'ząbków', 'ząbków', 'ząbki', 'ząbka', 'ząbka', 'ząbki']);
+  const en = ['½', '1', '1½', '2'].map((n) => unitWord(clove, n, 'en'));
+  assert.deepEqual(en, ['clove', 'clove', 'cloves', 'cloves']);
+  assert.equal(unitWord({ pl: 'g', en: 'g' }, '200', 'pl'), 'g');
 });

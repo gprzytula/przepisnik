@@ -315,6 +315,43 @@ const times = [15, 30, 60, 120];
     update();
   });
 
+  // Filters and the place in the list are kept while the app is open, so "back" returns to them.
+  const KEPT = 'list';
+  const chosen = () =>
+    ['category', 'tag', 'without', 'have'].flatMap((key) =>
+      pressed(key).map((value) => `[data-${key}="${value}"]`),
+    );
+  addEventListener('pagehide', () => {
+    try {
+      sessionStorage.setItem(
+        KEPT,
+        JSON.stringify({
+          search: search.value,
+          time: time.value,
+          chosen: chosen(),
+          open: !one('#filters').hidden,
+          scroll: scrollY,
+        }),
+      );
+    } catch {}
+  });
+  function restore() {
+    try {
+      const kept = JSON.parse(sessionStorage.getItem(KEPT)!);
+      if (!kept) return 0;
+      search.value = kept.search;
+      time.value = kept.time;
+      // A filter whose last recipe is gone has no button any more.
+      for (const selector of kept.chosen) {
+        document.querySelector(selector)?.setAttribute('aria-pressed', 'true');
+      }
+      one('#filters').hidden = !kept.open;
+      one('#more').setAttribute('aria-expanded', String(kept.open));
+      return kept.scroll as number;
+    } catch {}
+    return 0;
+  }
+
   search.addEventListener('input', update);
   time.addEventListener('change', update);
   ingredientSearch.addEventListener('input', findIngredient);
@@ -341,5 +378,8 @@ const times = [15, 30, 60, 120];
     findIngredient();
     update();
   });
+  const scroll = restore();
+  findIngredient();
   update();
+  scrollTo(0, scroll);
 </script>

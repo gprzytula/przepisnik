@@ -1,4 +1,5 @@
 import { recipeIngredients, scaleQty, toGrams, unitGrams, type Range } from './amounts.ts';
+import { normalize } from './search.ts';
 import type { CatalogEntry, Ingredient, Recipe } from './types.ts';
 
 /*
@@ -9,8 +10,10 @@ import type { CatalogEntry, Ingredient, Recipe } from './types.ts';
 /** What the phone remembers. */
 export interface Saved {
   recipes: Record<string, number>;
-  /** Ids of ticked ingredients. */
+  /** Ids of ticked lines. */
   ticks: string[];
+  /** Items written on the list by hand, as typed. */
+  own?: string[];
 }
 
 /** What the shopping list needs to know about a recipe. */
@@ -27,6 +30,8 @@ export interface Line {
   more: boolean;
   /** Every recipe that uses it can do without. */
   optional: boolean;
+  /** As typed, when it was also written on the list by hand. */
+  own?: string;
 }
 
 export interface ShoppingList {
@@ -34,6 +39,8 @@ export interface ShoppingList {
   aisles: { aisle: string; lines: Line[] }[];
   /** Usually at home already. */
   home: Line[];
+  /** Written by hand and not in the catalog. */
+  other: { id: string; own: string }[];
 }
 
 export const sourceOf = (recipe: Recipe): Source => ({
@@ -80,10 +87,45 @@ function total(
   return { range, unit };
 }
 
+/** The ingredient a typed name means, in either language. */
+export function catalogId(
+  text: string,
+  catalog: Record<string, CatalogEntry>,
+): string | undefined {
+  const typed = normalize(text.trim());
+  return Object.keys(catalog).find(
+    (id) =>
+      !catalog[id].custom &&
+      Object.values(catalog[id].name).some((name) => normalize(name) === typed),
+  );
+}
+
+/** The id of the line a hand-written item is on; it is what gets ticked. */
+export const ownId = (text: string, catalog: Record<string, CatalogEntry>) =>
+  catalogId(text, catalog) ?? `own:${normalize(text.trim())}`;
+
+/** Writes an item on the list, or writes it again, and unticks it. */
+export function addOwn(saved: Saved, text: string, catalog: Record<string, CatalogEntry>): Saved {
+  const item = text.trim().replace(/\s+/g, ' ');
+  if (!item) return saved;
+  const id = ownId(item, catalog);
+  return {
+    recipes: saved.recipes,
+    ticks: saved.ticks.filter((tick) => tick !== id),
+    own: [...(saved.own ?? []).filter((other) => ownId(other, catalog) !== id), item],
+  };
+}
+
+export const removeOwn = (saved: Saved, text: string): Saved => ({
+  ...saved,
+  own: (saved.own ?? []).filter((other) => other !== text),
+});
+
 export function shoppingList(
   chosen: { source: Source; amount: number }[],
   catalog: Record<string, CatalogEntry>,
   aisleOrder: string[],
+  own: string[] = [],
 ): ShoppingList {
   const found = new Map<string, Use[]>();
   for (const { source, amount } of chosen) {
@@ -95,28 +137,40 @@ export function shoppingList(
     }
   }
 
+  const written = new Map<string, string>();
+  const other: ShoppingList['other'] = [];
+  for (const text of own) {
+    const id = catalogId(text, catalog);
+    if (id) written.set(id, text);
+    else other.push({ id: ownId(text, catalog), own: text });
+  }
+
   // The order of the catalog keeps related things together.
   const lines: Line[] = Object.keys(catalog)
-    .filter((id) => found.has(id))
+    .filter((id) => found.has(id) || written.has(id))
     .map((id) => {
-      const items = found.get(id)!;
+      const items = found.get(id) ?? [];
       const amounts = items.flatMap(({ range, unit }) => (range && unit ? [{ range, unit }] : []));
       return {
         id,
         amount: total(amounts, catalog[id]),
-        more: amounts.length > 0 && amounts.length < items.length,
-        optional: items.every((item) => item.optional),
+        more: amounts.length > 0 && (amounts.length < items.length || written.has(id)),
+        optional: !written.has(id) && items.every((item) => item.optional),
+        ...(written.has(id) && { own: written.get(id) }),
       };
     });
+  // What was written by hand is to be bought, even if it is usually at home.
+  const atHome = ({ id, own }: Line) => Boolean(catalog[id].staple) && own === undefined;
 
   return {
     aisles: aisleOrder
       .map((aisle) => ({
         aisle,
-        lines: lines.filter(({ id }) => !catalog[id].staple && catalog[id].aisle === aisle),
+        lines: lines.filter((line) => !atHome(line) && catalog[line.id].aisle === aisle),
       }))
       .filter((group) => group.lines.length > 0),
-    home: lines.filter(({ id }) => catalog[id].staple),
+    home: lines.filter(atHome),
+    other,
   };
 }
 
@@ -125,9 +179,9 @@ const KEY = 'shopping';
 export function loadShopping(): Saved {
   try {
     const saved = JSON.parse(localStorage.getItem(KEY) ?? '') as Partial<Saved>;
-    return { recipes: saved.recipes ?? {}, ticks: saved.ticks ?? [] };
+    return { recipes: saved.recipes ?? {}, ticks: saved.ticks ?? [], own: saved.own ?? [] };
   } catch {
-    return { recipes: {}, ticks: [] };
+    return { recipes: {}, ticks: [], own: [] };
   }
 }
 
@@ -146,7 +200,69 @@ export function saveShopping(saved: Saved): boolean {
  */
 export function addRecipe(saved: Saved, id: string, amount: number, ingredients: string[]): Saved {
   return {
+    ...saved,
     recipes: { ...saved.recipes, [id]: amount },
     ticks: saved.ticks.filter((tick) => !ingredients.includes(tick)),
   };
+}
+
+/*
+ * A list is sent to another phone inside the link, after "#", which browsers
+ * never send to the server.
+ */
+const SHARED = '#list=';
+
+export const shareHash = ({ recipes, ticks, own = [] }: Saved) =>
+  SHARED + encodeURIComponent(JSON.stringify({ recipes, ticks, own }));
+
+/** The list in a link, or undefined. Anyone can write a link, so all is checked. */
+export function readShared(hash: string): Saved | undefined {
+  if (!hash.startsWith(SHARED)) return undefined;
+  try {
+    const sent = JSON.parse(decodeURIComponent(hash.slice(SHARED.length))) as Partial<Saved>;
+    const strings = (list: unknown) =>
+      (Array.isArray(list) ? list : [])
+        .filter((item): item is string => typeof item === 'string')
+        .map((item) => item.trim().slice(0, 80))
+        .filter(Boolean)
+        .slice(0, 200);
+    const recipes = Object.entries(sent.recipes ?? {}).filter(
+      ([, amount]) => Number.isFinite(amount) && amount > 0 && amount <= 100,
+    );
+    const saved = {
+      recipes: Object.fromEntries(recipes),
+      ticks: strings(sent.ticks),
+      own: strings(sent.own),
+    };
+    return recipes.length || saved.own.length ? saved : undefined;
+  } catch {
+    return undefined;
+  }
+}
+
+/**
+ * Puts a received list together with ours. A tick of ours is dropped when the
+ * other list brings more of that thing.
+ */
+export function mergeShared(
+  mine: Saved,
+  sent: Saved,
+  ingredientsOf: (recipe: string) => string[],
+  catalog: Record<string, CatalogEntry>,
+): Saved {
+  let merged: Saved = { ...mine, recipes: { ...mine.recipes }, own: mine.own ?? [] };
+  const more = new Set<string>();
+  for (const [id, amount] of Object.entries(sent.recipes)) {
+    if (merged.recipes[id] === amount) continue;
+    merged.recipes[id] = amount;
+    for (const ingredient of ingredientsOf(id)) more.add(ingredient);
+  }
+  const had = new Set((mine.own ?? []).map((text) => ownId(text, catalog)));
+  for (const text of sent.own ?? []) {
+    if (had.has(ownId(text, catalog))) continue;
+    more.add(ownId(text, catalog));
+    merged = addOwn(merged, text, catalog);
+  }
+  const kept = mine.ticks.filter((tick) => !more.has(tick));
+  return { ...merged, ticks: [...new Set([...kept, ...sent.ticks])] };
 }

@@ -19,6 +19,16 @@ const data = {
   units: labels.units,
   aisles: labels.aisles,
 };
+
+// Suggestions for the items written by hand.
+const names = [
+  ...new Set(
+    Object.values(catalog)
+      .filter((entry) => !entry.custom)
+      .flatMap(({ name }) => [name.pl, name.en])
+      .filter((name): name is string => Boolean(name)),
+  ),
+].sort((a, b) => a.localeCompare(b, 'pl'));
 ---
 
 <Layout title={{ pl: 'Lista zakupów', en: 'Shopping list' }}>
@@ -30,6 +40,12 @@ const data = {
   <div id="shopping" data-shopping={JSON.stringify(data)}>
     <h1><T text={{ pl: 'Lista zakupów', en: 'Shopping list' }} /></h1>
 
+    <div id="received" class="panel" hidden>
+      <span><T text={{ pl: 'Dostaliście listę zakupów.', en: 'You were sent a shopping list.' }} /></span>
+      <button type="button" id="accept"><T text={{ pl: 'Dodaj do naszej', en: 'Add to ours' }} /></button>
+      <button type="button" id="refuse"><T text={{ pl: 'Pomiń', en: 'Ignore' }} /></button>
+    </div>
+
     <p id="cleared" class="note" role="status" hidden>
       <T text={{ pl: 'Lista wyczyszczona.', en: 'List cleared.' }} />{' '}
       <button type="button" id="undo"><T text={{ pl: 'Cofnij', en: 'Undo' }} /></button>
@@ -38,14 +54,39 @@ const data = {
     <p id="empty" class="note" hidden>
       <T
         text={{
-          pl: 'Lista jest pusta. Dodaj składniki ze strony przepisu.',
-          en: 'The list is empty. Add ingredients from a recipe page.',
+          pl: 'Lista jest pusta. Dodaj składniki ze strony przepisu albo dopisz coś poniżej.',
+          en: 'The list is empty. Add ingredients from a recipe page, or write something below.',
         }}
       />
     </p>
 
     <ul id="chosen" class="chosen"></ul>
+
+    <form id="own" class="own">
+      <label class="hidden" for="own-item"><T text={{ pl: 'Dopisz do listy', en: 'Add to the list' }} /></label>
+      <input
+        id="own-item"
+        list="known"
+        autocomplete="off"
+        enterkeyhint="done"
+        maxlength="80"
+        placeholder="Dopisz, np. mleko"
+        data-placeholder-pl="Dopisz, np. mleko"
+        data-placeholder-en="Add, e.g. milk"
+      />
+      <datalist id="known">{names.map((name) => <option value={name} />)}</datalist>
+      <button type="submit"><T text={{ pl: 'Dodaj', en: 'Add' }} /></button>
+    </form>
+
+    <p id="left" class="left" role="status" hidden></p>
     <div id="lines"></div>
+
+    <button type="button" id="share" hidden>
+      <T text={{ pl: 'Wyślij listę', en: 'Send the list' }} />
+    </button>
+    <p id="copied" class="note" role="status" hidden>
+      <T text={{ pl: '✓ Skopiowane. Wklej w wiadomości.', en: '✓ Copied. Paste it into a message.' }} />
+    </p>
 
     <button type="button" id="clear" hidden>
       <T text={{ pl: 'Wyczyść listę', en: 'Clear list' }} />
@@ -56,7 +97,16 @@ const data = {
 <script>
   import { formatAmount } from '../lib/amounts.ts';
   import { unitWord } from '../lib/format.ts';
-  import { loadShopping, saveShopping, shoppingList } from '../lib/shopping.ts';
+  import {
+    addOwn,
+    loadShopping,
+    mergeShared,
+    readShared,
+    removeOwn,
+    saveShopping,
+    shareHash,
+    shoppingList,
+  } from '../lib/shopping.ts';
   import type { Line, Source } from '../lib/shopping.ts';
   import type { CatalogEntry, Labels, Text } from '../lib/types.ts';
 
@@ -92,49 +142,100 @@ const data = {
       return span;
     });
   }
-  const words = (text: Text) => translated((lang) => text[lang] || text.pl || text.en!);
+  const pick = (text: Text, lang: keyof Text) => text[lang] || text.pl || text.en!;
+  const words = (text: Text) => translated((lang) => pick(text, lang));
 
-  function row({ id, amount, more, optional }: Line) {
+  /** What one row of the list shows. A row without `name` was only written by hand. */
+  interface Row {
+    id: string;
+    name?: Text;
+    own?: string;
+    amount?: (lang: keyof Text) => string;
+    optional?: boolean;
+  }
+
+  function ingredient({ id, amount, more, optional, own }: Line): Row {
+    const row: Row = { id, own, optional, name: data.catalog[id].name };
+    if (amount) {
+      const { range, unit } = amount;
+      row.amount = (lang) => {
+        const number = formatAmount(range, unit, lang);
+        const text = `${number} ${unitWord(data.units[unit], number, lang)}`;
+        return more ? `${text} ${lang === 'pl' ? '+ więcej' : '+ more'}` : text;
+      };
+    }
+    return row;
+  }
+
+  /** A button showing "×", with words for a screen reader. */
+  function removeButton(key: 'remove' | 'item', value: string, name: Text) {
+    const cross = element('span', '', '×');
+    cross.setAttribute('aria-hidden', 'true');
+    const spoken = element(
+      'span',
+      'hidden',
+      ...translated((lang) => `${lang === 'pl' ? 'usuń' : 'remove'} ${pick(name, lang)}`),
+    );
+    const button = element('button', '', cross, spoken);
+    button.type = 'button';
+    button.dataset[key] = value;
+    return button;
+  }
+
+  function row({ id, name, own, amount, optional }: Row) {
     const box = element('input', '');
     box.type = 'checkbox';
     box.value = id;
     box.checked = saved.ticks.includes(id);
 
-    const name = element('span', 'name', ...words(data.catalog[id].name));
-    if (optional) name.append(' – ', ...words({ pl: 'opcjonalnie', en: 'optional' }));
+    const text = element('span', 'name', ...(name ? words(name) : [own!]));
+    if (optional) text.append(' – ', ...words({ pl: 'opcjonalnie', en: 'optional' }));
 
-    const label = element('label', '', box, name);
-    if (amount) {
-      const { range, unit } = amount;
-      label.append(
-        element(
-          'span',
-          'amount',
-          ...translated((lang) => {
-            const number = formatAmount(range, unit, lang);
-            const text = `${number} ${unitWord(data.units[unit], number, lang)}`;
-            return more ? `${text} ${lang === 'pl' ? '+ więcej' : '+ more'}` : text;
-          }),
-        ),
-      );
-    }
-    return element('li', '', label);
+    const label = element('label', '', box, text);
+    if (amount) label.append(element('span', 'amount', ...translated(amount)));
+    const item = element('li', '', label);
+    if (own !== undefined) item.append(removeButton('item', own, name ?? { pl: own }));
+    return item;
   }
 
-  function section(title: Text, lines: Line[]) {
+  function section(title: Text, rows: Row[]) {
     return element(
       'section',
       '',
       element('h2', '', ...words(title)),
-      element('ul', 'ingredients checklist', ...lines.map(row)),
+      element('ul', 'ingredients checklist', ...rows.map(row)),
     );
   }
 
-  function render() {
+  /** The chosen recipes, the sections with what is still needed, and what is ticked. */
+  function sorted() {
     // A recipe that no longer exists is simply left out.
     const chosen = data.recipes
       .filter((recipe) => Object.hasOwn(saved.recipes, recipe.id))
       .map((recipe) => ({ recipe, source: recipe, amount: saved.recipes[recipe.id] }));
+
+    const list = shoppingList(chosen, data.catalog, Object.keys(data.aisles), saved.own);
+    const all: { title: Text; rows: Row[] }[] = [
+      ...list.aisles.map(({ aisle, lines }) => ({
+        title: data.aisles[aisle],
+        rows: lines.map(ingredient),
+      })),
+      { title: { pl: 'Dopisane', en: 'Added by us' }, rows: list.other },
+      { title: { pl: 'Sprawdź w domu', en: 'Check at home' }, rows: list.home.map(ingredient) },
+    ];
+    const ticked = ({ id }: Row) => saved.ticks.includes(id);
+
+    return {
+      chosen,
+      sections: all
+        .map(({ title, rows }) => ({ title, rows: rows.filter((r) => !ticked(r)) }))
+        .filter(({ rows }) => rows.length > 0),
+      done: all.flatMap(({ rows }) => rows.filter(ticked)),
+    };
+  }
+
+  function render() {
+    const { chosen, sections, done } = sorted();
 
     one('#chosen').replaceChildren(
       ...chosen.map(({ recipe, amount }) => {
@@ -150,51 +251,126 @@ const data = {
               : `×${number(lang)}`,
           ),
         );
-        const cross = element('span', '', '×');
-        cross.setAttribute('aria-hidden', 'true');
-        const spoken = element(
-          'span',
-          'hidden',
-          ...translated(
-            (lang) => `${lang === 'pl' ? 'usuń' : 'remove'} ${recipe.title[lang] ?? recipe.title.pl}`,
-          ),
-        );
-        const remove = element('button', '', cross, spoken);
-        remove.type = 'button';
-        remove.dataset.remove = recipe.id;
+        const remove = removeButton('remove', recipe.id, recipe.title);
         return element('li', '', element('div', '', link, size), remove);
       }),
     );
 
-    const list = shoppingList(chosen, data.catalog, Object.keys(data.aisles));
     one('#lines').replaceChildren(
-      ...list.aisles.map(({ aisle, lines }) => section(data.aisles[aisle], lines)),
-      ...(list.home.length
-        ? [section({ pl: 'Sprawdź w domu', en: 'Check at home' }, list.home)]
-        : []),
+      ...sections.map(({ title, rows }) => section(title, rows)),
+      ...(done.length ? [section({ pl: 'W koszyku', en: 'In the basket' }, done)] : []),
     );
 
+    const left = sections.reduce((sum, { rows }) => sum + rows.length, 0);
+    const total = left + done.length;
+    one('#left').replaceChildren(
+      ...translated((lang) => {
+        if (left === 0) return lang === 'pl' ? 'Wszystko w koszyku! 🎉' : 'All in the basket! 🎉';
+        return lang === 'pl' ? `Zostało: ${left}` : `${left} left`;
+      }),
+    );
+    one('#left').hidden = total === 0;
+
+    const empty = chosen.length === 0 && total === 0;
     one('#cleared').hidden = !before;
-    one('#empty').hidden = chosen.length > 0 || !!before;
-    one('#clear').hidden = chosen.length === 0;
+    one('#empty').hidden = !empty || !!before;
+    one('#clear').hidden = empty;
+    one('#share').hidden = empty;
+    one('#received').hidden = !readShared(location.hash);
+  }
+
+  /** The list as words, for reading in the message, and the link that opens it. */
+  function message() {
+    const lang = document.documentElement.dataset.lang as keyof Text;
+    const lines = sorted().sections.flatMap(({ title, rows }) => [
+      '',
+      `${pick(title, lang).replace(/^./, (first) => first.toUpperCase())}:`,
+      ...rows.map(({ name, own, amount }) => {
+        const item = name ? pick(name, lang) : own!;
+        return amount ? `- ${item}: ${amount(lang)}` : `- ${item}`;
+      }),
+    ]);
+    const title = lang === 'pl' ? 'Lista zakupów' : 'Shopping list';
+    const open = lang === 'pl' ? 'Otwórz w Przepiśniku:' : 'Open in Przepisnik:';
+    const link = new URL(shareHash(saved), location.href).href;
+    return [title, ...lines, '', open, link].join('\n');
+  }
+
+  async function share() {
+    const text = message();
+    try {
+      if (navigator.share) await navigator.share({ text });
+      else {
+        await navigator.clipboard.writeText(text);
+        one('#copied').hidden = false;
+      }
+    } catch {
+      // Closing the share sheet is not an error.
+    }
+  }
+
+  function change(next: typeof saved) {
+    saved = next;
+    saveShopping(saved);
+    one('#copied').hidden = true;
+    render();
   }
 
   root.addEventListener('change', (event) => {
     const box = event.target as HTMLInputElement;
-    saved.ticks = saved.ticks.filter((id) => id !== box.value);
-    if (box.checked) saved.ticks.push(box.value);
-    saveShopping(saved);
+    if (box.type !== 'checkbox') return;
+    before = undefined;
+    const ticks = saved.ticks.filter((id) => id !== box.value);
+    change({ ...saved, ticks: box.checked ? [...ticks, box.value] : ticks });
+    // The row has moved; keep the keyboard on it.
+    root
+      .querySelector<HTMLElement>(`input[value="${CSS.escape(box.value)}"]`)
+      ?.focus({ preventScroll: true });
   });
+
+  one('#own').addEventListener('submit', (event) => {
+    event.preventDefault();
+    const input = root.querySelector<HTMLInputElement>('#own-item')!;
+    if (!input.value.trim()) return;
+    before = undefined;
+    const next = addOwn(saved, input.value, data.catalog);
+    input.value = '';
+    change(next);
+    input.focus();
+  });
+
+  /** Takes the list out of the address, once it has been answered. */
+  const forgetLink = () => history.replaceState(history.state, '', location.pathname);
 
   root.addEventListener('click', (event) => {
     const button = (event.target as Element).closest('button');
-    if (!button) return;
-    if (button.id === 'undo') saved = before!;
-    before = button.id === 'clear' ? saved : undefined;
-    if (button.id === 'clear') saved = { recipes: {}, ticks: [] };
-    else if (button.dataset.remove) delete saved.recipes[button.dataset.remove];
-    saveShopping(saved);
-    render();
+    if (!button || button.type === 'submit') return;
+    if (button.id === 'share') {
+      share();
+      return;
+    }
+    const { remove, item } = button.dataset;
+    const previous = before;
+    before = undefined;
+
+    if (button.id === 'undo') change(previous!);
+    else if (button.id === 'clear') {
+      before = saved;
+      change({ recipes: {}, ticks: [], own: [] });
+    } else if (button.id === 'accept') {
+      const sent = readShared(location.hash)!;
+      const ingredientsOf = (id: string) =>
+        data.recipes.find((recipe) => recipe.id === id)?.ingredients.map((i) => i.id) ?? [];
+      forgetLink();
+      change(mergeShared(saved, sent, ingredientsOf, data.catalog));
+    } else if (button.id === 'refuse') {
+      forgetLink();
+      render();
+    } else if (item !== undefined) change(removeOwn(saved, item));
+    else if (remove) {
+      const { [remove]: _, ...recipes } = saved.recipes;
+      change({ ...saved, recipes });
+    }
   });
 
   // Also after "back", and when another tab changes the list.
@@ -205,5 +381,7 @@ const data = {
   };
   addEventListener('pageshow', reload);
   addEventListener('storage', reload);
+  // A link opened while the list is already shown.
+  addEventListener('hashchange', render);
   render();
 </script>

@@ -1,7 +1,17 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { loadData } from './data.ts';
-import { addRecipe, companionAmount, shoppingList, sourceOf, type Source } from './shopping.ts';
+import {
+  addOwn,
+  addRecipe,
+  companionAmount,
+  mergeShared,
+  readShared,
+  shareHash,
+  shoppingList,
+  sourceOf,
+  type Source,
+} from './shopping.ts';
 
 const { recipes, catalog, labels } = loadData();
 const aisles = Object.keys(labels.aisles);
@@ -71,4 +81,34 @@ test('a companion recipe gets the same servings', () => {
 test('adding a recipe again replaces it and unticks its ingredients', () => {
   const saved = { recipes: { a: 2 }, ticks: ['egg', 'oil'] };
   assert.deepEqual(addRecipe(saved, 'a', 4, ['egg']), { recipes: { a: 4 }, ticks: ['oil'] });
+});
+
+test('hand-written items join their ingredient, or are listed apart', () => {
+  const own = [catalog.egg.name.pl!, 'papier toaletowy', catalog['soy-sauce'].name.en!];
+  const egg = { source: { ingredients: [{ id: 'egg', qty: 2, unit: 'pcs' }] }, amount: 1 };
+  const result = shoppingList([egg], catalog, aisles, own);
+  assert.deepEqual(line(result, 'egg').amount?.range, { min: 2, max: 2 });
+  assert.equal(line(result, 'egg').more, true);
+  assert.equal(result.home.length, 0, 'a staple written by hand is bought');
+  assert.deepEqual(result.other.map((item) => item.own), ['papier toaletowy']);
+});
+
+test('writing an item again keeps one and unticks it', () => {
+  const saved = { recipes: {}, ticks: ['own:mydlo'], own: ['mydło'] };
+  assert.deepEqual(addOwn(saved, ' Mydło ', catalog), { recipes: {}, ticks: [], own: ['Mydło'] });
+});
+
+test('a list survives the trip through a link, and bad links are ignored', () => {
+  const saved = { recipes: { a: 2 }, ticks: ['egg'], own: ['żel #1 & 100%'] };
+  assert.deepEqual(readShared(shareHash(saved)), saved);
+  for (const hash of ['', '#list=', '#list=%', '#list=null', '#list={"recipes":{"a":-1}}']) {
+    assert.equal(readShared(hash), undefined, hash);
+  }
+});
+
+test('a received list adds to ours and unticks what is needed again', () => {
+  const mine = { recipes: { a: 2 }, ticks: ['egg', 'oil'], own: [] };
+  const sent = { recipes: { a: 2, b: 2 }, ticks: ['salt'], own: ['mydło'] };
+  const merged = mergeShared(mine, sent, () => ['egg'], catalog);
+  assert.deepEqual(merged, { recipes: { a: 2, b: 2 }, ticks: ['oil', 'salt'], own: ['mydło'] });
 });

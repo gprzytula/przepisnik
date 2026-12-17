@@ -127,7 +127,10 @@ The **kcal** button shows and hides all calorie information: numbers on cards an
 - Items marked `staple` go into a separate "check at home" group. Items with `shop: false` are left out.
 - Items without an amount are listed by name only. Optional ingredients are marked as optional.
 - Adding a recipe also offers its `goes_with` recipes, scaled to the same servings.
-- Items can be ticked. There is a "clear list" button.
+- Anything can be written on the list by hand, with suggestions from the catalog. A catalog name (either language) joins its ingredient's line and shop section, also when it is a staple; other text goes under "Added by us". Such items have their own remove button.
+- Ticked items move to "In the basket" at the end, and a count shows how many are left.
+- "Send the list" shares it through the phone as text with a link (or copies it). The list is in the link after `#`, so it never reaches the server. Opening it asks before adding it to the list on that phone; a tick there is removed if the received list needs more of that item. The two lists do not stay in step afterwards.
+- There is a "clear list" button.
 - Clearing can be undone until something else is changed or the page is left.
 
 **4. Add a recipe** (`/add/`), for family and friends
@@ -163,7 +166,7 @@ Expected results with the current data, to use as tests:
 
 **Missing information** is shown on the recipe under "To fill in", and marked on its card: no time, no servings for a main dish, an ingredient amount that calories need, and every `review` question.
 
-**Saved on the phone** (local storage): language, the kcal button, light or dark, shopping list, ticks, last surprise. Nothing is sent anywhere. The first language follows the phone, with Polish as the fallback.
+**Saved on the phone** (local storage): language, the kcal button, light or dark, shopping list, ticks, last surprise. Nothing is sent anywhere unless the list or a new recipe is shared by hand. The first language follows the phone, with Polish as the fallback.
 
 ## Look
 

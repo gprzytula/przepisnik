@@ -6,6 +6,7 @@ Live: https://gprzytula.github.io/przepisnik/
 
 - What the app does and the recipe format: [DESIGN.md](DESIGN.md). Keep it up to date when behaviour changes.
 - Adding recipes through GitHub issues: [CONTRIBUTING.md](CONTRIBUTING.md).
+- `README.md` and `docs/` introduce the app to visitors. Do not read them unless you are changing them.
 
 ## Commands
 

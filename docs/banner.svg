@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 280" role="img" aria-label="Przepisnik, a cozy little recipe café">
+  <rect width="800" height="280" rx="32" fill="#F6E9DC"/>
+  <rect x="14" y="14" width="772" height="252" rx="24" fill="#FFF9F3" stroke="#B98F72" stroke-width="2" stroke-dasharray="6 8"/>
+  <g stroke="#5A4138" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <path d="M108 80q-12-14 0-28t0-24M146 80q-12-14 0-28t0-24M184 80q-12-14 0-28t0-24" stroke="#C9A58C"/>
+    <ellipse cx="146" cy="226" rx="104" ry="16" fill="#FFCFD2"/>
+    <path d="M214 122h14a32 32 0 0 1 0 64h-20"/>
+    <path d="M76 100h140v66c0 36-28 56-70 56s-70-20-70-56z" fill="#FFE3CC"/>
+    <ellipse cx="146" cy="100" rx="70" ry="13" fill="#B98F72"/>
+    <path d="M146 107c-22-8-20-18-9-17 5 0 9 3 9 6 0-3 4-6 9-6 11-1 13 9-9 17z" fill="#FFF9F3" stroke="none"/>
+    <path d="M119 154h.1M173 154h.1" stroke-width="11"/>
+    <path d="M135 164q11 11 22 0"/>
+  </g>
+  <ellipse cx="103" cy="170" rx="11" ry="7" fill="#FFAFB6"/>
+  <ellipse cx="189" cy="170" rx="11" ry="7" fill="#FFAFB6"/>
+  <g font-family="'Nunito','Quicksand','Segoe UI',system-ui,sans-serif" text-anchor="middle" fill="#5A4138">
+    <text x="520" y="84" font-size="22" letter-spacing="6" fill="#A2755A">♡ 오늘의 메뉴 ♡</text>
+    <text x="520" y="160" font-size="76" font-weight="800">Przepis<tspan fill="#C23F6E">nik</tspan></text>
+    <text x="520" y="204" font-size="24">a cozy little recipe café</text>
+    <text x="520" y="236" font-size="17" fill="#A2755A">family recipes · works offline · PL / EN</text>
+  </g>
+</svg>

@@ -281,6 +281,15 @@ const listed = (other: Recipe) =>
     }
 
     {
+      recipe.notes && (
+        <section>
+          <h2><T text={{ pl: 'Uwagi', en: 'Notes' }} /></h2>
+          <p class="notes"><T text={recipe.notes} /></p>
+        </section>
+      )
+    }
+
+    {
       goesWith.length > 0 && (
         <section>
           <h2><T text={{ pl: 'Pasuje do', en: 'Goes with' }} /></h2>

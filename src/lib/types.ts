@@ -51,6 +51,8 @@ export interface Recipe {
   equipment?: string[];
   parts: Part[];
   steps?: Step[];
+  /** The cook's own remarks, shown under the method. */
+  notes?: Text;
   review?: Text[];
 }
 

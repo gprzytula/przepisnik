@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { loadData } from './data.ts';
 import { ingredientLine, recipeFromIssue } from './issue.ts';
-import { ingredientParts, ingredientText, stepParts, stepText, tidyQty } from './lines.ts';
+import { groupParts, groupText, ingredientParts, ingredientText, stepParts, stepText, tidyQty } from './lines.ts';
 
 const { catalog, labels } = loadData();
 
@@ -49,4 +49,37 @@ test('a chosen phase is used instead of a guess', () => {
     { phase: 'rest', text: { pl: 'Czekać.' } },
     { phase: 'prep', text: { pl: '[??] Pokroić.' } },
   ]);
+});
+
+test('notes, "optional" and groups survive a round trip', () => {
+  const line = ingredientText('skyr', '300', 'g', { note: 'gęsty', noteEn: 'thick', optional: true });
+  assert.equal(line, 'skyr 300 g (gęsty | thick) (opcjonalnie)');
+  assert.deepEqual(ingredientParts(line, ['g']), { name: 'skyr', qty: '300', unit: 'g', note: 'gęsty', noteEn: 'thick', optional: true });
+  assert.deepEqual(ingredientLine(line, catalog), {
+    id: 'skyr', qty: 300, unit: 'g', note: { pl: 'gęsty', en: 'thick' }, optional: true,
+  });
+  // Brackets that belong to a catalog name are not a note.
+  assert.deepEqual(ingredientLine('curd cheese (twaróg) 200 g', catalog), { id: 'cottage-cheese', qty: 200, unit: 'g' });
+  assert.deepEqual(groupParts(groupText('Sos', 'Sauce')), { pl: 'Sos', en: 'Sauce' });
+  assert.equal(groupParts('sól'), undefined);
+});
+
+test('English texts, groups and notes reach the recipe', () => {
+  const body = [
+    '### Nazwa / Name', 'Zupa', '### Nazwa po angielsku / Name in English', 'Soup', '### Kategoria / Category', 'main',
+    '### Składniki / Ingredients', 'sól', 'Sos | Sauce:', 'skyr 300 g', 'Pusta:',
+    '### Przygotowanie / Steps', stepText('gotowanie', 'Gotować.', 'Boil.'), 'Podać. || Serve.',
+    '### Uwagi / Notes', 'Dobre na zimno.', '### Uwagi po angielsku / Notes in English', 'Good cold.',
+  ].join('\n');
+  const recipe = recipeFromIssue(body, 1, catalog, labels.categories, new Set(), labels.phases);
+  assert.deepEqual(recipe.title, { pl: 'Zupa', en: 'Soup' });
+  assert.deepEqual(recipe.parts, [
+    { ingredients: [{ id: 'salt' }] },
+    { name: { pl: 'Sos', en: 'Sauce' }, ingredients: [{ id: 'skyr', qty: 300, unit: 'g' }] },
+  ]);
+  assert.deepEqual(recipe.steps, [
+    { phase: 'cook', text: { pl: 'Gotować.', en: 'Boil.' } },
+    { phase: 'serve', text: { pl: 'Podać.', en: 'Serve.' } },
+  ]);
+  assert.deepEqual(recipe.notes, { pl: 'Dobre na zimno.', en: 'Good cold.' });
 });

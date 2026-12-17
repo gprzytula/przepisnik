@@ -855,6 +855,43 @@ article h1 {
 
 .rows button {
   flex: none;
+  min-width: 44px;
+  padding: 4px 8px;
+}
+
+.rows li.group {
+  border-color: var(--ink);
+  border-style: dashed;
+  font-weight: 700;
+}
+
+/* The English text, notes: smaller, on a line of their own. */
+.rows .other {
+  width: 100%;
+  font-size: 0.85em;
+  font-style: italic;
+  opacity: 0.8;
+}
+
+.rows .other:empty {
+  display: none;
+}
+
+/* Fields most recipes do not need stay folded. */
+.more summary {
+  min-height: 48px;
+  padding: 10px 0;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.more[open] {
+  display: grid;
+  gap: 8px;
+}
+
+.notes {
+  white-space: pre-line;
 }
 
 #new-item {

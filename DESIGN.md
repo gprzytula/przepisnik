@@ -48,6 +48,7 @@ Required: `title`, `category`, `parts`. Everything else is optional.
 | `equipment` | For recipes without steps. Otherwise collected from the steps. |
 | `parts` | Ingredient groups, see below |
 | `steps` | Each has `text` and `phase`, and optionally `equipment` and `minutes` |
+| `notes` | `{ pl, en }`: the cook's own remarks, shown under the method. |
 | `review` | Open questions, `{ pl, en }` each. Printed during the build and shown in the app under "To fill in". |
 
 **Ingredient:** `{ id, qty, unit, optional, note }`. `qty` is a number, a fraction (`3/4`) or a range (`3-4`). Without `qty` it means "to taste". One cup is 240 ml, as in the notebook.
@@ -132,8 +133,10 @@ The **kcal** button shows and hides all calorie information: numbers on cards an
 **4. Add a recipe** (`/add/`), for family and friends
 
 - Ingredients are added one at a time: name (suggested from the catalog), amount (typed, or tapped: ¼ ⅓ ½ ¾ 1 2 3) and unit (teaspoon, tablespoon and pieces have a button each, the rest are in a drop-down; the last one stays chosen for the next ingredient). Steps too: phase, then text. Lines can be edited and removed, and steps moved up.
+- Optional fields are folded away so the form stays short: English name, steps and notes, an ingredient's note and "optional", and ingredient groups. A group holds the ingredients below it in the list; lines can be moved up.
 - A name the catalog does not have can be described: its name in the other language, shop section and, if known, kcal per 100 g. The issue then adds it to `data/ingredients.yaml` (marked `added: <issue>`). Such an entry has no weights, so amounts in spoons or pieces are shown and listed but give no calories until the owner adds `grams`. A name already in the catalog is never changed this way.
-- Each is kept and sent as one line of text: `mąka pszenna 3/4 szkl.`, `[smażenie] Smażyć z obu stron.` The GitHub page shows the same lines.
+- Each is kept and sent as one line of text: `mąka pszenna 3/4 szkl.`, `skyr 300 g (gęsty | thick) (opcjonalnie)`, `Sos | Sauce:` (a group), `[smażenie] Smażyć z obu stron. || Fry both sides.` The GitHub page shows the same lines.
+- A recipe too long for the address of the GitHub page can only be sent as a message.
 - Without a photo, an icon can be picked, and one of the pastel colours for it; the pictures show the colour at once.
 - "Add through GitHub" opens the filled-in issue form; a photo is attached there. Without an account, the form sends the recipe (and photo) through the phone's share sheet.
 - `.github/workflows/add-recipe.yml` turns an issue from an account in `.github/recipe-authors.txt` into a recipe, tests and builds it, commits it and publishes. No review. Accounts are listed by numeric ID. The job that installs and builds can only read; a second job commits, and accepts only recipe, catalog and photo files. Editing the issue rewrites the recipe. For other accounts no runner starts (GitHub lists the run as skipped).

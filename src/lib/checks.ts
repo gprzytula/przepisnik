@@ -113,6 +113,7 @@ export function checkRecipes({ recipes, catalog, labels, icons, photos = new Map
       error('image', `no photo "photos/${recipe.image}"`);
     }
     list('review', recipe.review).forEach((note, i) => text(`review[${i}]`, note));
+    if (recipe.notes !== undefined) text('notes', recipe.notes);
     if (recipe.makes !== undefined) text('makes', recipe.makes, ['qty']);
     list('goes_with', recipe.goes_with).forEach((id, i) => {
       if (!recipeIds.has(id as string)) error(`goes_with[${i}]`, `unknown recipe "${id}"`);

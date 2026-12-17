@@ -15,6 +15,10 @@ body:
     validations:
       required: true
   - type: input
+    id: name_en
+    attributes:
+      label: Nazwa po angielsku / Name in English
+  - type: input
     id: category
     attributes:
       label: Kategoria / Category
@@ -25,7 +29,9 @@ body:
     id: ingredients
     attributes:
       label: Składniki / Ingredients
-      description: Po jednym w linii, z ilością. One per line, with the amount.
+      description: |
+        Po jednym w linii, z ilością. One per line, with the amount.
+        Grupa / group: "Sos | Sauce:". Uwaga / note: "skyr 300 g (gęsty | thick)". "(opcjonalnie)" = optional.
       placeholder: |
         mąka pszenna 3/4 szklanki
         jajko 1 szt.
@@ -42,6 +48,8 @@ body:
     id: steps
     attributes:
       label: Przygotowanie / Steps
+      description: |
+        Po jednym w linii. One per line. Po angielsku po "||" / English after "||".
   - type: input
     id: servings
     attributes:
@@ -75,3 +83,8 @@ body:
     id: notes
     attributes:
       label: Uwagi / Notes
+      description: Widoczne w przepisie. Shown with the recipe.
+  - type: textarea
+    id: notes_en
+    attributes:
+      label: Uwagi po angielsku / Notes in English

@@ -1,13 +1,14 @@
 // Turns the text of a "recipe" GitHub issue into recipe data. The text is typed by
 // a person and is only ever read as data.
-import { QTY, stepParts, tidyQty } from './lines.ts';
+import { groupParts, lineExtras, QTY, stepParts, tidyQty } from './lines.ts';
 import { normalize, slug } from './search.ts';
-import type { CatalogEntry, Ingredient, Recipe, Text } from './types.ts';
+import type { CatalogEntry, Ingredient, Part, Recipe, Text } from './types.ts';
 
 export { slug };
 
 const HEADINGS = {
   name: 'Nazwa / Name',
+  name_en: 'Nazwa po angielsku / Name in English',
   category: 'Kategoria / Category',
   ingredients: 'Składniki / Ingredients',
   steps: 'Przygotowanie / Steps',
@@ -18,8 +19,8 @@ const HEADINGS = {
   color: 'Kolor ikonki / Icon colour',
   photo: 'Zdjęcie / Photo',
   new_ingredients: 'Nowe składniki / New ingredients',
-  // Read so that it does not run into the answer before it.
   notes: 'Uwagi / Notes',
+  notes_en: 'Uwagi po angielsku / Notes in English',
 };
 
 type Field = keyof typeof HEADINGS;
@@ -66,6 +67,17 @@ const UNITS: Record<string, string> = {
  */
 export function ingredientLine(line: string, catalog: Record<string, CatalogEntry>): Ingredient {
   const typed = line.replace(/^\s*[-*•]\s*/, '').trim().slice(0, 200);
+  const { optional, rest, bare, note, noteEn } = lineExtras(typed);
+  const extra = optional ? { optional } : {};
+  const whole = catalogLine(rest, catalog);
+  if (whole) return { ...whole, ...extra };
+  const noted = (note || noteEn) && catalogLine(bare, catalog);
+  if (noted) return { ...noted, note: { ...(note && { pl: note }), ...(noteEn && { en: noteEn }) }, ...extra };
+  return { text: { pl: typed } } as Ingredient;
+}
+
+/** The catalog ingredient a line without note means, if there is one. */
+function catalogLine(typed: string, catalog: Record<string, CatalogEntry>): Ingredient | undefined {
   const tidy = typed.replace(/(\d),(\d)/g, '$1.$2').replace(/\d*\s*[¼⅓½⅔¾]/g, (part) => ` ${tidyQty(part)}`).trim();
   const amount = new RegExp(`(?:^|\\s)(${QTY})\\s*(small jar|[^\\d\\s]+)?(?=\\s|$)`).exec(tidy);
   const unit = amount?.[2] ? UNITS[normalize(amount[2])] : undefined;
@@ -86,13 +98,12 @@ export function ingredientLine(line: string, catalog: Record<string, CatalogEntr
     id = find(tidy.slice(0, amount.index) + ' ' + amount[2] + tidy.slice(amount.index! + amount[0].length));
     if (id) used = 'pcs';
   }
-  const asTyped = { text: { pl: typed } } as Ingredient;
-  if (!id) return asTyped;
+  if (!id) return undefined;
   if (!amount) return { id };
 
   // An ingredient added in the form has no weights yet; its amount is still kept.
   const weighed = used === 'g' || used === 'kg' || catalog[id].grams[used] !== undefined || catalog[id].added !== undefined;
-  if (!weighed) return asTyped;
+  if (!weighed) return undefined;
   const qty = /^\d+(\.\d+)?$/.test(amount[1]) ? Number(amount[1]) : amount[1];
   return { id, qty, unit: used };
 }
@@ -115,7 +126,23 @@ function minutesOf(text: string): number | undefined {
   return total > 0 ? total : undefined;
 }
 
-const lines = (text = '') => text.split('\n').map((line) => line.trim()).filter(Boolean).slice(0, 60);
+const lines = (text = '') => text.split('\n').map((line) => line.trim()).filter(Boolean).slice(0, 80);
+
+/** Ingredient lines, split into parts at the lines that name a group. */
+function partsOf(typed: string[], catalog: Record<string, CatalogEntry>): Part[] {
+  const parts: { name?: Text; ingredients: Ingredient[] }[] = [{ ingredients: [] }];
+  for (const line of typed) {
+    const group = groupParts(line.replace(/^\s*(?:[-*•]|#+)\s*/, ''));
+    if (group) {
+      const pl = group.pl.slice(0, 80);
+      const en = group.en.slice(0, 80);
+      parts.push({ name: { ...(pl && { pl }), ...(en && { en }) }, ingredients: [] });
+    } else parts.at(-1)!.ingredients.push(ingredientLine(line, catalog));
+  }
+  return parts.filter((part) => part.ingredients.length > 0);
+}
+
+const oneLine = (text = '', length = 100) => text.replace(/\s+/g, ' ').trim().slice(0, length);
 
 /** The GitHub address of a picture attached to the issue, if there is one. */
 export const photoLink = (text = '') =>
@@ -131,9 +158,11 @@ export function recipeFromIssue(
   colors: Record<string, Text> = {},
 ): Omit<Recipe, 'id'> {
   const fields = issueFields(body);
-  const title = fields.name?.replace(/\s+/g, ' ').slice(0, 100);
+  const title = oneLine(fields.name);
+  const titleEn = oneLine(fields.name_en);
   if (!title) throw new Error('Brak nazwy. / The name is missing.');
-  const ingredients = lines(fields.ingredients).map((line) => ingredientLine(line, catalog));
+  const parts = partsOf(lines(fields.ingredients), catalog);
+  const ingredients = parts.flatMap((part) => part.ingredients!);
   if (ingredients.length === 0) throw new Error('Brak składników. / The ingredients are missing.');
 
   // The id or its name in either language: "przetwory", "preserve (przetwory)".
@@ -152,22 +181,27 @@ export function recipeFromIssue(
   const servings = Number(/\d+/.exec(fields.servings ?? '')?.[0] ?? 0);
   const minutes = minutesOf(fields.time ?? '');
   const steps = lines(fields.steps).map((line) => {
-    const text = line.replace(/^(\d+[.)]|[-*•])\s*/, '').slice(0, 500);
+    const typed = line.replace(/^(\d+[.)]|[-*•])\s*/, '');
     // "[smażenie] ..." names the phase; otherwise it is guessed from the words.
-    const chosen = stepParts(text);
+    const chosen = stepParts(typed);
+    const en = chosen.en?.slice(0, 500);
     const word = normalize(chosen.phase);
     const phase = Object.keys(phases).find((id) =>
       [id, phases[id].pl, phases[id].en].some((known) => known && normalize(known) === word),
     );
-    return phase && chosen.text
-      ? { phase, text: { pl: chosen.text } }
-      : { phase: phaseOf(text), text: { pl: text } };
+    // Without a known phase, whatever is in the brackets stays part of the text.
+    const known = phase && chosen.text;
+    const pl = (known ? chosen.text : typed.split('||')[0].trim()).slice(0, 500);
+    return { phase: known ? phase : phaseOf(pl), text: { pl, ...(en && { en }) } };
   });
   // The household rule: frying takes a spoon of oil unless oil is already listed.
   const oil = steps.some((step) => step.phase === 'fry') && !ingredients.some(({ id }) => id === 'oil');
 
+  const notes = fields.notes?.slice(0, 1000);
+  const notesEn = fields.notes_en?.slice(0, 1000);
+
   return {
-    title: { pl: title },
+    title: { pl: title, ...(titleEn && { en: titleEn }) },
     category,
     ...(icon && icons.has(icon) && { icon }),
     ...(color && { color }),
@@ -175,7 +209,8 @@ export function recipeFromIssue(
     ...(servings > 0 && servings <= 100 && { servings }),
     ...(minutes && { time: { total: minutes } }),
     ...(fields.source && { source: fields.source.replace(/\s+/g, ' ').slice(0, 100) }),
-    parts: [{ ingredients }, ...(oil ? [{ type: 'frying' }] : [])],
+    parts: [...parts, ...(oil ? [{ type: 'frying' }] : [])],
     ...(steps.length > 0 && { steps }),
+    ...((notes || notesEn) && { notes: { ...(notes && { pl: notes }), ...(notesEn && { en: notesEn }) } }),
   };
 }

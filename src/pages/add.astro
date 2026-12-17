@@ -48,6 +48,10 @@ const aisles = Object.entries(labels.aisles);
       <T text={{ pl: 'Nazwa', en: 'Name' }} />
       <input name="name" required autocomplete="off" />
     </label>
+    <details class="more">
+      <summary><T text={{ pl: 'Nazwa po angielsku', en: 'Name in English' }} /></summary>
+      <input name="name_en" autocomplete="off" aria-label="English name" />
+    </details>
 
     <fieldset>
       <legend><T text={{ pl: 'Kategoria', en: 'Category' }} /></legend>
@@ -110,7 +114,37 @@ const aisles = Object.entries(labels.aisles);
         <select id="item-unit" aria-labelledby="unit-title"></select>
       </div>
       <p class="note error" role="alert" hidden></p>
+      <details class="more" id="item-more">
+        <summary><T text={{ pl: 'Uwaga albo opcjonalny', en: 'Note or optional' }} /></summary>
+        <label>
+          <T text={{ pl: 'Uwaga (np. drobno posiekany)', en: 'Note (e.g. finely chopped)' }} />
+          <input id="item-note" autocomplete="off" enterkeyhint="done" maxlength="60" />
+        </label>
+        <label>
+          <T text={{ pl: 'Uwaga po angielsku', en: 'Note in English' }} />
+          <input id="item-note-en" autocomplete="off" enterkeyhint="done" maxlength="60" />
+        </label>
+        <label class="choice">
+          <input type="checkbox" id="item-optional" />
+          <T text={{ pl: 'opcjonalny', en: 'optional' }} />
+        </label>
+      </details>
       <button type="button" class="add-item"><T text={{ pl: '+ Dodaj składnik', en: '+ Add ingredient' }} /></button>
+      <details class="more" id="group-more">
+        <summary><T text={{ pl: 'Grupa składników (np. Sos)', en: 'Ingredient group (e.g. Sauce)' }} /></summary>
+        <p class="note">
+          <T text={{ pl: 'Należą do niej składniki pod nią na liście.', en: 'The ingredients below it in the list belong to it.' }} />
+        </p>
+        <label>
+          <T text={{ pl: 'Nazwa grupy', en: 'Group name' }} />
+          <input id="group-name" autocomplete="off" enterkeyhint="done" maxlength="60" />
+        </label>
+        <label>
+          <T text={{ pl: 'Po angielsku', en: 'In English' }} />
+          <input id="group-name-en" autocomplete="off" enterkeyhint="done" maxlength="60" />
+        </label>
+        <button type="button" id="add-group"><T text={{ pl: '+ Dodaj grupę', en: '+ Add group' }} /></button>
+      </details>
     </fieldset>
     <input type="hidden" name="ingredients" />
     <input type="hidden" name="new_ingredients" />
@@ -132,6 +166,10 @@ const aisles = Object.entries(labels.aisles);
         <T text={{ pl: 'Co zrobić', en: 'What to do' }} />
         <textarea id="step-text" rows="3" />
       </label>
+      <details class="more" id="step-more">
+        <summary><T text={{ pl: 'Ten krok po angielsku', en: 'This step in English' }} /></summary>
+        <textarea id="step-text-en" rows="3" aria-label="English step" />
+      </details>
       <button type="button" class="add-item"><T text={{ pl: '+ Dodaj krok', en: '+ Add step' }} /></button>
     </fieldset>
     <input type="hidden" name="steps" />
@@ -152,9 +190,13 @@ const aisles = Object.entries(labels.aisles);
       </datalist>
     </label>
     <label>
-      <T text={{ pl: 'Uwagi', en: 'Notes' }} />
+      <T text={{ pl: 'Uwagi (widoczne w przepisie)', en: 'Notes (shown with the recipe)' }} />
       <textarea name="notes" rows="2" />
     </label>
+    <details class="more">
+      <summary><T text={{ pl: 'Uwagi po angielsku', en: 'Notes in English' }} /></summary>
+      <textarea name="notes_en" rows="2" aria-label="English notes" />
+    </details>
     <label>
       <T text={{ pl: 'Zdjęcie (niekoniecznie)', en: 'Photo (optional)' }} />
       <input type="file" id="photo" accept="image/*" />
@@ -192,6 +234,14 @@ const aisles = Object.entries(labels.aisles);
     </fieldset>
 
     <button type="submit" id="send"><T text={{ pl: 'Dodaj przez GitHub', en: 'Add through GitHub' }} /></button>
+    <p id="too-long" class="note error" role="alert" hidden>
+      <T
+        text={{
+          pl: 'Przepis jest za długi, żeby wypełnić stronę GitHub. Wyślij go wiadomością.',
+          en: 'The recipe is too long to fill in the GitHub page. Send it as a message.',
+        }}
+      />
+    </p>
     <p class="note">
       <T text={{ pl: 'Zdjęcie dołącz na stronie GitHub. Przepis będzie publiczny.', en: 'Attach the photo on the GitHub page. The recipe will be public.' }} />
     </p>
@@ -214,7 +264,7 @@ const aisles = Object.entries(labels.aisles);
 <script>
   import { newParts, newText } from '../lib/newIngredients.ts';
   import { normalize } from '../lib/search.ts';
-  import { ingredientParts, ingredientText, stepParts, stepText, tidyQty } from '../lib/lines.ts';
+  import { groupParts, groupText, ingredientParts, ingredientText, stepParts, stepText, tidyQty } from '../lib/lines.ts';
   import { submissionText } from '../lib/submission.ts';
   import type { Submission } from '../lib/submission.ts';
 
@@ -225,7 +275,7 @@ const aisles = Object.entries(labels.aisles);
   };
   const values = () => {
     const data = new FormData(form);
-    const names = ['name', 'category', 'ingredients', 'new_ingredients', 'steps', 'servings', 'time', 'source', 'icon', 'color', 'notes'];
+    const names = ['name', 'name_en', 'category', 'ingredients', 'new_ingredients', 'steps', 'servings', 'time', 'source', 'icon', 'color', 'notes', 'notes_en'];
     return Object.fromEntries(names.map((name) => [name, String(data.get(name) ?? '')])) as unknown as Submission;
   };
 
@@ -239,6 +289,15 @@ const aisles = Object.entries(labels.aisles);
     }
   } catch {}
   form.addEventListener('input', () => save());
+
+  // A folded field that already holds something is shown.
+  const unfold = () => {
+    for (const box of form.querySelectorAll('details')) {
+      const fields = [...box.querySelectorAll<HTMLInputElement>('input, textarea')];
+      box.open = fields.some((field) => (field.type === 'checkbox' ? field.checked : field.value !== ''));
+    }
+  };
+  unfold();
 
   // The pictures to pick from show the chosen colour.
   function paint() {
@@ -275,6 +334,12 @@ const aisles = Object.entries(labels.aisles);
   const itemUnit = element<HTMLSelectElement>('#item-unit');
   const stepInput = element<HTMLTextAreaElement>('#step-text');
   const phaseInputs = [...form.querySelectorAll<HTMLInputElement>('[data-phase]')];
+  const stepEn = element<HTMLTextAreaElement>('#step-text-en');
+  const itemNote = element<HTMLInputElement>('#item-note');
+  const itemNoteEn = element<HTMLInputElement>('#item-note-en');
+  const itemOptional = element<HTMLInputElement>('#item-optional');
+  const groupName = element<HTMLInputElement>('#group-name');
+  const groupNameEn = element<HTMLInputElement>('#group-name-en');
   const unitWords = words.units.flatMap((unit) => [unit.pl, unit.en]);
 
   // The chosen unit, by its Polish word; "" is none. It stays for the next ingredient.
@@ -333,11 +398,10 @@ const aisles = Object.entries(labels.aisles);
     /** Puts a line back into the inputs; "" empties them. */
     fill: (line: string) => void;
     show: (line: string) => HTMLElement[];
-    movable?: boolean;
   }
 
   /** A list of lines with a few inputs that add one line at a time. */
-  function builder({ id, name, take, fill, show, movable }: Builder) {
+  function builder({ id, name, take, fill, show }: Builder) {
     const box = element(id);
     const store = form.elements.namedItem(name) as HTMLInputElement;
     const list = box.querySelector('ol')!;
@@ -363,7 +427,7 @@ const aisles = Object.entries(labels.aisles);
           const text = document.createElement('div');
           text.append(...show(line));
           row.append(text);
-          if (movable && i > 0) {
+          if (i > 0) {
             row.append(
               button('↑', say('W górę', 'Move up'), () => {
                 const next = lines();
@@ -387,6 +451,7 @@ const aisles = Object.entries(labels.aisles);
             }),
           );
           row.classList.toggle('editing', i === editing);
+          row.classList.toggle('group', Boolean(groupParts(line)));
           return row;
         }),
       );
@@ -397,19 +462,20 @@ const aisles = Object.entries(labels.aisles);
       draw();
     };
     /** Adds what is typed; false when it can't be read. */
-    const commit = () => {
-      const line = take();
+    const commit = (from = take) => {
+      const line = from();
       if (line === null) return false;
       if (!line) return true;
       const next = lines();
-      if (editing >= 0) next[editing] = line;
+      // A group typed while an ingredient is being edited is a new line, and the other way round.
+      if (editing >= 0 && Boolean(groupParts(next[editing])) === Boolean(groupParts(line))) next[editing] = line;
       else next.push(line);
       editing = -1;
       fill('');
       write(next);
       return true;
     };
-    box.querySelector('.add-item')!.addEventListener('click', commit);
+    box.querySelector('.add-item')!.addEventListener('click', () => commit());
     return { commit, draw, lines, reset };
   }
 
@@ -424,6 +490,8 @@ const aisles = Object.entries(labels.aisles);
     error.textContent = text;
     error.hidden = !text;
   };
+
+  const partsOfLine = (line: string) => ingredientParts(line, unitWords, (name) => catalogNames.has(normalize(name)));
 
   const ingredients = builder({
     id: '#ingredient-builder',
@@ -441,37 +509,68 @@ const aisles = Object.entries(labels.aisles);
         return null;
       }
       keepNew(name);
-      return ingredientText(name, qty, findUnit(unit)?.[language()] ?? '');
+      return ingredientText(name, qty, findUnit(unit)?.[language()] ?? '', {
+        note: itemNote.value,
+        noteEn: itemNoteEn.value,
+        optional: itemOptional.checked,
+      });
     },
     fill(line) {
-      const part = ingredientParts(line, unitWords);
+      const group = groupParts(line);
+      groupName.value = group?.pl ?? '';
+      groupNameEn.value = group?.en ?? '';
+      const part = partsOfLine(group ? '' : line);
+      itemNote.value = part.note ?? '';
+      itemNoteEn.value = part.noteEn ?? '';
+      itemOptional.checked = Boolean(part.optional);
+      element<HTMLDetailsElement>('#group-more').open = Boolean(group);
+      element<HTMLDetailsElement>('#item-more').open = Boolean(part.note || part.noteEn || part.optional);
       itemName.value = part.name;
       itemQty.value = part.qty;
       // Emptying the fields keeps the unit: the next ingredient often has the same one.
-      if (line) setUnit(findUnit(part.unit)?.pl ?? '');
+      if (line && !group) setUnit(findUnit(part.unit)?.pl ?? '');
       offerNew();
       complain('');
-      if (line) itemName.focus();
+      if (line) (group ? groupName : itemName).focus();
     },
     show(line) {
-      const part = ingredientParts(line, unitWords);
-      return [span(part.name), span([part.qty, part.unit].filter(Boolean).join(' '), 'amount')];
+      const group = groupParts(line);
+      if (group) return [span(group.pl || group.en), span(group.pl ? group.en : '', 'other')];
+      const part = partsOfLine(line);
+      const extra = [part.note, part.noteEn, part.optional ? say('opcjonalnie', 'optional') : ''].filter(Boolean).join(' · ');
+      return [span(part.name), span([part.qty, part.unit].filter(Boolean).join(' '), 'amount'), span(extra, 'other')];
     },
   });
+  const takeGroup = () => {
+    const pl = groupName.value.trim();
+    const en = groupNameEn.value.trim();
+    return pl || en ? groupText(pl || en, pl ? en : '') : '';
+  };
+  element('#add-group').addEventListener('click', () => {
+    if (takeGroup() && ingredients.commit(takeGroup)) itemName.focus();
+  });
+  for (const input of [groupName, groupNameEn]) {
+    input.addEventListener('keydown', (event) => {
+      if (event.key !== 'Enter') return;
+      event.preventDefault();
+      element('#add-group').click();
+    });
+  }
   const steps = builder({
     id: '#step-builder',
     name: 'steps',
-    movable: true,
     take() {
       const text = stepInput.value.trim();
       if (!text) return '';
       const phase = Math.max(0, phaseInputs.findIndex((input) => input.checked));
-      return stepText(words.phases[phase][language()], text);
+      return stepText(words.phases[phase][language()], text, stepEn.value);
     },
     // The phase stays chosen: the next step often has the same one.
     fill(line) {
       const part = stepParts(line);
       stepInput.value = part.text;
+      stepEn.value = part.en ?? '';
+      element<HTMLDetailsElement>('#step-more').open = Boolean(part.en);
       if (!line) return;
       const phase = words.phases.findIndex((word) => word.pl === part.phase || word.en === part.phase);
       phaseInputs[Math.max(0, phase)].checked = true;
@@ -479,7 +578,7 @@ const aisles = Object.entries(labels.aisles);
     },
     show(line) {
       const part = stepParts(line);
-      return [span(part.phase, 'phase'), span(part.text)];
+      return [span(part.phase, 'phase'), span(part.text), span(part.en ?? '', 'other')];
     },
   });
 
@@ -509,7 +608,7 @@ const aisles = Object.entries(labels.aisles);
     });
   }
   // Enter adds the ingredient instead of sending the whole form.
-  for (const input of [itemName, itemQty, newOther, newKcal]) {
+  for (const input of [itemName, itemQty, newOther, newKcal, itemNote, itemNoteEn]) {
     input.addEventListener('keydown', (event) => {
       if (event.key !== 'Enter') return;
       event.preventDefault();
@@ -520,16 +619,17 @@ const aisles = Object.entries(labels.aisles);
   /** What goes out: descriptions of removed ingredients are left behind. */
   function sent(): Submission {
     const recipe = values();
-    const used = ingredients.lines().map((line) => ingredientParts(line, unitWords).name);
+    const used = ingredients.lines().map((line) => partsOfLine(line).name);
     const kept = described().filter((item) => used.some((name) => isNamed(item, name)));
     return { ...recipe, new_ingredients: kept.map(newText).join('\n') };
   }
 
   /** Adds anything typed but not yet added, then checks there is something to send. */
   function ready() {
-    if (!form.reportValidity() || !ingredients.commit()) return false;
+    // A group typed but not added goes above the ingredient typed after it.
+    if (!form.reportValidity() || !ingredients.commit(takeGroup) || !ingredients.commit()) return false;
     steps.commit();
-    if (ingredients.lines().length > 0) return true;
+    if (ingredients.lines().some((line) => !groupParts(line))) return true;
     complain(say('Dodaj przynajmniej jeden składnik.', 'Add at least one ingredient.'));
     itemName.focus();
     return false;
@@ -575,7 +675,10 @@ const aisles = Object.entries(labels.aisles);
       ...recipe,
       category: options[recipe.category],
     });
-    window.open(`https://github.com/gprzytula/przepisnik/issues/new?${query}`, '_blank', 'noopener');
+    const address = `https://github.com/gprzytula/przepisnik/issues/new?${query}`;
+    // GitHub refuses an address much longer than this.
+    show('#too-long', address.length > 8000);
+    if (address.length <= 8000) window.open(address, '_blank', 'noopener');
   });
 
   document.querySelector('#share')!.addEventListener('click', async () => {
@@ -609,6 +712,8 @@ const aisles = Object.entries(labels.aisles);
     // A reset does not empty hidden fields.
     for (const name of ['ingredients', 'new_ingredients', 'steps']) (form.elements.namedItem(name) as HTMLInputElement).value = '';
     ingredients.reset();
+    unfold();
+    show('#too-long', false);
     paint();
     setUnit('');
     steps.reset();

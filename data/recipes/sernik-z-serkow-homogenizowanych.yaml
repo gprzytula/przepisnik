@@ -1,11 +1,14 @@
 title: { pl: Sernik z serków homogenizowanych, en: No-bake cheesecake }
 category: dessert
+tags: [od-mamy]
 icon: jelly-cheesecake
+source: { pl: Mama Ag, en: Mom Ag }
+servings: 12
 makes: { pl: "tortownica 24 cm", en: "24 cm springform tin" }
 parts:
   - name: { pl: Spód, en: Base }
     ingredients:
-      - { id: sponge-biscuits }
+      - { id: sponge-biscuits, note: { pl: "tyle, by zakryć dno", en: "enough to cover the bottom" } }
   - name: { pl: Masa, en: Filling }
     ingredients:
       - { id: homogenised-cheese, qty: 800, unit: g }
@@ -27,7 +30,10 @@ steps:
     text: { pl: "Do serków wlać przestudzoną galaretkę i mieszać rózgą kuchenną.", en: "Pour the cooled jelly into the cheese and mix with a whisk." }
   - phase: rest
     text: { pl: "Masę wylać do tortownicy i wstawić do lodówki.", en: "Pour the filling into the tin and put it in the fridge." }
+  - phase: prep
+    equipment: [bowl]
+    text: { pl: "Góra: galaretkę truskawkową rozpuścić w 350 ml wrzątku i ostudzić, aż zacznie tężeć.", en: "Topping: dissolve the strawberry jelly in 350 ml of boiling water and let it cool until it starts to set." }
   - phase: serve
-    text: { pl: "Gdy masa zastygnie, ułożyć owoce i zalać galaretką truskawkową.", en: "Once the filling has set, arrange the fruit on top and pour over the strawberry jelly." }
-review:
-  - { pl: "Galaretka truskawkowa: rozpuścić w 350 ml wrzątku i ostudzić? Zeszyt tego nie opisuje.", en: "Strawberry jelly: dissolve in 350 ml of boiling water and cool? The notebook does not say." }
+    text: { pl: "Gdy masa zastygnie, ułożyć owoce i zalać tężejącą galaretką truskawkową.", en: "Once the filling has set, arrange the fruit on top and pour over the thickening strawberry jelly." }
+  - phase: rest
+    text: { pl: "Wstawić sernik do lodówki na całą noc.", en: "Leave the cheesecake in the fridge overnight." }

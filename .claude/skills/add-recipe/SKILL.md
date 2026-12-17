@@ -29,6 +29,22 @@ The id is the Polish name in lowercase, without Polish letters, with hyphens (`n
   Sources are written like `{ pl: Mama An, en: Mom An }`.
 - A recipe with an `issue:` field is rewritten when that issue is edited. Tell the user if you change one.
 
+## Ask about what is missing
+
+Notebook pages often skip things. Before writing the file (or when completing an existing recipe), ask the
+user about each gap: a step that is not described, amounts, servings, time, which fruit or flavour, the
+source and the tag, and anything you could not read.
+
+- Ask in Polish, unless the user asks for another language.
+- One question at a time, so each answer can shape the next one. Start with what changes how the dish is
+  made, and leave labels (source, tag) for last.
+- Offer up to four likely answers, lettered a, b, c, d, and always room for an own answer. Use the
+  question tool (`AskUserQuestion`) if there is one. It adds the own-answer choice itself.
+- Make one of the answers "nie wiem / pomiń" when the user may well not know.
+- The suggestions are guesses to choose from, not facts: write only what the user picked or typed. A
+  skipped question stays out of the recipe, with a `review` note if the cook needs it.
+- When an answer settles a `review` note, remove the note.
+
 ## 3. Picture
 
 With a photo: run `scripts/add-photo.ps1 -Photo <file> -RecipeId <id>`, which removes the location data,

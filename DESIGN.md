@@ -15,6 +15,7 @@ Status: everything described here is built. What is missing in a recipe is shown
 | Household | Two people. One meal = 2 servings. |
 | Languages | PL/EN switch. Ingredients, units, equipment and phases are always translated. Text that exists in only one language is shown in that language. |
 | Calories | Calculated from the ingredient catalog. A number typed in the recipe overrides the calculation. Hidden until the **kcal** button is pressed. |
+| Light and dark | Follows the phone until the moon button is pressed. |
 | Look | Cute, pastel, very readable. It does not have to be perfect. |
 
 ## Files
@@ -65,7 +66,7 @@ If a recipe needs a different amount, the part lists its own `ingredients`, whic
 
 ## Screens
 
-There are four screens. The header of each has the PL/EN switch and a **kcal** button.
+There are four screens. The header of each has the PL/EN switch, a **kcal** button and a moon button for dark mode.
 
 The **kcal** button shows and hides all calorie information: numbers on cards and recipes, "without: ...", and the "calories: ..." lines under "To fill in" (a box or card mark with only such lines is hidden too). It starts off. The calorie field of the add form is always there.
 
@@ -158,11 +159,11 @@ Expected results with the current data, to use as tests:
 
 **Missing information** is shown on the recipe under "To fill in", and marked on its card: no time, no servings for a main dish, an ingredient amount that calories need, and every `review` question.
 
-**Saved on the phone** (local storage): language, the kcal button, shopping list, ticks, last surprise. Nothing is sent anywhere. The first language follows the phone, with Polish as the fallback.
+**Saved on the phone** (local storage): language, the kcal button, light or dark, shopping list, ticks, last surprise. Nothing is sent anywhere. The first language follows the phone, with Polish as the fallback.
 
 ## Look
 
-- Background `#FFF9F3`, text and outlines `#3B3340`. Phase colors are in `labels.yaml`.
+- Background `#FFF9F3`, text and outlines `#3B3340`. Dark: background `#2A2430`, text `#F6EEF4`; pastel areas keep dark text, and icons sit on a light patch. Phase colors are in `labels.yaml`.
 - Text at least 18 px on recipe pages, contrast at least 7:1, touch targets at least 48 px.
 - In every icon the main shape is filled with `style="fill:var(--tint,#XXXXXX)"`, so a recipe can recolour it.
 - Rounded cards (16 px), soft shadows, simple outline icons with pastel fills.

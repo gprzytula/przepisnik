@@ -28,7 +28,47 @@
   --card: #fff;
   --pink: #ffcfd2;
   --shadow: 0 3px 12px rgb(59 51 64 / 12%);
+  --line: #eadfe6;
   --radius: 16px;
+  color-scheme: light;
+}
+
+:root[data-theme='dark'] {
+  --bg: #2a2430;
+  --ink: #f6eef4;
+  --card: #3a3242;
+  --shadow: 0 3px 12px rgb(0 0 0 / 35%);
+  --line: #524759;
+  color-scheme: dark;
+}
+
+/* Pastel backgrounds stay as they are, so what is on them keeps the light colors. */
+:root[data-theme='dark']
+  :is(
+    button[aria-pressed='true'],
+    #surprise,
+    #send,
+    .chips li,
+    .steps li,
+    .update,
+    .gap,
+    .gaps,
+    .rows li.editing,
+    #add .add-item,
+    #add .phases label,
+    #add .pick:has(input:checked)
+  ) {
+  --ink: #3b3340;
+  --card: #fff;
+  color: var(--ink);
+}
+
+/* The icons have dark outlines, so they get a light patch to sit on. */
+:root[data-theme='dark'] .icon svg {
+  padding: 8%;
+  border-radius: 35%;
+  background: #fff9f3;
+  color: #3b3340;
 }
 
 *,
@@ -63,10 +103,11 @@ main {
 
 header {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  padding-top: 8px;
+  padding-block: 8px;
 }
 
 main {
@@ -125,7 +166,20 @@ button[aria-pressed='true'] {
 
 .switch {
   display: flex;
+  margin-left: auto;
   gap: 8px;
+}
+
+.switch button {
+  padding: 0 6px;
+}
+
+.switch svg {
+  display: block;
+  width: 24px;
+  height: 24px;
+  margin: 0 auto;
+  fill: currentColor;
 }
 
 .back {
@@ -331,7 +385,7 @@ article h1 {
 }
 
 .ingredients li + li {
-  border-top: 1px solid #eadfe6;
+  border-top: 1px solid var(--line);
 }
 
 .ingredients li > span:first-child {

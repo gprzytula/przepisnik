@@ -57,15 +57,31 @@ const titleEn = en || pl;
           } catch {}
           return false;
         };
+        // Light or dark follows the phone until the button is pressed.
+        const phoneDark = matchMedia('(prefers-color-scheme: dark)');
+        const showDark = (on) => {
+          root.dataset.theme = on ? 'dark' : 'light';
+          document.querySelector('meta[name="theme-color"]').content = on ? '#2A2430' : '#FFF9F3';
+          document.querySelector('[data-toggle-dark]')?.setAttribute('aria-pressed', on);
+        };
+        const darkSaved = () => {
+          try {
+            const saved = localStorage.getItem('theme');
+            if (saved === 'dark' || saved === 'light') return saved === 'dark';
+          } catch {}
+          return phoneDark.matches;
+        };
         const restore = () => {
           set(current());
           showKcal(kcalSaved());
+          showDark(darkSaved());
         };
 
         restore();
         document.addEventListener('DOMContentLoaded', restore);
         // A page restored by the back button may have the old choices.
         addEventListener('pageshow', restore);
+        phoneDark.addEventListener('change', restore);
         document.addEventListener('click', (event) => {
           if (event.target.closest('[data-toggle-kcal]')) {
             const on = !root.hasAttribute('data-show-kcal');
@@ -73,6 +89,14 @@ const titleEn = en || pl;
               localStorage.setItem('kcal', on ? 'on' : 'off');
             } catch {}
             showKcal(on);
+            return;
+          }
+          if (event.target.closest('[data-toggle-dark]')) {
+            const on = root.dataset.theme !== 'dark';
+            try {
+              localStorage.setItem('theme', on ? 'dark' : 'light');
+            } catch {}
+            showDark(on);
             return;
           }
           const lang = event.target.closest('[data-set-lang]')?.dataset.setLang;
@@ -94,6 +118,12 @@ const titleEn = en || pl;
       <slot name="header" />
       <div class="switch">
         <button type="button" data-toggle-kcal aria-pressed="false">kcal</button>
+        <button type="button" data-toggle-dark aria-pressed="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"></path>
+          </svg>
+          <span class="hidden"><T text={{ pl: 'Tryb ciemny', en: 'Dark mode' }} /></span>
+        </button>
         <button type="button" data-set-lang="pl" aria-label="Polski">PL</button>
         <button type="button" data-set-lang="en" aria-label="English">EN</button>
       </div>

@@ -5,7 +5,7 @@ import { calories } from '../lib/calories.ts';
 import { loadData } from '../lib/data.ts';
 import { gaps } from '../lib/gaps.ts';
 import { searchEntry } from '../lib/search.ts';
-import { addUrl, iconSvg, photoUrl, recipeUrl, shoppingUrl, tintStyle } from '../lib/site.ts';
+import { addUrl, homeUrl, iconSvg, photoUrl, recipeUrl, shoppingUrl, tintStyle } from '../lib/site.ts';
 import type { Text } from '../lib/types.ts';
 
 const { recipes, catalog, labels } = loadData();
@@ -32,8 +32,12 @@ const times = [15, 30, 60, 120];
 ---
 
 <Layout title={{ pl: 'Przepisnik', en: 'Przepisnik' }}>
-  <h1 slot="header">Przepisnik</h1>
-  <a slot="header" class="basket" href={shoppingUrl}>
+  <h1 slot="header" class="logo">
+    {/* The installed app's icon, so both look the same. */}
+    <img src={`${homeUrl}icon-192.png`} alt="" width="60" height="60" />
+    <span>Przepis<span>nik</span></span>
+  </h1>
+  <a slot="switch" class="basket" href={shoppingUrl}>
     <svg
       viewBox="0 0 24 24"
       aria-hidden="true"

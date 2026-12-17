@@ -66,7 +66,7 @@ If a recipe needs a different amount, the part lists its own `ingredients`, whic
 
 ## Screens
 
-There are four screens. The header of each has the PL/EN switch, a **kcal** button and a moon button for dark mode.
+There are four screens. The header of each has the PL/EN switch, a **kcal** button and a moon button for dark mode. The home header shows the logo (the app icon and the name), with these buttons and the shopping basket in one row under it.
 
 The **kcal** button shows and hides all calorie information: numbers on cards and recipes, "without: ...", and the "calories: ..." lines under "To fill in" (a box or card mark with only such lines is hidden too). It starts off. The calorie field of the add form is always there.
 

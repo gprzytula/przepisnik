@@ -174,7 +174,41 @@ button[aria-pressed='true'] {
   padding: 0 6px;
 }
 
-.switch svg {
+/* The home page: the logo, and under it the buttons spread over the whole width. */
+.logo {
+  display: flex;
+  flex-basis: 100%;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin: 8px 0 4px;
+  font-size: clamp(2.2rem, 12vw, 2.75rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1;
+}
+
+.logo img {
+  display: block;
+}
+
+.logo span span {
+  color: #c2406f;
+}
+
+:root[data-theme='dark'] .logo span span {
+  color: #ff9fa8;
+}
+
+.logo ~ .switch {
+  display: grid;
+  flex: 1;
+  grid-template-columns: repeat(5, 1fr);
+  max-width: 30rem;
+  margin: 0 auto;
+}
+
+.switch button svg {
   display: block;
   width: 24px;
   height: 24px;
@@ -476,9 +510,10 @@ article h1 {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 48px;
-  height: 48px;
-  margin-left: auto;
+  min-height: 48px;
+  border: 2px solid var(--ink);
+  border-radius: var(--radius);
+  background: var(--card);
 }
 
 .basket svg {

@@ -22,7 +22,7 @@ body:
     id: category
     attributes:
       label: Kategoria / Category
-      description: danie, dodatek, sos, przetwory, przekąska albo deser (main, side, sauce, preserve, snack, dessert)
+      description: danie, sos, przetwory, przekąska albo deser (main, sauce, preserve, snack, dessert)
     validations:
       required: true
   - type: textarea

@@ -24,7 +24,7 @@ test('everything else is kept as typed', () => {
 
 const body = [
   '### Nazwa / Name', '', 'Żółta zupa!', '',
-  '### Kategoria / Category', '', 'side (dodatek)', '',
+  '### Kategoria / Category', '', 'sauce (sos)', '',
   '### Składniki / Ingredients', '', 'marchew 2', 'coś tajnego', '',
   '### Przygotowanie / Steps', '', '1. Pokroić.', '2. Podsmażyć na patelni.', '',
   '### Liczba porcji / Servings', '', '4 porcje', '',
@@ -36,7 +36,7 @@ test('an issue becomes a recipe', () => {
   const recipe = recipeFromIssue(body, 7, catalog, labels.categories);
   assert.equal(recipe.title.pl, 'Żółta zupa!');
   assert.equal(slug(recipe.title.pl!), 'zolta-zupa');
-  assert.equal(recipe.category, 'side');
+  assert.equal(recipe.category, 'sauce');
   assert.equal(recipe.servings, 4);
   assert.deepEqual(recipe.time, { total: 80 });
   assert.equal(recipe.source, undefined);
@@ -49,7 +49,7 @@ test('an issue without ingredients is refused', () => {
 });
 
 test('the category may be typed in Polish', () => {
-  const polish = body.replace('side (dodatek)', 'Przekąska');
+  const polish = body.replace('sauce (sos)', 'Przekąska');
   assert.equal(recipeFromIssue(polish, 7, catalog, labels.categories).category, 'snack');
 });
 

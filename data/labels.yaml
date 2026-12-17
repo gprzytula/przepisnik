@@ -2,7 +2,6 @@
 
 categories:
   main:     { pl: danie, en: main dish }      # "surprise me" picks only from these by default
-  side:     { pl: dodatek, en: side }
   sauce:    { pl: sos, en: sauce }
   preserve: { pl: przetwory, en: preserve }
   snack:    { pl: przekąska, en: snack }
@@ -10,14 +9,13 @@ categories:
 
 tags:         # a recipe can have any number of these, next to its one category
   od-mamy: { pl: od mamy, en: from mom }
-  nasze:   { pl: nasze, en: ours }
+  aaron:   { pl: Aaron, en: Aaron }
 
 sources:      # who a recipe is from; `tag` puts it under that filter, `url` links to the author
   mama-ag:          { pl: Mama Ag, en: Mom Ag, tag: od-mamy }
   mama-an:          { pl: Mama An, en: Mom An, tag: od-mamy }
   babcia-wi:        { pl: Babcia Wi, en: Nana Wi }
-  nasze:            { pl: Nasze, en: Ours, tag: nasze }
-  aaron-and-claire: { pl: Aaron and Claire, en: Aaron and Claire, url: "https://aaronandclaire.com/" }
+  aaron-and-claire: { pl: Aaron and Claire, en: Aaron and Claire, url: "https://aaronandclaire.com/", tag: aaron }
   joshua-weissman:  { pl: Joshua Weissman, en: Joshua Weissman, url: "https://joshuaweissman.com/" }
   policzona-szama:  { pl: Policzona Szama, en: Policzona Szama, url: "https://www.instagram.com/policzona_szama/" }
   ania-gotuje:      { pl: Ania Gotuje, en: Ania Gotuje, url: "https://aniagotuje.pl/" }

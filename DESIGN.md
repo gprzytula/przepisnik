@@ -35,8 +35,8 @@ Required: `title`, `category`, `parts`. Everything else is optional.
 | Field | Meaning |
 |---|---|
 | `title` | `{ pl, en }` |
-| `category` | What kind of dish: `main`, `side`, `sauce`, `preserve`, `snack` or `dessert`. One, or a list such as `[sauce, preserve]`. |
-| `tags` | Any number of own groups, e.g. `od-mamy` (from mom), `nasze` (ours). New ones are added in `labels.yaml`. |
+| `category` | What kind of dish: `main`, `sauce`, `preserve`, `snack` or `dessert`. One, or a list such as `[sauce, preserve]`. |
+| `tags` | Any number of own groups, e.g. `od-mamy` (from mom), `aaron` (Aaron and Claire). New ones are added in `labels.yaml`. |
 | `icon` / `image` | Icon name (the add form shows them to pick from), or a photo that replaces it: a file name in `photos/`, added with `scripts/add-photo.ps1` |
 | `color` | Replaces the main colour of the icon: a key of `colors` in `labels.yaml`. Without it the icon keeps its own. |
 | `servings` | Number of servings the amounts are for. Usually 2. |
@@ -86,7 +86,7 @@ The **kcal** button shows and hides all calorie information: numbers on cards an
 ```
 
 - Search covers titles and ingredients in both languages and ignores Polish accents ("ogorki" finds "ogórki", "zolty" finds "żółty"; note that `ł` needs explicit handling).
-- Filters: category and tags (one tap each), maximum time, from whom (any of the chosen), ingredients I have. The tags "from mom" and "ours" are on the main screen; single authors are under "filters".
+- Filters: category and tags (one tap each), maximum time, from whom (any of the chosen), ingredients I have. The tags "from mom" and "Aaron" are on the main screen; single authors are under "filters".
 - On a recipe, the source links to the author's page if `labels.yaml` has one. These are the only links to other sites.
 - "Surprise me" opens a random recipe from the current filters. With no category chosen it picks only main dishes. It does not pick the same recipe twice in a row unless it is the only match.
 - The search, filters and place in the list are kept until the app is closed, so "back" returns to them.

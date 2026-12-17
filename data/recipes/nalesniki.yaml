@@ -4,7 +4,7 @@ icon: crepes
 servings: 2
 makes: { qty: 7, pl: naleśników, en: crêpes }
 equipment: [bowl, frying-pan]
-source: { pl: Nasze, en: Ours }
+source: Kuchnia Lidla
 parts:
   - ingredients:
       - { id: wheat-flour, qty: 3/4, unit: cup }

@@ -76,7 +76,7 @@ The **kcal** button shows and hides all calorie information: numbers on cards an
 ```
  Przepisnik                 PL | EN
  [ search...                      ]
- (main) (sauce) (preserve)  [filters]
+ (main) (sauce) ... (Aaron)  [filters]
  [        Surprise me!            ]
  +-------------+  +-------------+
  |   (icon)    |  |   (icon)    |
@@ -86,7 +86,7 @@ The **kcal** button shows and hides all calorie information: numbers on cards an
 ```
 
 - Search covers titles and ingredients in both languages and ignores Polish accents ("ogorki" finds "ogórki", "zolty" finds "żółty"; note that `ł` needs explicit handling).
-- Filters: category and tags (one tap each), maximum time, from whom (any of the chosen), ingredients I have. The tags "from mom" and "Aaron" are on the main screen; single authors are under "filters".
+- Filters: category and tags (one tap each), maximum time, from whom (any of the chosen), ingredients I have. The "Aaron" tag is on the main screen; "from mom" and single authors are under "filters", in "from whom".
 - On a recipe, the source links to the author's page if `labels.yaml` has one. These are the only links to other sites.
 - "Surprise me" opens a random recipe from the current filters. With no category chosen it picks only main dishes. It does not pick the same recipe twice in a row unless it is the only match.
 - The search, filters and place in the list are kept until the app is closed, so "back" returns to them.
@@ -98,6 +98,7 @@ The **kcal** button shows and hides all calorie information: numbers on cards an
             (icon)
          Kimchi pancake
   2 pancakes
+  source: Aaron and Claire
   Servings:  [-]  2  [+]   = 1 meal
  ----------------------------------
   You need:  board  bowl  frying pan

@@ -45,7 +45,7 @@
 | 🔍 **Find** | Search by dish or ingredient. Filter by category, time, who the recipe is from or what you have at home. |
 | 🎲 **Surprise me** | Can't decide? Let the app pick dinner. |
 | ⚖️ **Servings** | Tap `+` or `−` and the amounts follow. |
-| 🛒 **Shopping list** | Pick a few recipes and get one combined list to tick off. |
+| 🛒 **Shopping list** | Pick a few recipes and get one combined list to tick off. Add your own items and send the list to someone. |
 | 🔥 **Calories** | Hidden until you press **kcal**. Estimates from typical values. |
 | 🌙 **Cozy extras** | Polish and English, dark mode, and the screen stays on while you cook (if the phone allows it). |
 
@@ -67,7 +67,7 @@ Open the link, tap **Share**, then **Add to Home Screen**.
 
 ## 🍰 Add a recipe
 
-Family and friends are welcome. See **[how to add a recipe](CONTRIBUTING.md)** and **[how to add photos](photos/README.md)**.
+Family and friends are welcome. Tap **+ Add a recipe** at the bottom of the recipe list, or see **[how to add a recipe](CONTRIBUTING.md)** and **[how to add photos](photos/README.md)**.
 
 ## 🫖 Behind the counter
 

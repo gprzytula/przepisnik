@@ -2,7 +2,7 @@
 import T from '../../components/T.astro';
 import Layout from '../../layouts/Layout.astro';
 import { DEFAULT_FRYING, formatAmount, parseQty, recipeIngredients } from '../../lib/amounts.ts';
-import { calories } from '../../lib/calories.ts';
+import { calories, ingredientKcal } from '../../lib/calories.ts';
 import { loadData } from '../../lib/data.ts';
 import { gaps } from '../../lib/gaps.ts';
 import { formatMinutes, mealWord, recipeEquipment, recipeTime } from '../../lib/format.ts';
@@ -68,13 +68,13 @@ const listed = (other: Recipe) =>
     <div class="facts">
       {
         perServing !== undefined ? (
-          <p>
+          <p class="kcal">
             {about && <T text={{ pl: 'ok.', en: 'about' }} />} {Math.round(perServing)} kcal /{' '}
             <T text={{ pl: 'porcja', en: 'serving' }} />
           </p>
         ) : (
           total !== undefined && (
-            <p>
+            <p class="kcal">
               {about && <T text={{ pl: 'ok.', en: 'about' }} />}{' '}
               <span data-kcal={total}>{Math.round(total)}</span> kcal{' '}
               <T text={{ pl: 'całość', en: 'in total' }} />
@@ -84,7 +84,7 @@ const listed = (other: Recipe) =>
       }
       {
         about && (
-          <p>
+          <p class="kcal">
             <T text={{ pl: 'bez:', en: 'without:' }} />{' '}
             {missing.map((id, i) => (
               <Fragment set:text={i > 0 ? ', ' : ''} />
@@ -120,13 +120,13 @@ const listed = (other: Recipe) =>
 
     {
       todo.length > 0 && (
-        <aside class="gaps">
+        <aside class:list={['gaps', { kcal: todo.every((gap) => gap.kcal) }]}>
           <h2>
             <span aria-hidden="true">⚠</span> <T text={{ pl: 'Do uzupełnienia', en: 'To fill in' }} />
           </h2>
           <ul>
             {todo.map((gap) => (
-              <li><T text={gap} /></li>
+              <li class:list={{ kcal: gap.kcal }}><T text={gap} /></li>
             ))}
           </ul>
         </aside>
@@ -188,7 +188,10 @@ const listed = (other: Recipe) =>
           <>
             {part.name && <h3><T text={part.name} /></h3>}
             <ul class="ingredients">
-              {part.ingredients.map(({ id, qty, unit, optional, note }) => (
+              {part.ingredients.map((ingredient) => {
+                const { id, qty, unit, optional, note } = ingredient;
+                const kcal = ingredientKcal(ingredient, catalog);
+                return (
                 <li>
                   <span>
                     <T text={catalog[id].name} />
@@ -209,11 +212,32 @@ const listed = (other: Recipe) =>
                       !catalog[id].custom && <T text={{ pl: 'do smaku', en: 'to taste' }} />
                     )}
                   </span>
+                  <span class="kcal each">
+                    {kcal === undefined ? (
+                      '—'
+                    ) : (
+                      <>
+                        {optional && '('}
+                        <span data-kcal={kcal}>{Math.round(kcal)}</span> kcal
+                        {optional && ')'}
+                      </>
+                    )}
+                  </span>
                 </li>
-              ))}
+                );
+              })}
             </ul>
           </>
         ))
+      }
+      {
+        total !== undefined && (
+          <p class="kcal whole">
+            <T text={{ pl: 'Cały przepis:', en: 'Whole recipe:' }} />{' '}
+            {about && <T text={{ pl: 'ok.', en: 'about' }} />}{' '}
+            <span data-kcal={total}>{Math.round(total)}</span> kcal
+          </p>
+        )
       }
     </section>
 

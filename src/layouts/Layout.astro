@@ -46,11 +46,35 @@ const titleEn = en || pl;
           return phone?.toLowerCase().startsWith('en') ? 'en' : 'pl';
         };
 
-        set(current());
-        document.addEventListener('DOMContentLoaded', () => set(current()));
-        // A page restored by the back button may have the old language.
-        addEventListener('pageshow', () => set(current()));
+        // Calories stay hidden until asked for.
+        const showKcal = (on) => {
+          root.toggleAttribute('data-show-kcal', on);
+          document.querySelector('[data-toggle-kcal]')?.setAttribute('aria-pressed', on);
+        };
+        const kcalSaved = () => {
+          try {
+            return localStorage.getItem('kcal') === 'on';
+          } catch {}
+          return false;
+        };
+        const restore = () => {
+          set(current());
+          showKcal(kcalSaved());
+        };
+
+        restore();
+        document.addEventListener('DOMContentLoaded', restore);
+        // A page restored by the back button may have the old choices.
+        addEventListener('pageshow', restore);
         document.addEventListener('click', (event) => {
+          if (event.target.closest('[data-toggle-kcal]')) {
+            const on = !root.hasAttribute('data-show-kcal');
+            try {
+              localStorage.setItem('kcal', on ? 'on' : 'off');
+            } catch {}
+            showKcal(on);
+            return;
+          }
           const lang = event.target.closest('[data-set-lang]')?.dataset.setLang;
           if (!lang) return;
           try {
@@ -69,6 +93,7 @@ const titleEn = en || pl;
     <header>
       <slot name="header" />
       <div class="switch">
+        <button type="button" data-toggle-kcal aria-pressed="false">kcal</button>
         <button type="button" data-set-lang="pl" aria-label="Polski">PL</button>
         <button type="button" data-set-lang="en" aria-label="English">EN</button>
       </div>

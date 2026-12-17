@@ -14,7 +14,7 @@ Status: everything described here is built. What is missing in a recipe is shown
 | Author | The owner, and approved GitHub accounts through issues, which are added automatically (see `CONTRIBUTING.md`). Others send a message. |
 | Household | Two people. One meal = 2 servings. |
 | Languages | PL/EN switch. Ingredients, units, equipment and phases are always translated. Text that exists in only one language is shown in that language. |
-| Calories | Calculated from the ingredient catalog. A number typed in the recipe overrides the calculation. |
+| Calories | Calculated from the ingredient catalog. A number typed in the recipe overrides the calculation. Hidden until the **kcal** button is pressed. |
 | Look | Cute, pastel, very readable. It does not have to be perfect. |
 
 ## Files
@@ -64,7 +64,9 @@ If a recipe needs a different amount, the part lists its own `ingredients`, whic
 
 ## Screens
 
-There are four screens. The PL/EN switch is in the header of each.
+There are four screens. The header of each has the PL/EN switch and a **kcal** button.
+
+The **kcal** button shows and hides all calorie information: numbers on cards and recipes, "without: ...", and the "calories: ..." lines under "To fill in" (a box or card mark with only such lines is hidden too). It starts off. The calorie field of the add form is always there.
 
 **1. Recipe list** (`/`)
 
@@ -76,7 +78,7 @@ There are four screens. The PL/EN switch is in the header of each.
  +-------------+  +-------------+
  |   (icon)    |  |   (icon)    |
  | Bibimguksu  |  | Kimchi      |
- | 577 kcal    |  | pancake     |
+ |             |  | pancake     |
  +-------------+  +-------------+
 ```
 
@@ -90,7 +92,7 @@ There are four screens. The PL/EN switch is in the header of each.
  <- back                    PL | EN
             (icon)
          Kimchi pancake
-  355 kcal / serving   2 pancakes
+  2 pancakes
   Servings:  [-]  2  [+]   = 1 meal
  ----------------------------------
   You need:  board  bowl  frying pan
@@ -106,6 +108,7 @@ There are four screens. The PL/EN switch is in the header of each.
 ```
 
 - Steps come after the ingredients, each on the background color of its phase with the phase name. No steps: the section is hidden.
+- With **kcal** on: calories per serving under the title, a number beside every ingredient for the amount shown, and the whole recipe's total under the list. An optional ingredient's number is in brackets and not in the total; one that cannot be counted shows "—". A typed `kcal_per_serving` need not equal the sum of the ingredients.
 - Changing servings scales all amounts. The meal count is servings / 2 and is shown only for main dishes. Without `servings`, scale with ×½, ×1, ×2 instead.
 - Show amounts as fractions (¼, ⅓, ½, ⅔, ¾) for spoons, cups and pieces. Ranges scale at both ends.
 - Amounts come after the ingredient name ("cebula: 4 szt."), which avoids Polish grammar cases.
@@ -149,7 +152,7 @@ Expected results with the current data, to use as tests:
 
 **Missing information** is shown on the recipe under "To fill in", and marked on its card: no time, no servings for a main dish, an ingredient amount that calories need, and every `review` question.
 
-**Saved on the phone** (local storage): language, shopping list, ticks, last surprise. Nothing is sent anywhere. The first language follows the phone, with Polish as the fallback.
+**Saved on the phone** (local storage): language, the kcal button, shopping list, ticks, last surprise. Nothing is sent anywhere. The first language follows the phone, with Polish as the fallback.
 
 ## Look
 

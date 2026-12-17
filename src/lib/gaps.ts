@@ -2,9 +2,12 @@ import { calories } from './calories.ts';
 import { recipeTime } from './format.ts';
 import type { CatalogEntry, Recipe, Text } from './types.ts';
 
+/** `kcal` marks a line that is only about calories, hidden while they are. */
+export type Gap = Text & { kcal?: true };
+
 /** What is still unknown about a recipe, so the app can ask for it to be filled in. */
-export function gaps(recipe: Recipe, catalog: Record<string, CatalogEntry>): Text[] {
-  const found: Text[] = [];
+export function gaps(recipe: Recipe, catalog: Record<string, CatalogEntry>): Gap[] {
+  const found: Gap[] = [];
   if (!recipeTime(recipe)) found.push({ pl: 'czas przygotowania', en: 'cooking time' });
   if (recipe.category === 'main' && recipe.servings === undefined) {
     found.push({ pl: 'liczba porcji', en: 'number of servings' });
@@ -13,11 +16,11 @@ export function gaps(recipe: Recipe, catalog: Record<string, CatalogEntry>): Tex
     const { name, custom, added } = catalog[id];
     const { pl, en } = name;
     if (custom) {
-      found.push({ pl: `kalorie: „${pl ?? en}” nie ma w katalogu`, en: `calories: "${en ?? pl}" is not in the catalog` });
+      found.push({ pl: `kalorie: „${pl ?? en}” nie ma w katalogu`, en: `calories: "${en ?? pl}" is not in the catalog`, kcal: true });
       continue;
     }
     if (added !== undefined) {
-      found.push({ pl: `kalorie: brak danych dla „${pl ?? en}”`, en: `calories: no data for "${en ?? pl}"` });
+      found.push({ pl: `kalorie: brak danych dla „${pl ?? en}”`, en: `calories: no data for "${en ?? pl}"`, kcal: true });
       continue;
     }
     found.push({ pl: `ilość: ${pl ?? en}`, en: `amount: ${en ?? pl}` });

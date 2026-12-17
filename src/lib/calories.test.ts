@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { calories } from './calories.ts';
+import { calories, ingredientKcal } from './calories.ts';
 import { loadData } from './data.ts';
 
 const { recipes, catalog } = loadData();
@@ -43,4 +43,12 @@ test('a typed number overrides the calculation', () => {
     perServing: 500,
     missing: [],
   });
+});
+
+test('calories of one ingredient line', () => {
+  const made = { flour: { name: { en: 'flour' }, kcal: 300, grams: { cup: 100 }, aisle: 'dry' } };
+  assert.equal(ingredientKcal({ id: 'flour', qty: '1-2', unit: 'cup' }, made), 450);
+  assert.equal(ingredientKcal({ id: 'flour', qty: 50, unit: 'g' }, made), 150);
+  assert.equal(ingredientKcal({ id: 'flour' }, made), undefined);
+  assert.equal(ingredientKcal({ id: 'flour', qty: 1, unit: 'tbsp' }, made), undefined);
 });

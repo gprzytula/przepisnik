@@ -1,5 +1,5 @@
 import { recipeIngredients, toGrams, unitGrams } from './amounts.ts';
-import type { CatalogEntry, Recipe } from './types.ts';
+import type { CatalogEntry, Ingredient, Recipe } from './types.ts';
 
 export interface Calories {
   /** kcal for the whole recipe, not rounded. */
@@ -8,6 +8,17 @@ export interface Calories {
   perServing?: number;
   /** Ids of ingredients that are not counted and worth naming. */
   missing: string[];
+}
+
+/** kcal of one ingredient line, not rounded. Undefined when it cannot be counted. */
+export function ingredientKcal(
+  { id, qty, unit }: Ingredient,
+  catalog: Record<string, CatalogEntry>,
+): number | undefined {
+  const entry = catalog[id];
+  if (entry.custom || qty === undefined || unit === undefined) return undefined;
+  if (entry.kcal === undefined || unitGrams(unit, entry) === undefined) return undefined;
+  return (toGrams(qty, unit, entry) * entry.kcal) / 100;
 }
 
 export function calories(recipe: Recipe, catalog: Record<string, CatalogEntry>): Calories {
@@ -22,7 +33,8 @@ export function calories(recipe: Recipe, catalog: Record<string, CatalogEntry>):
   const missing = new Set<string>();
   // An amount that cannot be turned into calories at all.
   let unknown = false;
-  for (const { id, qty, unit, optional } of recipeIngredients(recipe)) {
+  for (const ingredient of recipeIngredients(recipe)) {
+    const { id, qty, unit, optional } = ingredient;
     const entry = catalog[id];
     // Optional ingredients are left out on purpose, so they are not "missing".
     if (optional) continue;
@@ -35,12 +47,13 @@ export function calories(recipe: Recipe, catalog: Record<string, CatalogEntry>):
       if (!entry.negligible) missing.add(id);
       continue;
     }
-    if (entry.kcal === undefined || unitGrams(unit, entry) === undefined) {
+    const kcal = ingredientKcal(ingredient, catalog);
+    if (kcal === undefined) {
       unknown = true;
       missing.add(id);
       continue;
     }
-    total += (toGrams(qty, unit, entry) * entry.kcal) / 100;
+    total += kcal;
   }
 
   // With a line nobody can count, a number would be far too low to be useful.

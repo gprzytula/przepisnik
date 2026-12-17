@@ -156,16 +156,16 @@ const times = [15, 30, 60, 120];
               <T text={recipe.title} />
             </span>
             {perServing !== undefined ? (
-              <span>{Math.round(perServing)} kcal</span>
+              <span class="kcal">{Math.round(perServing)} kcal</span>
             ) : (
               total !== undefined && (
-                <span>
+                <span class="kcal">
                   {Math.round(total)} kcal <T text={{ pl: 'całość', en: 'in total' }} />
                 </span>
               )
             )}
             {gaps(recipe, catalog).length > 0 && (
-              <span class="gap">
+              <span class:list={['gap', { kcal: gaps(recipe, catalog).every((gap) => gap.kcal) }]}>
                 <span aria-hidden="true">⚠</span> <T text={{ pl: 'do uzupełnienia', en: 'to fill in' }} />
               </span>
             )}

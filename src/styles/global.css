@@ -42,6 +42,10 @@ html[data-lang='en'] [data-l='pl'] {
   display: none;
 }
 
+html:not([data-show-kcal]) .kcal {
+  display: none !important;
+}
+
 body {
   margin: 0;
   background: var(--bg);
@@ -322,12 +326,29 @@ article h1 {
 .ingredients li {
   display: flex;
   justify-content: space-between;
-  gap: 16px;
+  gap: 12px;
   padding: 8px 0;
 }
 
 .ingredients li + li {
   border-top: 1px solid #eadfe6;
+}
+
+.ingredients li > span:first-child {
+  flex: 1;
+}
+
+.each {
+  flex: none;
+  min-width: 4.5rem;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.whole {
+  margin: 12px 16px 0;
+  font-weight: 700;
+  text-align: right;
 }
 
 .amount {

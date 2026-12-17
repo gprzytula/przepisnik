@@ -1,0 +1,23 @@
+title: { pl: Naleśniki, en: Polish crêpes }
+category: main
+icon: crepes
+servings: 2
+makes: { qty: 7, pl: naleśników, en: crêpes }
+equipment: [bowl, frying-pan]
+parts:
+  - ingredients:
+      - { id: wheat-flour, qty: 3/4, unit: cup }
+      - { id: milk, qty: 1/2, unit: cup }
+      - { id: water, qty: 1/2, unit: cup, note: { pl: gazowana, en: sparkling } }
+      - { id: egg, qty: 1, unit: pcs }
+      - { id: sugar, qty: 1, unit: tsp }
+      - { id: salt, qty: 1, unit: pinch }
+      - { id: rapeseed-oil, qty: 2, unit: tbsp }
+  - type: frying
+steps:
+  - phase: prep
+    equipment: [bowl]
+    text: { pl: "Wszystkie składniki włożyć do miski i mieszać, aż powstanie lejące, gładkie ciasto.", en: "Put everything in a bowl and mix into a smooth, runny batter." }
+  - phase: fry
+    equipment: [frying-pan]
+    text: { pl: "Na patelni rozgrzać niewielką ilość oleju lub masła, wlać chochlę ciasta i usmażyć. Powtórzyć z resztą ciasta.", en: "Heat a little oil or butter in a frying pan, pour in a ladle of batter and fry. Repeat with the rest of the batter." }

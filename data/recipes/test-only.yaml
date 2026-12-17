@@ -1,0 +1,32 @@
+title:
+  pl: Test only
+category: side
+icon: cucumber
+color: pink
+issue: 5
+servings: 2
+time:
+  total: 25
+source: miniuszki
+parts:
+  - ingredients:
+      - id: salt
+        qty: 1
+        unit: tbsp
+      - id: oyster-sauce
+        qty: 1/3
+        unit: tbsp
+      - id: chicken-cutlet
+        qty: 2
+        unit: pcs
+  - type: frying
+steps:
+  - phase: prep
+    text:
+      pl: pomieszkac sos
+  - phase: prep
+    text:
+      pl: ubic kotlety
+  - phase: fry
+    text:
+      pl: kotlety na patelni

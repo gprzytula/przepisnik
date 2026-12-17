@@ -1,0 +1,78 @@
+---
+name: add-recipe
+description: Add a recipe to Przepisnik and draw its cute icon. Use whenever someone gives a recipe to add (typed or pasted notes, a notebook photo, ingredients and steps in Polish or English, even rough or with typos), asks for a new or better recipe icon, or says "dodaj przepis", even if they do not mention the skill.
+---
+
+# Add a recipe
+
+For work in this repository by the owner or the owner's agent. Someone without the repo opens a GitHub
+issue instead (see `CONTRIBUTING.md`).
+
+## 1. Prepare
+
+- `git pull --ff-only`: the "Add recipe" workflow commits to `main` by itself.
+- Read the "Recipe format" section of `DESIGN.md`. Take keys for categories, tags, units, phases and
+  equipment from `data/labels.yaml`, and ingredient ids from `data/ingredients.yaml`.
+- Check that the recipe is not already in `data/recipes/`.
+
+## 2. Write `data/recipes/<id>.yaml`
+
+The id is the Polish name in lowercase, without Polish letters, with hyphens (`nalesniki`).
+
+- Write Polish and English. Fix typos, keep the meaning.
+- Do not invent amounts, times or steps. Leave them out and add a `review` note where one is needed.
+- Frying oil goes in its own part, `- type: frying` (1 tbsp unless the notes say otherwise). Oil used in
+  a batter or sauce stays in the normal part.
+- A new ingredient goes into `data/ingredients.yaml` with a typical calorie value, a shop section and
+  weights for the units used.
+- The repo is public. Leave out surnames and remarks about the family (such as who eats how much).
+  Sources are written like `{ pl: Mama An, en: Mom An }`.
+- A recipe with an `issue:` field is rewritten when that issue is edited. Tell the user if you change one.
+
+## 3. Picture
+
+With a photo: run `scripts/add-photo.ps1 -Photo <file> -RecipeId <id>`, which removes the location data,
+and set `image: <id>.jpg`. Never copy a photo in by hand.
+
+Without one: set `icon:`. Reuse an icon only if it really looks like this dish. Otherwise draw
+`icons/<name>.svg`. A shared generic icon makes different dishes look the same, so leave the generic one
+as it is and add a new one.
+
+### Icon style
+
+Start from this and look at `icons/crepes.svg` and `icons/kimchi-stew.svg`:
+
+```svg
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" stroke="#3B3340" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">...<path d="M27 40 h.01M37 40 h.01" stroke-width="4"/><path d="M30 43 q2 2 4 0"/></svg>
+```
+
+- Dark outline and a small face (light `#FFF9F3` on a dark fill).
+- **The food must be recognisable as food**, in its real colour: a spicy dish is clearly red, peanut
+  dishes are peanut brown. Draw what tells it apart (thin noodles, rice grains, egg, chunks in a jar),
+  spilling above the bowl or plate. An empty-looking bowl with a shape on top is not enough.
+- Fill the dish (bowl, plate, lid) with `style="fill:var(--tint,#CFE6F5)"` so a recipe can recolour it.
+  Food keeps fixed colours.
+- Compare with icons of similar dishes. Two pancakes need a different shape or viewpoint, not only
+  another colour.
+- It must still read at 48 px, so prefer a few big shapes.
+
+## 4. Check
+
+```
+npm run build   # validates every recipe
+npm test
+npm run check
+```
+
+In Bash on the owner's PC, if `npm` is missing: `export PATH="$PATH:/c/Program Files/nodejs"`.
+
+Look at a new icon before showing it: run `npm run preview`, open `/przepisnik/add/`, which contains
+every icon (`input[name=icon][value="<name>"]`), and take a screenshot of it large and at 48 px. The
+offline cache can show the previous build, so unregister the service worker and clear the caches first.
+
+## 5. Publish
+
+Show the user the result and say what you left out or had to decide. A push to `main` publishes the
+public site, so commit and push only after they agree. Then check that the "Publish" run succeeds
+(`https://api.github.com/repos/gprzytula/przepisnik/actions/runs?head_sha=<sha>` works without `gh`) and
+that `/przepisnik/recipe/<id>/` loads.

@@ -31,20 +31,26 @@ parts:
       - { id: lettuce }
 steps:
   - phase: prep
+    uses: [cucumber, red-onion, red-pepper, feta]
     equipment: [board, bowl]
     text: { pl: "Ogórka pokroić w plasterki, cebulę w piórka, a paprykę w krótkie cienkie paski. Fetę podzielić na 4 kostki.", en: "Slice the cucumber, cut the onion into thin wedges and the pepper into short thin strips. Cut the feta into 4 cubes." }
   - phase: prep
+    uses: [tzatziki-sauce]
     equipment: [bowl]
     text: { pl: "Sos: skyr wymieszać z czosnkiem, koprem, pieprzem i solą. Dodać kilka kropel zalewy z fety, żeby go rozrzedzić, i spróbować.", en: "Sauce: mix the skyr with the garlic, dill, pepper and salt. Add a few drops of the feta brine to thin it, then taste." }
   - phase: prep
+    uses: [egg, chicken-seasoning, hot-paprika]
     equipment: [bowl]
     text: { pl: "Jajka rozbić w misce i wymieszać z przyprawą do kurczaka i ostrą papryką. Rozgrzać piekarnik do 200°C z termoobiegiem.", en: "Beat the eggs with the chicken seasoning and hot paprika. Heat the oven to 200°C with the fan on." }
   - phase: prep
+    uses: [chicken-breast, egg, panko]
     equipment: [bowl]
     text: { pl: "Każdą polędwiczkę obtoczyć w jajku, potem dokładnie w panko i od razu układać na ruszcie.", en: "Dip each tenderloin in the egg, coat it well in panko and put it straight on the oven rack." }
   - phase: bake
+    uses: []
     equipment: [oven]
     minutes: 12
     text: { pl: "Piec 10–12 minut.", en: "Bake for 10-12 minutes." }
   - phase: serve
+    uses: [wraps, lettuce, red-pepper, red-onion, cucumber, feta]
     text: { pl: "Na dole każdego wrapa rozsmarować sos, dołożyć sałatę, paprykę, cebulę i ogórka, wkruszyć kostkę fety i położyć 2 polędwiczki. Zawinąć najpierw od dołu, potem boki.", en: "Spread sauce on the lower part of each wrap, add lettuce, pepper, onion and cucumber, crumble over a cube of feta and lay 2 tenderloins on top. Fold up the bottom first, then the sides." }

@@ -25,15 +25,19 @@ parts:
       - { id: mustard, qty: 4, unit: tbsp, optional: true, note: { pl: "duże, ostrej", en: "big spoons, hot" } }
 steps:
   - phase: prep
+    uses: [to-add]
     equipment: [jars]
     text: { pl: "Ogórki umyć i ułożyć w słoikach z koprem, czosnkiem, gorczycą, liściem laurowym i zielem angielskim (i musztardą, jeśli ma być).", en: "Wash the cucumbers and pack them into jars with the dill, garlic, mustard seed, bay leaf and allspice (and the mustard, if using)." }
   - phase: cook
+    uses: [brine]
     equipment: [pot]
     text: { pl: Zagotować zalewę., en: Boil the brine. }
   - phase: cook
+    uses: []
     equipment: [jars]
     text: { pl: "Zalać ogórki gorącą zalewą i zakręcić słoiki.", en: "Pour the hot brine over the cucumbers and close the jars." }
   - phase: cook
+    uses: []
     equipment: [jars, pot]
     minutes: 10
     text: { pl: "Pasteryzować słoiki w garnku z wodą 10 minut.", en: "Pasteurize the jars in a pot of water for 10 minutes." }

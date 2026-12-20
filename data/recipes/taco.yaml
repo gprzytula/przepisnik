@@ -32,16 +32,21 @@ parts:
       - { id: oil, qty: 20, unit: ml }
 steps:
   - phase: fry
+    uses: [frying, garlic, cumin, beef]
     equipment: [frying-pan]
     text: { pl: "Rozgrzać olej i podsmażyć czosnek. Dodać kumin i mięso, podsmażyć.", en: "Heat the oil and fry the garlic. Add the cumin and beef and brown it." }
   - phase: prep
+    uses: [tomato]
     equipment: [board]
     text: { pl: "Pomidora sparzyć, obrać i pokroić w kostkę.", en: "Scald, peel and dice a tomato." }
   - phase: fry
+    uses: [spices, tomato-paste]
     equipment: [frying-pan]
     text: { pl: "Do mięsa dodać oregano, papryki, sól i pieprz, potem pomidora i koncentrat. Smażyć, aż będzie zbity farsz.", en: "Add oregano, paprikas, salt and pepper, then the tomato and paste. Fry until the filling is thick." }
   - phase: prep
+    uses: [avocado, tomato, red-onion, padron-pepper, coriander, lemon, salt]
     equipment: [board, bowl]
     text: { pl: "Zrobić salsę z awokado, pomidora, cebuli, papryczek, kolendry, soku z cytryny i soli.", en: "Make a salsa from the avocado, tomato, onion, Padrón peppers, coriander, lemon juice and salt." }
   - phase: serve
+    uses: [wraps, lettuce, cheddar]
     text: { pl: "Na wrapy nałożyć sałatę, farsz i salsę, posypać cheddarem.", en: "Fill the wraps with lettuce, the meat and salsa, and top with cheddar." }

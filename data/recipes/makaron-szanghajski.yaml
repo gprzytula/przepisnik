@@ -32,31 +32,40 @@ parts:
       - { id: oil, qty: 2, unit: tbsp }
 steps:
   - phase: prep
+    uses: [pork-shoulder, marinade]
     equipment: [board, bowl]
     text: { pl: "Mięso pokroić na kawałki. Wymieszać z sosem sojowym, winem, cukrem i skrobią, dobrze wmasować. Przykryć i schłodzić 10 minut.", en: "Cut the pork into bite-sized pieces. Mix with the soy sauce, wine, sugar and cornstarch, massage well, cover and chill 10 minutes." }
   - phase: prep
+    uses: [shiitake, bok-choy, garlic, spring-onion]
     equipment: [board]
     text: { pl: "Grzyby pokroić cienko (albo porwać na większe kawałki dla lepszej tekstury). Z pak choi odciąć końcówki i rozdzielić liście. Posiekać czosnek, dymkę pokroić cienko, białe i zielone części osobno.", en: "Slice the mushrooms thinly, or tear into large chunks for more texture. Trim the bok choy and separate the leaves. Chop the garlic and slice the spring onions, whites and greens apart." }
   - phase: prep
+    uses: [sauce]
     equipment: [bowl]
     text: { pl: "Składniki sosu wymieszać.", en: "Mix the sauce ingredients." }
   - phase: cook
+    uses: [udon]
     equipment: [pot]
     text: { pl: "Ugotować makaron według instrukcji na opakowaniu i odcedzić.", en: "Cook the noodles as the package says and drain." }
   - phase: fry
+    uses: [pork-shoulder, shiitake, frying]
     equipment: [frying-pan]
     minutes: 4
     text: { pl: "Na średnio dużym ogniu rozgrzać 1 łyżkę oleju w woku. Mięso smażyć bez mieszania 1 minutę, aż spód się zezłoci. Obrócić, dodać grzyby i smażyć 2-3 minuty, aż mięso będzie ugotowane. Wyjąć wszystko.", en: "Heat 1 tbsp oil in a wok over medium-high heat. Sear the pork undisturbed 1 minute until golden underneath. Flip, add the mushrooms and stir-fry 2-3 minutes until the pork is cooked. Remove everything." }
   - phase: fry
+    uses: [garlic, spring-onion, frying]
     equipment: [frying-pan]
     text: { pl: "Do tego samego woka dodać resztę oleju, czosnek i białe części dymki. Smażyć 30 sekund.", en: "Add the remaining oil to the wok with the garlic and green onion whites. Stir-fry 30 seconds until fragrant." }
   - phase: fry
+    uses: [udon]
     equipment: [frying-pan]
     minutes: 1
     text: { pl: "Dodać makaron i smażyć 1 minutę, aż każda nitka będzie w oleju.", en: "Add the noodles and stir-fry 1 minute until every noodle is coated in oil." }
   - phase: fry
+    uses: [bok-choy, shiitake, pork-shoulder, sauce]
     equipment: [frying-pan]
     minutes: 2
     text: { pl: "Dodać pak choi i smażyć 30 sekund. Wrócić mięso i grzyby, wlać sos i smażyć 1 minutę.", en: "Add the bok choy and stir-fry 30 seconds. Return the pork and mushrooms, pour in the sauce and stir-fry 1 minute." }
   - phase: serve
+    uses: [spring-onion]
     text: { pl: "Podzielić na talerze, posypać zielonymi częściami dymki.", en: "Divide onto plates and garnish with the green onion greens." }

@@ -23,16 +23,20 @@ parts:
       - { id: nutmeg, qty: 0.5, unit: tsp }
 steps:
   - phase: cook
+    uses: [main]
     equipment: [board, pot]
     minutes: 30
     text: { pl: "Cukinię, cebulę, czosnek i cukier gotować 30 minut.", en: "Cook the courgettes, onions, garlic and sugar for 30 minutes." }
   - phase: prep
+    uses: []
     equipment: [blender]
     text: { pl: Zmiksować., en: Blend. }
   - phase: cook
+    uses: [add-after-blending]
     equipment: [pot]
     minutes: 20
     text: { pl: Dodać resztę składników i gotować 20 minut., en: Add the rest and cook for 20 minutes. }
   - phase: rest
+    uses: []
     equipment: [jars]
     text: { pl: "Przełożyć do słoików, zakręcić i odstawić w kocu.", en: "Fill the jars, close them and leave wrapped in a blanket." }

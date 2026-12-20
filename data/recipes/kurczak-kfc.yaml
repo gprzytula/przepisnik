@@ -40,20 +40,26 @@ parts:
       - { id: oil, qty: 150, unit: ml, note: { pl: do głębokiego smażenia, en: for deep frying } }
 steps:
   - phase: prep
+    uses: [marinade]
     equipment: [board, bowl]
     text: { pl: "Kurczaka pokroić, dodać składniki marynaty i wymieszać.", en: "Cut up the chicken, add the marinade ingredients and mix." }
   - phase: rest
+    uses: []
     minutes: 30
     text: { pl: Odstawić na ok. 30 minut., en: Leave for about 30 minutes. }
   - phase: prep
+    uses: [coating-mix, sauce]
     equipment: [bowl]
     text: { pl: "Wymieszać składniki sosu. Część mieszanki rozrobić z wodą 1:1. Zwykle zostaje ok. 50% mąki z mieszanki.", en: "Mix the sauce. Stir part of the coating mix with water 1:1. About 50% of the flour mix is usually left over." }
   - phase: prep
+    uses: []
     equipment: [bowl]
     text: { pl: "Kurczaka zamoczyć w cieście, a potem obtoczyć w suchej mieszance.", en: "Dip the chicken in the batter, then coat it in the dry mix." }
   - phase: fry
+    uses: [frying]
     equipment: [pot]
     text: { pl: "Smażyć w głębokim oleju, najlepiej 2 razy.", en: "Deep-fry, ideally twice." }
   - phase: fry
+    uses: [chicken, sauce]
     equipment: [frying-pan]
     text: { pl: "Gotowego kurczaka podsmażyć na patelni z sosem, dokładnie wymieszać.", en: "Fry the chicken briefly in a pan with the sauce and mix well." }

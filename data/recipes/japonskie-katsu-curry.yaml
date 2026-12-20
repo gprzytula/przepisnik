@@ -32,31 +32,40 @@ parts:
       - { id: sugar, qty: 2, unit: tbsp }
 steps:
   - phase: prep
+    uses: [onion, carrot, potato]
     equipment: [board]
     text: { pl: "Cebulę kroimy w cienkie piórka, marchew i ziemniaki w kwadraty.", en: "Slice the onions thinly; dice the carrots and potatoes." }
   - phase: fry
+    uses: [carrot, potato]
     equipment: [frying-pan]
     minutes: 10
     text: { pl: Na patelni rozgrzewamy 1 łyżkę oleju. Podsmażamy marchew i ziemniaki., en: Heat 1 tbsp of oil in a frying pan. Fry the carrots and potatoes. }
   - phase: fry
+    uses: [onion]
     equipment: [pot]
     minutes: 40
     text: { pl: W garnku rozgrzewamy 3 łyżki oleju i karmelizujemy cebulę., en: Heat 3 tbsp of oil in a pot and caramelize the onions. }
   - phase: fry
+    uses: [tomato-paste, cumin]
     equipment: [pot]
     minutes: 1
     text: { pl: "Do cebuli dodajemy koncentrat i kumin, mieszamy i smażymy.", en: "Add the tomato paste and cumin to the onions, stir and fry." }
   - phase: cook
+    uses: [water, stock-cube, soy-sauce, worcestershire@main, potato, carrot]
     equipment: [pot]
     minutes: 30
     text: { pl: "Dodajemy wodę, kostki rosołowe, sos sojowy, sos Worcestershire, ziemniaki i marchew. Mieszamy, przykrywamy i gotujemy na średnim ogniu.", en: "Add the water, stock cubes, soy sauce, Worcestershire sauce, potatoes and carrots. Stir, cover and cook over medium heat." }
   - phase: cook
+    uses: [curry-roux, butter]
     equipment: [pot, blender]
     text: { pl: "Zdejmujemy z ognia. Dodajemy masło i kostkę curry, mieszamy, aż się rozpuszczą. Blendujemy na gładko.", en: "Take off the heat. Add the butter and curry roux and stir until melted. Blend until smooth." }
   - phase: prep
+    uses: [tonkatsu-sauce]
     equipment: [bowl]
     text: { pl: Mieszamy składniki sosu tonkatsu., en: Mix the tonkatsu sauce. }
   - phase: cook
+    uses: [to-serve]
     text: { pl: Przygotowujemy kotlety i ryż., en: Prepare the cutlets and rice. }
   - phase: serve
+    uses: []
     text: { pl: "Podajemy i polewamy sosem do curry, a kotlety sosem tonkatsu.", en: "Serve, pour the curry sauce over the top and the tonkatsu sauce on the cutlets." }

@@ -475,6 +475,42 @@ article h1 {
   font-weight: 700;
 }
 
+/* The amounts a step needs, folded under it until tapped. */
+.steps .uses {
+  margin-top: 4px;
+}
+
+.steps .uses summary {
+  display: flex;
+  align-items: center;
+  min-height: 48px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.steps .uses ul {
+  padding: 4px 12px;
+  border-radius: var(--radius);
+  background: rgb(255 255 255 / 60%);
+}
+
+.steps .uses li {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 0;
+  border-radius: 0;
+  background: none;
+}
+
+.steps .uses li + li {
+  border-top: 1px solid rgb(59 51 64 / 20%);
+}
+
+.steps .uses li > span:first-child {
+  flex: 1;
+}
+
 .links {
   display: grid;
   gap: 8px;

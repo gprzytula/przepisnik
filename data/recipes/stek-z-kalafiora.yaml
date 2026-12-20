@@ -38,32 +38,38 @@ parts:
       - { id: water, optional: true, note: { pl: w razie potrzeby, en: if needed } }
 steps:
   - phase: prep
+    uses: [cauliflower]
     equipment: [board]
     text:
       pl: Kalafiory obrać z liści, odciąć wystający głąb, umyć i dobrze osuszyć. Każdy przekroić na pół wzdłuż głąba.
       en: Remove the leaves and the protruding stalk, wash the cauliflowers and dry them well. Cut each in half through the stalk.
   - phase: prep
+    uses: []
     equipment: [board]
     text:
       pl: Z każdej połówki wykroić jeden plaster grubości 2-2,5 cm, razem z głąbem. Resztę różyczek zużyć do czegoś innego.
       en: Cut one 2-2.5 cm thick slice from each half, keeping the stalk. Use the remaining florets for something else.
   - phase: prep
+    uses: [olive-oil@main, honey@main, spices]
     equipment: [bowl]
     text:
       pl: Surowe steki dokładnie posmarować z obu stron oliwą i miodem. Przyprawy wymieszać i posypać nimi steki, mniej od spodu, więcej od góry.
       en: Brush the raw steaks well on both sides with olive oil and honey. Mix the spices and sprinkle them on, less underneath and more on top.
   - phase: bake
+    uses: []
     equipment: [oven]
     minutes: 35
     text:
       pl: Ułożyć bezpośrednio na najcieńszej blaszce. Piec 30-35 min w 180 stopniach (góra-dół) lub 170 (termoobieg), na środku piekarnika lub trochę niżej. Nie obracać; czasem posmarować olejem, który spłynął.
       en: Lay them straight on your thinnest baking tray. Bake 30-35 min at 180°C (top and bottom heat) or 170°C (fan), in the middle of the oven or a bit lower. Do not flip; now and then brush with the oil from the tray.
   - phase: bake
+    uses: []
     equipment: [oven]
     text:
       pl: Na ostatnie kilka minut włączyć grzałkę od góry, żeby steki się zrumieniły.
       en: Switch on the top grill for the last few minutes to brown them.
   - phase: serve
+    uses: [to-serve, sesame-sauce]
     text:
       pl: Posypać sezamem, natką i granatem. Na sos wymieszać tahini, sok z cytryny, miód i odrobinę oliwy, w razie potrzeby rozrzedzić wodą. Dobre na ciepło i na zimno.
       en: Top with sesame, parsley and pomegranate. For the sauce, mix tahini, lemon juice, honey and a little olive oil, thinning with water if needed. Good warm or cold.

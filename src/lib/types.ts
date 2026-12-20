@@ -27,6 +27,8 @@ export interface Step {
   phase: string;
   equipment?: string[];
   minutes?: number;
+  /** Ingredient ids whose amounts are shown under the step. Without it they are found in the text. */
+  uses?: string[];
 }
 
 export interface Recipe {

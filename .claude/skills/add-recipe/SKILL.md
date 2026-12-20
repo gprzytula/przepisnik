@@ -23,6 +23,8 @@ The id is the Polish name in lowercase, without Polish letters, with hyphens (`n
 - Do not invent amounts, times or steps. Leave them out and add a `review` note where one is needed.
 - Frying oil goes in its own part, `- type: frying` (1 tbsp unless the notes say otherwise). Oil used in
   a batter or sauce stays in the normal part.
+- Every step gets `uses: [...]`: the ingredients whose amounts show under it (ids, a group such as `sauce`,
+  or `id@group`; `[]` for none). See "Step amounts" in DESIGN.md.
 - A new ingredient goes into `data/ingredients.yaml` with a typical calorie value, a shop section and
   weights for the units used.
 - The repo is public. Leave out surnames and remarks about the family (such as who eats how much).

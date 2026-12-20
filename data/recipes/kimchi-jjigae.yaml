@@ -25,20 +25,26 @@ parts:
       - { id: garlic, qty: 1, unit: clove }
 steps:
   - phase: prep
+    uses: [pork-belly, onion, shiitake, tofu]
     equipment: [board]
     text: { pl: "Boczek pokroić w słupki, cebulę w piórka, grzyby w paski, a tofu w kostkę.", en: "Cut the pork belly into sticks, the onion into slivers, the mushrooms into strips and the tofu into cubes." }
   - phase: prep
+    uses: [sauce]
     equipment: [bowl]
     text: { pl: Wymieszać składniki sosu., en: Mix the sauce. }
   - phase: cook
+    uses: [pork-belly, onion, kimchi]
     equipment: [pot]
     text: { pl: "W garnku podsmażyć boczek, dodać cebulę i kimchi, smażyć chwilę.", en: "Fry the pork belly in a pot, add the onion and kimchi and fry for a moment." }
   - phase: cook
+    uses: [shiitake, kimchi-juice, water, sauce]
     equipment: [pot]
     text: { pl: "Dodać grzyby, sok z kimchi, wodę i pastę z sosem, wymieszać i zagotować.", en: "Add the mushrooms, kimchi juice, water and the sauce, stir and bring to the boil." }
   - phase: cook
+    uses: [tofu]
     equipment: [pot]
     minutes: 25
     text: { pl: Dodać tofu i gotować ok. 25 minut., en: Add the tofu and cook for about 25 minutes. }
   - phase: serve
+    uses: [spring-onion, rice]
     text: { pl: Podać z dymką i ryżem., en: Serve with spring onion and rice. }

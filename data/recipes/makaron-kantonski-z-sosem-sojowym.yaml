@@ -27,25 +27,32 @@ parts:
       - { id: oil, qty: 2, unit: tbsp }
 steps:
   - phase: prep
+    uses: [garlic, spring-onion]
     equipment: [board]
     text: { pl: "Posiekać czosnek. Dymkę pokroić na kawałki po 5 cm, białe i zielone części osobno, białe przekroić wzdłuż na pół. Kiełki opłukać (końcówki można obciąć).", en: "Chop the garlic. Cut the spring onions into 5 cm (2 inch) pieces, whites and greens apart, and halve the whites lengthwise. Rinse the bean sprouts and trim the ends if you like." }
   - phase: prep
+    uses: [sauce]
     equipment: [bowl]
     text: { pl: "Składniki sosu dobrze wymieszać.", en: "Mix the sauce ingredients well." }
   - phase: cook
+    uses: [fresh-noodles]
     equipment: [pot]
     text: { pl: "Ugotować makaron według instrukcji, odcedzić i wymieszać z odrobiną oleju, żeby się nie sklejał.", en: "Cook the noodles as the package says, drain and toss with a little oil so they do not stick." }
   - phase: fry
+    uses: [garlic, spring-onion, frying]
     equipment: [frying-pan]
     minutes: 2
     text: { pl: "Na średnio dużym ogniu rozgrzać olej na dużej patelni lub woku. Czosnek i białe części dymki smażyć 2 minuty, aż zaczną pachnieć.", en: "Heat the oil in a large wok or pan over medium-high heat. Sauté the garlic and green onion whites 2 minutes until fragrant." }
   - phase: fry
+    uses: [fresh-noodles]
     equipment: [frying-pan]
     minutes: 3
     text: { pl: "Dodać makaron i smażyć 1 minutę, mieszając. Przestać mieszać i zostawić na 2 minuty, aż spód lekko się zrumieni.", en: "Add the noodles and stir-fry 1 minute to coat in the oil. Stop stirring and let them sit 2 minutes until lightly charred underneath." }
   - phase: fry
+    uses: [sauce, spring-onion, bean-sprouts]
     equipment: [frying-pan]
     minutes: 3
     text: { pl: "Wlać wymieszany sos i mieszać 2 minuty. Dodać zielone części dymki i kiełki, smażyć jeszcze 1 minutę.", en: "Stir the sauce and pour it in, toss 2 minutes until coated. Add the green onion greens and bean sprouts and stir-fry 1 more minute." }
   - phase: serve
+    uses: [sesame-oil, salt]
     text: { pl: "Zdjąć z ognia, dodać olej sezamowy i wymieszać. Dosolić do smaku i podzielić do misek.", en: "Take off the heat, add the sesame oil and toss. Add salt if needed and divide into bowls." }

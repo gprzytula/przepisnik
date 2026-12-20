@@ -18,8 +18,10 @@ parts:
   - type: frying
 steps:
   - phase: prep
+    uses: [main]
     equipment: [bowl]
     text: { pl: "Wszystkie składniki włożyć do miski i mieszać, aż powstanie lejące, gładkie ciasto.", en: "Put everything in a bowl and mix into a smooth, runny batter." }
   - phase: fry
+    uses: [frying]
     equipment: [frying-pan]
     text: { pl: "Na patelni rozgrzać niewielką ilość oleju lub masła, wlać chochlę ciasta i usmażyć. Powtórzyć z resztą ciasta.", en: "Heat a little oil or butter in a frying pan, pour in a ladle of batter and fry. Repeat with the rest of the batter." }

@@ -19,5 +19,6 @@ parts:
       - { id: sesame, optional: true }
 steps:
   - phase: prep
+    uses: [main]
     equipment: [bowl]
     text: { pl: "Wymieszać wszystkie składniki w miseczce, posypać dymką i sezamem.", en: "Mix everything in a small bowl and sprinkle with spring onion and sesame." }

@@ -31,21 +31,27 @@ parts:
       - { id: oil, qty: 20, unit: ml }
 steps:
   - phase: rest
+    uses: [rice-noodles]
     equipment: [bowl]
     minutes: 15
     text: { pl: Makaron namoczyć w gorącej wodzie przez 15 minut., en: Soak the noodles in hot water for 15 minutes. }
   - phase: prep
+    uses: [chicken, marinade]
     equipment: [board, bowl]
     text: { pl: "Mięso pokroić, dodać 5-10 ml oleju, łyżkę sosu sojowego i pieprz, wymieszać i odłożyć.", en: "Cut the chicken, add 5-10 ml oil, a spoon of soy sauce and pepper, mix and set aside." }
   - phase: prep
+    uses: [garlic, shallot, peanuts, sauce]
     equipment: [board, bowl]
     text: { pl: "Czosnek posiekać, szalotkę pokroić w cienkie plasterki, orzechy rozgnieść. Wymieszać składniki sosu.", en: "Chop the garlic, slice the shallot thinly, crush the peanuts. Mix the sauce." }
   - phase: fry
+    uses: [chicken, shallot, garlic]
     equipment: [frying-pan]
     text: { pl: "Podsmażyć kurczaka, wlać 10 ml oleju, dodać szalotkę i czosnek i zeszklić.", en: "Fry the chicken, add 10 ml oil, then the shallot and garlic and soften them." }
   - phase: fry
+    uses: [egg, rice-noodles]
     equipment: [frying-pan]
     text: { pl: "Dodać jajka, gdy się zetną, wymieszać. Dodać makaron z wodą, która została na rękach, i smażyć.", en: "Add the eggs and stir once set. Add the noodles with the water that clings to your hands and fry." }
   - phase: fry
+    uses: [sauce, bean-sprouts, peanuts]
     equipment: [frying-pan]
     text: { pl: "Dodać sos i smażyć, aż makaron będzie miękki. Dodać kiełki i orzechy.", en: "Add the sauce and fry until the noodles are soft. Add the sprouts and peanuts." }

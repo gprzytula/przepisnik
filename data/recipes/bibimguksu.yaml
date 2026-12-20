@@ -27,17 +27,22 @@ parts:
       - { id: rice-vinegar, qty: 2, unit: tbsp }
 steps:
   - phase: prep
+    uses: [sauce]
     equipment: [bowl]
     text: { pl: "Wymieszać składniki sosu.", en: "Mix the sauce." }
   - phase: cook
+    uses: [egg]
     equipment: [pot]
     text: { pl: "Ugotować jajka.", en: "Boil the eggs." }
   - phase: prep
+    uses: [carrot, cucumber, lettuce, chives, kimchi]
     equipment: [board]
     text: { pl: "Pokroić marchew, ogórek, sałatę, kimchi i szczypiorek.", en: "Cut the carrot, cucumber, lettuce, kimchi and chives." }
   - phase: cook
+    uses: [noodles]
     equipment: [pot]
     text: { pl: "Ugotować makaron i przelać zimną wodą.", en: "Cook the noodles and rinse them in cold water." }
   - phase: serve
+    uses: [noodles, nori, sauce]
     equipment: [bowl]
     text: { pl: "Wymieszać makaron z sosem, podać z dodatkami i nori.", en: "Toss the noodles with the sauce and serve with the toppings and nori." }

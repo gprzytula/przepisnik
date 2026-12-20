@@ -22,19 +22,26 @@ parts:
       - { id: fruit, qty: 500, unit: g }
 steps:
   - phase: prep
+    uses: [base]
     text: { pl: "Dno tortownicy (24 cm) wyłożyć papierem, a następnie biszkoptami.", en: "Line the bottom of a 24 cm springform tin with paper, then with sponge biscuits." }
   - phase: prep
+    uses: [jelly@filling, water@filling]
     equipment: [bowl]
     text: { pl: "Masa: w 400 ml zagotowanej wody rozpuścić 2 galaretki cytrynowe i ostudzić.", en: "Filling: dissolve the 2 lemon jellies in 400 ml of boiled water and let it cool." }
   - phase: prep
+    uses: [homogenised-cheese]
     equipment: [bowl]
     text: { pl: "Do serków wlać przestudzoną galaretkę i mieszać rózgą kuchenną.", en: "Pour the cooled jelly into the cheese and mix with a whisk." }
   - phase: rest
+    uses: []
     text: { pl: "Masę wylać do tortownicy i wstawić do lodówki.", en: "Pour the filling into the tin and put it in the fridge." }
   - phase: prep
+    uses: [jelly@topping, water@topping]
     equipment: [bowl]
     text: { pl: "Góra: galaretkę truskawkową rozpuścić w 350 ml wrzątku i ostudzić, aż zacznie tężeć.", en: "Topping: dissolve the strawberry jelly in 350 ml of boiling water and let it cool until it starts to set." }
   - phase: serve
+    uses: [fruit, jelly@topping]
     text: { pl: "Gdy masa zastygnie, ułożyć owoce i zalać tężejącą galaretką truskawkową.", en: "Once the filling has set, arrange the fruit on top and pour over the thickening strawberry jelly." }
   - phase: rest
+    uses: []
     text: { pl: "Wstawić sernik do lodówki na całą noc.", en: "Leave the cheesecake in the fridge overnight." }

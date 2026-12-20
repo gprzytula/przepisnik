@@ -31,30 +31,39 @@ parts:
       - { id: oil, qty: 1, unit: tbsp }
 steps:
   - phase: cook
+    uses: [pork-shoulder, beef-stewing]
     equipment: [pot]
     minutes: 90
     text: { pl: "Mięso ugotować do miękkości i ostudzić.", en: "Boil the meat until soft and let it cool." }
   - phase: fry
+    uses: [onion]
     equipment: [board, frying-pan]
     text: { pl: "Cebulę posiekać i zeszklić na złoto.", en: "Chop the onion and fry until golden." }
   - phase: prep
+    uses: [meat-filling]
     equipment: [bowl]
     text: { pl: "Mięso zmielić z cebulą, dodać bulion i doprawić.", en: "Mince the meat with the onion, add the stock and season." }
   - phase: prep
+    uses: [yeast-mixture]
     equipment: [bowl]
     text: { pl: "Drożdże rozpuścić w ciepłej wodzie z cukrem.", en: "Dissolve the yeast in the warm water with the sugar." }
   - phase: prep
+    uses: [yeast-mixture, wheat-flour, egg, salt@main]
     equipment: [bowl]
     text: { pl: Dodać drożdże do mąki z solą i jajkiem., en: Add the yeast to the flour with the salt and egg. }
   - phase: prep
+    uses: []
     equipment: [bowl]
     text: { pl: "Stopniowo dodawać ciepłą wodę i wyrabiać, aż ciasto będzie odchodzić. Ma być gęste.", en: "Add warm water gradually and knead until the dough comes away cleanly. It should be stiff." }
   - phase: rest
+    uses: []
     text: { pl: Odłożyć na kilka minut i wyrobić jeszcze raz., en: Rest for a few minutes and knead again. }
   - phase: prep
+    uses: []
     equipment: [board]
     text: { pl: "Ciasto rozwałkować grubo (ok. 5 mm), wyciąć duże koła, nałożyć trochę farszu i dokładnie zlepić.", en: "Roll the dough out thick (about 5 mm), cut large circles, add a little filling and seal well." }
   - phase: cook
+    uses: []
     equipment: [pot]
     minutes: 8
     text: { pl: "Gotować w osolonej wodzie; po wypłynięciu jeszcze 7-8 minut.", en: "Boil in salted water; cook 7-8 minutes more after they float." }

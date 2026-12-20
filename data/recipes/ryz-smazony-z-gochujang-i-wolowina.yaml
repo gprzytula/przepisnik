@@ -32,28 +32,36 @@ parts:
       - { id: oil, qty: 1, unit: tbsp }
 steps:
   - phase: prep
+    uses: []
     text: { pl: "Jeśli nie masz ryżu z poprzedniego dnia: 2 szkl. ryżu przepłukać 2-3 razy, ugotować w 2 szkl. wody (lub trochę mniej), rozłożyć na tacy i całkiem wystudzić. Suchszy ryż łatwiej się smaży.", en: "No leftover rice? Rinse 2 cups of rice 2-3 times, cook with 2 cups of water (or slightly less), spread on a tray and cool completely. Drier rice fries more easily." }
   - phase: prep
+    uses: [garlic, onion, spring-onion]
     equipment: [board]
     text: { pl: "Posiekać czosnek, pokroić cebulę w kostkę, dymkę pokroić cienko, białe i zielone części osobno.", en: "Chop the garlic, dice the onion and slice the spring onions, whites and greens apart." }
   - phase: prep
+    uses: [sauce]
     equipment: [bowl]
     text: { pl: "Składniki sosu dobrze wymieszać.", en: "Mix the sauce ingredients well." }
   - phase: fry
+    uses: [frying, beef]
     equipment: [frying-pan]
     minutes: 2
     text: { pl: "Na średnio dużym ogniu rozgrzać olej w dużym woku. Dodać mięso, rozłożyć i smażyć 2 minuty bez mieszania, aż spód się zezłoci.", en: "Heat the oil in a large wok over medium-high heat. Add the beef, spread it out and leave it 2 minutes until golden underneath." }
   - phase: fry
+    uses: [beef, garlic, onion, spring-onion]
     equipment: [frying-pan]
     minutes: 4
     text: { pl: "Obrócić i rozdrobnić mięso, smażyć 1-2 minuty. Dodać czosnek, cebulę i białe części dymki, smażyć 2 minuty.", en: "Flip and break up the beef, cook 1-2 minutes. Add the garlic, onion and green onion whites and sauté 2 minutes." }
   - phase: fry
+    uses: [sauce]
     equipment: [frying-pan]
     minutes: 1
     text: { pl: "Wymieszany sos wlać i smażyć 1 minutę.", en: "Stir the sauce, pour it in and sauté 1 minute." }
   - phase: fry
+    uses: [cooked-rice, salt]
     equipment: [frying-pan]
     minutes: 3
     text: { pl: "Dodać wystudzony ryż i smażyć 2-3 minuty, aż każde ziarenko będzie pokryte sosem. Dosolić do smaku i zdjąć z ognia.", en: "Add the cooled rice and stir-fry 2-3 minutes until every grain is coated. Add salt if needed and take off the heat." }
   - phase: serve
+    uses: [spring-onion, sesame-oil, sesame, to-serve]
     text: { pl: "Dodać zielone części dymki, olej sezamowy i sezam, krótko wymieszać. Podać z jajkiem sadzonym, płatkami nori i ogórkiem.", en: "Add the green onion greens, sesame oil and sesame seeds and give it a final mix. Serve with a fried egg, seaweed flakes and cucumber." }

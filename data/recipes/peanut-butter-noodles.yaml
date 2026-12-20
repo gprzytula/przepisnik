@@ -22,11 +22,14 @@ parts:
       - { id: ginger, qty: 1/2, unit: tsp }
 steps:
   - phase: cook
+    uses: [main]
     equipment: [pot]
     text: { pl: "Ugotować udon i zachować trochę wody z makaronu.", en: "Cook the udon and keep some of the cooking water." }
   - phase: prep
+    uses: [sauce]
     equipment: [bowl]
     text: { pl: "Kostkę rozpuścić w odrobinie wody z makaronu i wymieszać z resztą sosu.", en: "Dissolve the stock cube in a little noodle water and mix with the rest of the sauce." }
   - phase: serve
+    uses: [udon, sauce]
     equipment: [bowl]
     text: { pl: "Wymieszać makaron z sosem i od razu podać.", en: "Toss the noodles with the sauce and serve at once." }

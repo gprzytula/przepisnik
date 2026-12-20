@@ -17,12 +17,16 @@ parts:
       - { id: icing-sugar, qty: 3, unit: tbsp }
 steps:
   - phase: prep
+    uses: [jelly, gelatine, water]
     equipment: [bowl]
     text: { pl: "Obie galaretki rozpuścić z żelatyną w 1 i 1/2 szkl. wody. Odlać 3/4 szkl. galaretki i odstawić.", en: "Dissolve both jellies with the gelatine in 1 1/2 cups of water. Pour off 3/4 cup of the jelly and set it aside." }
   - phase: prep
+    uses: [jelly, banana, butter, icing-sugar]
     equipment: [bowl]
     text: { pl: "Masło utrzeć z cukrem pudrem, dodać banany (kilka zostawić na wierzch) i zmiksować. Do masy wlać 3/4 szkl. galaretki.", en: "Cream the butter with the icing sugar, add the bananas (keep a few for the top) and blend. Pour 3/4 cup of the jelly into the mixture." }
   - phase: prep
+    uses: [sponge-biscuits]
     text: { pl: "W tortownicy 26 cm ułożyć biszkopty i delikatnie wylać masę.", en: "Line a 26 cm springform tin with the biscuits and gently pour in the mixture." }
   - phase: rest
+    uses: [jelly, water, banana]
     text: { pl: "Gdy stężeje, ułożyć plastry bananów i zalać pozostałą galaretką (można ją rozpuścić w 1/2 szkl. wody). Schłodzić w lodówce.", en: "Once set, arrange banana slices on top and cover with the rest of the jelly (it can be thinned with 1/2 cup of water). Chill in the fridge." }

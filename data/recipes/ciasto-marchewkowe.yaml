@@ -18,15 +18,19 @@ parts:
       - { id: nuts, qty: 100, unit: g, note: { pl: mieszanka, en: mixed } }
 steps:
   - phase: prep
+    uses: [egg, sugar]
     equipment: [bowl]
     text: { pl: "Jajka ubić z cukrem.", en: "Beat the eggs with the sugar." }
   - phase: prep
+    uses: [wheat-flour, baking-powder, gingerbread-spice]
     equipment: [bowl]
     text: { pl: "Mąkę wymieszać z proszkiem i przyprawą do piernika. Dodać do jajek i wymieszać rózgą kuchenną.", en: "Mix the flour with the baking powder and gingerbread spice. Add to the eggs and mix with a whisk." }
   - phase: prep
+    uses: [carrot, oil, nuts]
     equipment: [bowl]
     text: { pl: "Dodać olej i wymieszać. Dodać orzechy i marchew startą na drobnych oczkach. Wymieszać.", en: "Add the oil and mix. Add the nuts and the finely grated carrot. Mix." }
   - phase: bake
+    uses: []
     equipment: [oven]
     minutes: 50
     text: { pl: "Piec w tortownicy 26 cm ok. 45–50 minut w 165°C.", en: "Bake in a 26 cm springform tin for about 45–50 minutes at 165°C." }

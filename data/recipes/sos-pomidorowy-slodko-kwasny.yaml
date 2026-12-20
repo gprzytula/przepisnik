@@ -25,21 +25,27 @@ parts:
       - { id: potato-starch, qty: 3, unit: tbsp, note: { pl: rozpuścić w soku z ananasa, en: dissolved in the pineapple juice } }
 steps:
   - phase: prep
+    uses: [tomato]
     equipment: [pot, board]
     text: { pl: Pomidory sparzyć i obrać ze skórki., en: Scald the tomatoes and peel them. }
   - phase: cook
+    uses: [onion]
     equipment: [board, pot, blender]
     text: { pl: "Cebulę pokroić w plastry, ugotować i zmiksować.", en: "Slice the onions, boil them and blend." }
   - phase: prep
+    uses: [red-pepper, yellow-pepper]
     equipment: [board]
     text: { pl: Papryki pokroić w drobną kostkę., en: Dice the peppers finely. }
   - phase: cook
+    uses: [tomato, onion, red-pepper, yellow-pepper, corn-can, pineapple-can, mustard, sugar, vinegar, black-pepper, salt, sweet-paprika, garlic, curry-powder]
     equipment: [pot]
     minutes: 30
     text: { pl: "Wszystko (oprócz soku z mąką ziemniaczaną) umieścić w garnku, zagotować i gotować 30 minut.", en: "Put everything (except the juice with starch) in a pot, bring to the boil and cook for 30 minutes." }
   - phase: cook
+    uses: [to-thicken]
     equipment: [pot]
     text: { pl: "Dodać sok z mąką, wymieszać i zagotować.", en: "Add the juice with starch, stir and bring to the boil." }
   - phase: rest
+    uses: []
     equipment: [jars]
     text: { pl: "Przełożyć do słoików, zakręcić, odstawić i zawinąć w koc. Nie pasteryzować.", en: "Fill the jars, close them and wrap in a blanket. Do not pasteurize." }

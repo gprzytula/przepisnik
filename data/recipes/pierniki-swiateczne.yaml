@@ -27,21 +27,27 @@ parts:
       - { id: coriander-ground, qty: 1/2, unit: tsp }
 steps:
   - phase: cook
+    uses: [butter, honey, cocoa, spices]
     equipment: [pot]
     text: { pl: "Masło, miód, kakao i przyprawy rozpuścić w rondelku. Ostudzić.", en: "Melt the butter, honey, cocoa and spices in a small pan. Let cool." }
   - phase: prep
+    uses: [sour-cream, baking-soda]
     equipment: [bowl]
     text: { pl: "Śmietanę wymieszać z sodą.", en: "Mix the sour cream with the baking soda." }
   - phase: prep
+    uses: [wheat-flour, egg-yolk, sour-cream, sugar, butter, honey]
     equipment: [bowl]
     text: { pl: "Mąkę wsypać do miski. Dodać żółtka, śmietanę i cukier, wlać rozpuszczone masło z miodem. Wymieszać wszystko łyżką.", en: "Put the flour in a bowl. Add the yolks, sour cream and sugar, and pour in the melted butter and honey. Mix everything with a spoon." }
   - phase: rest
+    uses: []
     minutes: 600
     text: { pl: "Przykryć folią i odłożyć do lodówki na min. 10 godzin.", en: "Cover with cling film and chill for at least 10 hours." }
   - phase: prep
+    uses: []
     equipment: [board]
     text: { pl: "Oprószyć stolnicę i ciasto mąką. Rozwałkować i wycinać pierniki.", en: "Flour the board and the dough. Roll out and cut out the biscuits." }
   - phase: bake
+    uses: []
     equipment: [oven]
     minutes: 12
     text: { pl: "Piec na środkowej półce w 170°C przez 12 minut.", en: "Bake on the middle shelf at 170°C for 12 minutes." }

@@ -38,22 +38,28 @@ parts:
       - { id: oil, qty: 1, unit: tbsp }
 steps:
   - phase: fry
+    uses: [chicken, black-pepper]
     equipment: [board, frying-pan]
     minutes: 10
     text: { pl: "Pierś pokroić w kostkę, doprawić solą i pieprzem i smażyć na patelni 8-10 minut.", en: "Dice the chicken breast, season with salt and pepper and fry for 8-10 minutes." }
   - phase: cook
+    uses: [soy-sauce@chicken-and-its-sauce, vinegar@chicken-and-its-sauce, honey, corn-flour, water]
     equipment: [pot]
     minutes: 1
     text: { pl: "Sos do kurczaka: sos sojowy, ocet i miód zagotować i po 1 minucie dodać mąkę kukurydzianą z wodą.", en: "Chicken sauce: boil the soy sauce, vinegar and honey; after 1 minute add the corn flour mixed with water." }
   - phase: cook
+    uses: [peanut-sauce]
     equipment: [pot]
     text: { pl: "Sos orzechowy: najpierw zagotować ocet, cukier i sos sojowy, resztę dodać już nie na ogniu.", en: "Peanut sauce: boil the vinegar, sugar and soy sauce first, then add the rest off the heat." }
   - phase: cook
+    uses: [rice, egg]
     equipment: [pot]
     text: { pl: Ugotować ryż i jajka., en: Cook the rice and the eggs. }
   - phase: cook
+    uses: []
     equipment: [frying-pan]
     text: { pl: "Usmażonego kurczaka polać sosem.", en: "Pour the sauce over the fried chicken." }
   - phase: serve
+    uses: [avocado, lime-juice, salt, carrot, sesame-oil, cucumber]
     equipment: [board, bowl]
     text: { pl: "Podać z awokado (z sokiem z limonki i solą), marchewką (z solą i olejem sezamowym) i świeżym ogórkiem.", en: "Serve with avocado (lime juice and salt), carrot (salt and sesame oil) and fresh cucumber." }

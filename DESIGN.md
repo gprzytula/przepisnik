@@ -47,13 +47,15 @@ Required: `title`, `category`, `parts`. Everything else is optional.
 | `goes_with` | Ids of matching recipes, e.g. the sauce for a pancake |
 | `equipment` | For recipes without steps. Otherwise collected from the steps. |
 | `parts` | Ingredient groups, see below |
-| `steps` | Each has `text` and `phase`, and optionally `equipment` and `minutes` |
+| `steps` | Each has `text` and `phase`, and optionally `equipment`, `minutes` and `uses` (the amounts shown under it, see below) |
 | `notes` | `{ pl, en }`: the cook's own remarks, shown under the method. |
 | `review` | Open questions, `{ pl, en }` each. Printed during the build and shown in the app under "To fill in". |
 
 **Ingredient:** `{ id, qty, unit, optional, note }`. `qty` is a number, a fraction (`3/4`) or a range (`3-4`). Without `qty` it means "to taste". One cup is 240 ml, as in the notebook.
 
 **Part:** has `ingredients` and an optional `name: { pl, en }`.
+
+**Step amounts.** Under each step, a folded "Amounts" list shows what it uses, scaled with the servings. `uses` lists it: ingredient ids (every line with that id), a whole group by its name in English (`sauce`, `peanut-sauce`; the frying part is `frying`, the group without a name `main`), or `id@group` for one line when an ingredient is in several groups (`soy-sauce@marinade`). `uses: []` shows nothing. Without `uses` the names are looked for in the step's text in each language (endings allowed; "soy sauce" is not "the sauce"; a group counts when its whole name is there), which is a guess: all recipes in the repo list `uses`, and recipes added through an issue rely on the guess. The build refuses a `uses` item the recipe does not have.
 
 **Frying oil** always has its own part, never mixed with the other ingredients:
 
@@ -113,7 +115,7 @@ The **kcal** button shows and hides all calorie information: numbers on cards an
   [ Add to shopping list ]
 ```
 
-- Steps come after the ingredients, each on the background color of its phase with the phase name. No steps: the section is hidden.
+- Steps come after the ingredients, each on the background color of its phase with the phase name. No steps: the section is hidden. A step that uses ingredients has a folded "Amounts" list under it (a tap opens it): the ingredient and its amount, scaled like the main list. An ingredient that is in two groups is told apart by the group name, e.g. "soy sauce (Marinade)".
 - With **kcal** on: calories per serving under the title, a number beside every ingredient for the amount shown, and the whole recipe's total under the list. An optional ingredient's number is in brackets and not in the total; one that cannot be counted shows "—". A typed `kcal_per_serving` need not equal the sum of the ingredients.
 - Changing servings scales all amounts. The meal count is servings / 2 and is shown only for main dishes. Without `servings`, scale with ×½, ×1, ×2 instead.
 - Show amounts as fractions (¼, ⅓, ½, ⅔, ¾) for spoons, cups and pieces. Ranges scale at both ends.

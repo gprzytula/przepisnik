@@ -1,4 +1,5 @@
 import { DEFAULT_FRYING } from './amounts.ts';
+import { partKey } from './uses.ts';
 import type { CatalogEntry, Labels, Recipe } from './types.ts';
 
 export interface CheckInput {
@@ -153,6 +154,25 @@ export function checkRecipes({ recipes, catalog, labels, icons, photos = new Map
       );
     });
 
+    // What a step may list as used: ingredient ids, and groups by name ("sauce").
+    const usable = new Set<string>();
+    for (const part of parts) {
+      if (!isObject(part)) continue;
+      const key = partKey(part);
+      usable.add(key);
+      const items = Array.isArray(part.ingredients)
+        ? part.ingredients
+        : part.type === 'frying'
+          ? [DEFAULT_FRYING]
+          : [];
+      for (const item of items) {
+        if (isObject(item) && typeof item.id === 'string') {
+          usable.add(item.id);
+          usable.add(`${item.id}@${key}`);
+        }
+      }
+    }
+
     let fries = Array.isArray(recipe.equipment) && recipe.equipment.includes('frying-pan');
     list('steps', recipe.steps).forEach((step, s) => {
       const field = `steps[${s}]`;
@@ -161,6 +181,11 @@ export function checkRecipes({ recipes, catalog, labels, icons, photos = new Map
       positive(`${field}.minutes`, step.minutes);
       known(`${field}.phase`, 'phase', step.phase, labels.phases);
       equipment(`${field}.equipment`, step.equipment);
+      list(`${field}.uses`, step.uses).forEach((item, i) => {
+        if (typeof item !== 'string' || !usable.has(item)) {
+          error(`${field}.uses[${i}]`, `"${item}" is not an ingredient or group of this recipe, nor "ingredient@group"`);
+        }
+      });
       if (step.phase === 'fry' || (Array.isArray(step.equipment) && step.equipment.includes('frying-pan'))) {
         fries = true;
       }

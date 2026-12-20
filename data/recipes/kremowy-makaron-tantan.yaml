@@ -33,24 +33,31 @@ parts:
       - { id: oil, qty: 2, unit: tbsp }
 steps:
   - phase: prep
+    uses: [garlic, ginger, spring-onion]
     equipment: [board]
     text: { pl: "Posiekać czosnek, zetrzeć imbir, dymkę pokroić cienko, białe i zielone części osobno.", en: "Chop the garlic, grate the ginger and slice the spring onions, whites and greens apart." }
   - phase: prep
+    uses: [sauce-for-the-pork-topping]
     equipment: [bowl]
     text: { pl: "Składniki sosu do mięsa wymieszać. Wersja mala (opcjonalnie): dodać 1/4 łyżeczki oleju z pieprzu syczuańskiego albo 1/2 łyżeczki drobno zmielonego pieprzu syczuańskiego.", en: "Mix the sauce for the pork. Optional mala version: add 1/4 tsp Sichuan peppercorn oil or 1/2 tsp finely ground Sichuan peppercorns." }
   - phase: prep
+    uses: [tofu, creamy-tofu-sauce]
     equipment: [blender]
     text: { pl: "Zmiksować tofu z masłem orzechowym, sosem sojowym, bulionem, olejem sezamowym i sezamem na gładko, na najwyższych obrotach.", en: "Blend the tofu with the peanut butter, soy sauce, bouillon, sesame oil and sesame seeds on high until completely smooth." }
   - phase: fry
+    uses: [garlic, ginger, spring-onion, frying]
     equipment: [frying-pan]
     minutes: 1
     text: { pl: "Na średnio dużym ogniu rozgrzać olej w woku. Czosnek, imbir i białe części dymki smażyć 1 minutę.", en: "Heat the oil in a wok over medium-high heat. Sauté the garlic, ginger and green onion whites 1 minute until fragrant." }
   - phase: fry
+    uses: [minced-pork, sauce-for-the-pork-topping]
     equipment: [frying-pan]
     minutes: 6
     text: { pl: "Dodać mięso i rozdrobnić. Smażyć 3 minuty, aż zacznie się rumienić. Wlać sos do mięsa i smażyć jeszcze 2-3 minuty, do końca. Odstawić z ognia.", en: "Add the pork and break it up. Stir-fry 3 minutes until it starts to brown. Pour in the pork sauce and stir-fry another 2-3 minutes until fully cooked. Take off the heat." }
   - phase: cook
+    uses: [udon]
     equipment: [pot]
     text: { pl: "Ugotować makaron według instrukcji (zacząć wcześniej, jeśli gotuje się dłużej) i odcedzić.", en: "Cook the noodles as the package says (start earlier if they take longer) and drain." }
   - phase: serve
+    uses: [udon, minced-pork, spring-onion, egg, chilli-oil]
     text: { pl: "Makaron podzielić do misek, polać sosem tofu, położyć mięso i zielone części dymki. Opcjonalnie dodać jajko na miękko i olej chilli.", en: "Divide the noodles into bowls, pour over the tofu sauce, top with the pork and green onion greens. Optionally add a soft-boiled egg and chilli oil." }

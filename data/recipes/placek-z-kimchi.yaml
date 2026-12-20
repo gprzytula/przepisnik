@@ -24,11 +24,14 @@ parts:
       - { id: oil, qty: 2, unit: tbsp }
 steps:
   - phase: prep
+    uses: [kimchi, spring-onion]
     equipment: [board]
     text: { pl: "Posiekać kimchi i szczypior.", en: "Chop the kimchi and spring onion." }
   - phase: prep
+    uses: [wheat-flour, rice-flour, water, egg, kimchi-juice, salt, sugar, kimchi, spring-onion]
     equipment: [bowl]
     text: { pl: "Wymieszać mąki, wodę, jajko, sok z kimchi, sól i cukier, dodać kimchi i szczypior.", en: "Mix the flours, water, egg, kimchi juice, salt and sugar, then add the kimchi and spring onion." }
   - phase: fry
+    uses: [frying]
     equipment: [frying-pan]
     text: { pl: "Usmażyć 2 placki, po 3-4 minuty z każdej strony.", en: "Fry 2 pancakes, 3-4 minutes on each side." }

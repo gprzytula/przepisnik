@@ -17,15 +17,19 @@ parts:
       - { id: baking-powder, qty: 2, unit: tsp, note: { pl: płaskie, en: level } }
 steps:
   - phase: prep
+    uses: [icing-sugar, vanilla-sugar, egg]
     equipment: [bowl]
     text: { pl: "Żółtka ubić z cukrem pudrem i wanilinowym.", en: "Beat the yolks with the icing and vanilla sugar." }
   - phase: prep
+    uses: [cottage-cheese, potato-starch, margarine, flavouring, baking-powder]
     equipment: [bowl]
     text: { pl: "Dodać margarynę, proszek, twaróg, mąkę ziemniaczaną i aromat.", en: "Add the margarine, baking powder, curd cheese, potato starch and flavouring." }
   - phase: prep
+    uses: [egg]
     equipment: [bowl]
     text: { pl: "Białka ubić, dodać do masy i wymieszać łyżką.", en: "Whisk the whites, add them and fold in with a spoon." }
   - phase: bake
+    uses: []
     equipment: [oven]
     minutes: 25
     text: { pl: "Piec w blasze 25 × 35 cm w 180°C: 25 minut (góra-dół) lub 30 minut (termoobieg).", en: "Bake in a 25 × 35 cm tin at 180°C: 25 minutes (top and bottom heat) or 30 minutes (fan)." }

@@ -8,6 +8,7 @@ import { loadData } from '../../lib/data.ts';
 import { gaps } from '../../lib/gaps.ts';
 import { categoriesOf, formatMinutes, mealWord, recipeEquipment, recipeTime, unitWord } from '../../lib/format.ts';
 import { sourceOf } from '../../lib/sources.ts';
+import { recipeLines, stepLines } from '../../lib/uses.ts';
 import { homeUrl, iconSvg, photoUrl, recipeUrl, shoppingUrl, tintStyle } from '../../lib/site.ts';
 import type { Qty, Recipe } from '../../lib/types.ts';
 
@@ -39,6 +40,14 @@ const amount = (qty: Qty, unit: string) =>
     const range = parseQty(qty);
     return { lang, range, number: formatAmount(range, unit, lang) };
   });
+
+// The same ingredient twice in a recipe (soy sauce in the marinade and the sauce) is told apart by its group.
+const repeated = new Set(
+  recipeLines(recipe)
+    .map(({ ingredient }) => ingredient.id)
+    .filter((id, i, ids) => ids.indexOf(id) !== i),
+);
+const stepAmounts = steps.map((step) => stepLines(step, recipe, catalog));
 
 const about = total !== undefined && missing.length > 0;
 const todo = gaps(recipe, catalog);
@@ -266,13 +275,47 @@ const listed = (other: Recipe) =>
         <section>
           <h2><T text={{ pl: 'Przygotowanie', en: 'Method' }} /></h2>
           <ol class="steps">
-            {steps.map((step) => (
+            {steps.map((step, index) => (
               <li style={{ background: labels.phases[step.phase].color }}>
                 <p class="phase">
                   <T text={labels.phases[step.phase]} />
                   {step.minutes !== undefined && <> · {formatMinutes(step.minutes)}</>}
                 </p>
                 <p><T text={step.text} /></p>
+                {stepAmounts[index].length > 0 && (
+                  <details class="uses">
+                    <summary><T text={{ pl: 'Ilości', en: 'Amounts' }} /></summary>
+                    <ul>
+                      {stepAmounts[index].map(({ part, ingredient }) => {
+                        const { id, qty, unit, optional } = ingredient;
+                        const group = repeated.has(id) ? parts[part].name : undefined;
+                        return (
+                          <li>
+                            <span>
+                              <T text={catalog[id].name} />
+                              {group && <> (<T text={group} />)</>}
+                              {optional && <> – <T text={{ pl: 'opcjonalnie', en: 'optional' }} /></>}
+                            </span>
+                            <span class="amount">
+                              {qty !== undefined && unit !== undefined ? (
+                                amount(qty, unit).map(({ lang, range, number }) => (
+                                  <span lang={lang} data-l={lang}>
+                                    <span data-n={lang} data-unit={unit} data-min={range.min} data-max={range.max}>
+                                      {number}
+                                    </span>{' '}
+                                    <span data-word={lang}>{unitWord(labels.units[unit], number, lang)}</span>
+                                  </span>
+                                ))
+                              ) : (
+                                !catalog[id].custom && <T text={{ pl: 'do smaku', en: 'to taste' }} />
+                              )}
+                            </span>
+                          </li>
+                        );
+                      })}
+                    </ul>
+                  </details>
+                )}
               </li>
             ))}
           </ol>

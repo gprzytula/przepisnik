@@ -26,29 +26,37 @@ parts:
       - { id: butter, qty: 28, unit: g }
 steps:
   - phase: prep
+    uses: [garlic, spring-onion]
     equipment: [board]
     text: { pl: "Posiekać czosnek. Dymkę pokroić cienko, białe i zielone części osobno.", en: "Chop the garlic. Slice the spring onions thinly, whites and greens apart." }
   - phase: prep
+    uses: [sauce]
     equipment: [bowl]
     text: { pl: "Wszystkie składniki sosu wymieszać.", en: "Mix all the sauce ingredients." }
   - phase: cook
+    uses: [spaghetti]
     equipment: [pot]
     text: { pl: "Ugotować spaghetti al dente w wodzie bez soli. Odlać 1/2 szkl. wody z gotowania.", en: "Boil the spaghetti al dente in unsalted water. Keep 1/2 cup of the cooking water." }
   - phase: fry
+    uses: [garlic, spring-onion, frying]
     equipment: [frying-pan]
     minutes: 1
     text: { pl: "Na dużej patelni na średnim ogniu roztopić połowę masła (28 g). Dodać czosnek i białe części dymki, smażyć 1 minutę, aż czosnek się zezłoci.", en: "Melt half the butter (28 g) in a large pan over medium heat. Add the garlic and green onion whites and sauté 1 minute, until the garlic turns golden." }
   - phase: fry
+    uses: [sauce]
     equipment: [frying-pan]
     minutes: 1
     text: { pl: "Zmniejszyć ogień. Dodać sos i smażyć 1 minutę, aż zacznie pachnieć. Nie pomijaj tego kroku: sfermentowane pasty smakują dużo lepiej usmażone na tłuszczu.", en: "Lower the heat. Add the sauce and sauté 1 minute until fragrant. Do not skip this: fermented pastes taste much better fried in fat." }
   - phase: cook
+    uses: []
     equipment: [frying-pan]
     minutes: 1
     text: { pl: "Wlać około 1/2 szkl. wody z makaronu i gotować 1 minutę, mieszając.", en: "Add about 1/2 cup of the pasta water and simmer 1 minute, stirring." }
   - phase: cook
+    uses: [spaghetti, parmesan, black-pepper, butter@main]
     equipment: [frying-pan]
     minutes: 1
     text: { pl: "Dodać makaron, parmezan i trochę pieprzu. Mieszać około 1 minuty. Dodać resztę masła i mieszać, aż się rozpuści.", en: "Add the spaghetti, Parmesan and a few shakes of pepper. Toss about 1 minute. Add the remaining butter and stir until melted." }
   - phase: serve
+    uses: [spring-onion, parmesan, salt]
     text: { pl: "Dosolić do smaku. Podzielić na miski, posypać zielonymi częściami dymki i parmezanem.", en: "Add a pinch of salt if needed. Divide into bowls, top with the green onion greens and more Parmesan." }

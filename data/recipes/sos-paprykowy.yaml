@@ -18,18 +18,23 @@ parts:
       - { id: water, note: { pl: odrobina, en: a little } }
 steps:
   - phase: cook
+    uses: [pepper, chilli-pepper, garlic]
     equipment: [board, pot]
     text: { pl: "Paprykę i czosnek pokroić i gotować w garnku.", en: "Cut up the peppers and garlic and cook them in a pot." }
   - phase: cook
+    uses: []
     equipment: [blender]
     text: { pl: "Gdy trochę zmiękną, zblendować na gładką masę.", en: "Once they soften a little, blend until smooth." }
   - phase: cook
+    uses: [tomato-paste, vinegar, oil, salt, water]
     equipment: [pot]
     text: { pl: "Dodać pozostałe składniki (oprócz cukru) i zagotować.", en: "Add the other ingredients (except the sugar) and bring to the boil." }
   - phase: cook
+    uses: [sugar]
     equipment: [pot]
     text: { pl: "Dodać cukier i gotować, aż wszystko się rozpuści i będzie miękkie.", en: "Add the sugar and cook until it has dissolved and everything is soft." }
   - phase: cook
+    uses: []
     equipment: [jars, pot]
     minutes: 10
     text: { pl: Przelać do słoików i pasteryzować 10 minut., en: Pour into jars and pasteurize for 10 minutes. }

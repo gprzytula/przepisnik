@@ -163,7 +163,7 @@ Expected results with the current data, to use as tests:
 | bibimguksu | 1168 | 2 | 584 | none |
 | japonskie-katsu-curry | 10566 | 12 | 880 | none |
 | ogorki-z-chilli | 3897 | none | none | none |
-| peanut-butter-noodles | 1162 | 2 | 581 | none |
+| peanut-butter-noodles | 1062 | 2 | 531 | none |
 | placek-z-kimchi | 833 | 2 | 417 | none |
 | sos-do-placka-z-kimchi | 92 | 4 | 23 | none |
 

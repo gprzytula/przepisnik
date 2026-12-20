@@ -39,7 +39,7 @@ sesame:         { name: { pl: sezam, en: sesame seeds }, kcal: 600, grams: { tbs
 wheat-flour:    { name: { pl: mąka pszenna, en: wheat flour }, kcal: 350, grams: { cup: 125, tbsp: 8 }, aisle: dry, staple: true }
 rice-flour:     { name: { pl: mąka ryżowa, en: rice flour }, kcal: 360, grams: { cup: 150, tbsp: 10 }, aisle: dry }
 noodles:        { name: { pl: makaron, en: noodles }, kcal: 350, grams: {}, aisle: asian }
-udon:           { name: { pl: makaron udon, en: udon noodles }, kcal: 150, grams: { pack: 200 }, aisle: asian }  # from the package
+udon:           { name: { pl: makaron udon, en: udon noodles }, kcal: 125, grams: { pack: 200 }, aisle: asian }  # from the package: 250 per 200 g pack
 rice:           { name: { pl: ryż, en: rice }, kcal: 350, grams: { cup: 190 }, aisle: dry, staple: true }
 nori:           { name: { pl: nori, en: nori }, kcal: 300, grams: { pcs: 2.5 }, aisle: asian, negligible: true }
 
@@ -119,6 +119,7 @@ coriander:      { name: { pl: kolendra, en: coriander }, kcal: 23, grams: {}, ai
 bean-sprouts:   { name: { pl: kiełki fasoli mung, en: mung bean sprouts }, kcal: 30, grams: { cup: 100 }, aisle: vegetables }
 shiitake:       { name: { pl: grzyby shiitake, en: shiitake mushrooms }, kcal: 34, grams: { pcs: 20 }, aisle: vegetables }
 tofu:           { name: { pl: tofu, en: tofu }, kcal: 120, grams: {}, aisle: fridge }
+tofu-soft:      { name: { pl: tofu miękkie, en: soft tofu }, kcal: 65, grams: {}, aisle: fridge }
 
 chicken:        { name: { pl: kurczak, en: chicken }, kcal: 130, grams: {}, aisle: meat }
 beef:           { name: { pl: wołowina mielona, en: minced beef }, kcal: 220, grams: {}, aisle: meat }

@@ -9,7 +9,7 @@ parts:
       - { id: garlic, qty: 3, unit: clove }
       - { id: ginger, qty: 1/2, unit: tsp, note: { pl: starty, en: grated } }
       - { id: spring-onion, qty: 3, unit: pcs }
-      - { id: tofu, qty: 350, unit: g, note: { pl: miękkie, en: soft } }
+      - { id: tofu-soft, qty: 350, unit: g }
       - { id: minced-pork, qty: 200, unit: g }
       - { id: udon, qty: 2, unit: pack, note: { pl: lub ramen, en: or ramen } }
       - { id: egg, optional: true, note: { pl: "jajko na miękko, do podania", en: "soft-boiled, to serve" } }
@@ -39,9 +39,9 @@ steps:
   - phase: prep
     uses: [sauce-for-the-pork-topping]
     equipment: [bowl]
-    text: { pl: "Składniki sosu do mięsa wymieszać. Wersja mala (opcjonalnie): dodać 1/4 łyżeczki oleju z pieprzu syczuańskiego albo 1/2 łyżeczki drobno zmielonego pieprzu syczuańskiego.", en: "Mix the sauce for the pork. Optional mala version: add 1/4 tsp Sichuan peppercorn oil or 1/2 tsp finely ground Sichuan peppercorns." }
+    text: { pl: "Składniki sosu do mięsa wymieszać. Wersja mała (opcjonalnie): dodać 1/4 łyżeczki oleju z pieprzu syczuańskiego albo 1/2 łyżeczki drobno zmielonego pieprzu syczuańskiego.", en: "Mix the sauce for the pork. Optional mala version: add 1/4 tsp Sichuan peppercorn oil or 1/2 tsp finely ground Sichuan peppercorns." }
   - phase: prep
-    uses: [tofu, creamy-tofu-sauce]
+    uses: [tofu-soft, creamy-tofu-sauce]
     equipment: [blender]
     text: { pl: "Zmiksować tofu z masłem orzechowym, sosem sojowym, bulionem, olejem sezamowym i sezamem na gładko, na najwyższych obrotach.", en: "Blend the tofu with the peanut butter, soy sauce, bouillon, sesame oil and sesame seeds on high until completely smooth." }
   - phase: fry

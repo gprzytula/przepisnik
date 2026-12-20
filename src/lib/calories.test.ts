@@ -19,7 +19,7 @@ const expected: [string, number, number | undefined, number | undefined, string[
   ['bibimguksu', 1168, 2, 584, []],
   ['japonskie-katsu-curry', 10566, 12, 880, []],
   ['ogorki-z-chilli', 3897, undefined, undefined, []],
-  ['peanut-butter-noodles', 1162, 2, 581, []],
+  ['peanut-butter-noodles', 1062, 2, 531, []],
   ['placek-z-kimchi', 833, 2, 417, []],
   ['sos-do-placka-z-kimchi', 92, 4, 23, []],
 ];

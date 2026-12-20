@@ -33,7 +33,7 @@ chilli-powder:  { name: { pl: chilli mielone, en: chilli powder }, kcal: 300, gr
 gochugaru:      { name: { pl: gochugaru, en: gochugaru }, kcal: 300, grams: { tbsp: 7, tsp: 2.5 }, aisle: asian, staple: true, negligible: true }
 cumin:          { name: { pl: kumin, en: cumin }, kcal: 375, grams: { tbsp: 7, tsp: 2.5 }, aisle: spices, staple: true, negligible: true }
 stock-cube:     { name: { pl: kostka rosołowa, en: stock cube }, kcal: 200, grams: { pcs: 10 }, aisle: spices, staple: true }
-sesame:         { name: { pl: sezam, en: sesame seeds }, kcal: 600, grams: { tbsp: 9, tsp: 3 }, aisle: dry, staple: true }
+sesame:         { name: { pl: sezam, en: sesame seeds }, kcal: 600, grams: { tbsp: 9, tsp: 3, pinch: 0.5 }, aisle: dry, staple: true }
 
 # --- dry goods ---
 wheat-flour:    { name: { pl: mąka pszenna, en: wheat flour }, kcal: 350, grams: { cup: 125, tbsp: 8 }, aisle: dry, staple: true }
@@ -116,7 +116,7 @@ lime-juice:     { name: { pl: zagęszczony sok z limonki, en: lime juice concent
 lime:           { name: { pl: limonka, en: lime }, kcal: 30, grams: { pcs: 65 }, aisle: vegetables }
 lemon:          { name: { pl: cytryna, en: lemon }, kcal: 29, grams: { pcs: 100 }, aisle: vegetables }
 coriander:      { name: { pl: kolendra, en: coriander }, kcal: 23, grams: {}, aisle: vegetables, negligible: true }
-bean-sprouts:   { name: { pl: kiełki fasoli mung, en: mung bean sprouts }, kcal: 30, grams: {}, aisle: vegetables }
+bean-sprouts:   { name: { pl: kiełki fasoli mung, en: mung bean sprouts }, kcal: 30, grams: { cup: 100 }, aisle: vegetables }
 shiitake:       { name: { pl: grzyby shiitake, en: shiitake mushrooms }, kcal: 34, grams: { pcs: 20 }, aisle: vegetables }
 tofu:           { name: { pl: tofu, en: tofu }, kcal: 120, grams: {}, aisle: fridge }
 
@@ -294,3 +294,14 @@ skyr:           { name: { pl: skyr, en: skyr }, kcal: 64, grams: { tbsp: 18, pac
 panko:          { name: { pl: panko, en: panko breadcrumbs }, kcal: 390, grams: { cup: 60 }, aisle: asian }
 chicken-seasoning: { name: { pl: przyprawa do kurczaka, en: chicken seasoning }, kcal: 250, grams: { tsp: 3 }, aisle: spices, staple: true, negligible: true }
 beef-stewing:   { name: { pl: wołowina rosołowa, en: stewing beef }, kcal: 200, grams: {}, aisle: meat }
+
+# --- added with the Aaron and Claire noodle and stir-fry recipes ---
+dark-soy-sauce: { name: { pl: ciemny sos sojowy, en: dark soy sauce }, kcal: 75, grams: { tbsp: 18, tsp: 6 }, aisle: asian }
+shaoxing-wine:  { name: { pl: wino shaoxing, en: Shaoxing wine }, kcal: 130, grams: { tbsp: 15 }, aisle: asian }
+cornstarch:     { name: { pl: skrobia kukurydziana, en: cornstarch }, kcal: 380, grams: { tbsp: 8, tsp: 2.7 }, aisle: dry, staple: true }
+white-pepper:   { name: { pl: pieprz biały, en: white pepper }, kcal: 296, grams: { tsp: 2.4 }, aisle: spices, staple: true, negligible: true }
+bouillon-powder: { name: { pl: bulion w proszku, en: bouillon powder }, kcal: 200, grams: { tbsp: 9, tsp: 3 }, aisle: spices, staple: true }
+msg:            { name: { pl: glutaminian sodu, en: MSG }, kcal: 0, grams: { pinch: 0.5 }, aisle: spices, negligible: true }
+bok-choy:       { name: { pl: pak choi, en: baby bok choy }, kcal: 13, grams: { pcs: 50 }, aisle: vegetables }
+cooked-rice:    { name: { pl: ugotowany ryż krótkoziarnisty, en: cooked short-grain rice }, kcal: 130, grams: { cup: 210 }, aisle: dry }  # cooked and cooled
+fresh-noodles:  { name: { pl: świeży makaron jajeczny, en: fresh egg noodles }, kcal: 140, grams: {}, aisle: asian }

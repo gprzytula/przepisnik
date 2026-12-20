@@ -1,0 +1,56 @@
+title: { pl: Kremowy makaron tantan, en: Creamy tantan noodles }
+category: main
+icon: tantan
+servings: 2
+time: { total: 15 }
+source: Aaron and Claire
+parts:
+  - ingredients:
+      - { id: garlic, qty: 3, unit: clove }
+      - { id: ginger, qty: 1/2, unit: tsp, note: { pl: starty, en: grated } }
+      - { id: spring-onion, qty: 3, unit: pcs }
+      - { id: tofu, qty: 350, unit: g, note: { pl: miękkie, en: soft } }
+      - { id: minced-pork, qty: 200, unit: g }
+      - { id: udon, qty: 2, unit: pack, note: { pl: lub ramen, en: or ramen } }
+      - { id: egg, optional: true, note: { pl: "jajko na miękko, do podania", en: "soft-boiled, to serve" } }
+      - { id: chilli-oil, optional: true, note: { pl: do skropienia, en: to drizzle } }
+  - name: { pl: Sos do mięsa, en: Sauce for the pork topping }
+    ingredients:
+      - { id: doubanjiang, qty: 1, unit: tbsp }
+      - { id: oyster-sauce, qty: 1, unit: tbsp }
+      - { id: sugar, qty: 1, unit: tsp }
+      - { id: mirin, qty: 1, unit: tbsp }
+      - { id: black-pepper }
+  - name: { pl: Kremowy sos tofu, en: Creamy tofu sauce }
+    ingredients:
+      - { id: peanut-butter, qty: 2, unit: tbsp }
+      - { id: soy-sauce, qty: 1, unit: tbsp }
+      - { id: bouillon-powder, qty: 1/2, unit: tbsp }
+      - { id: sesame-oil, qty: 1/2, unit: tbsp }
+      - { id: sesame, qty: 1, unit: tbsp }
+  - type: frying
+    ingredients:
+      - { id: oil, qty: 2, unit: tbsp }
+steps:
+  - phase: prep
+    equipment: [board]
+    text: { pl: "Posiekać czosnek, zetrzeć imbir, dymkę pokroić cienko, białe i zielone części osobno.", en: "Chop the garlic, grate the ginger and slice the spring onions, whites and greens apart." }
+  - phase: prep
+    equipment: [bowl]
+    text: { pl: "Składniki sosu do mięsa wymieszać. Wersja mala (opcjonalnie): dodać 1/4 łyżeczki oleju z pieprzu syczuańskiego albo 1/2 łyżeczki drobno zmielonego pieprzu syczuańskiego.", en: "Mix the sauce for the pork. Optional mala version: add 1/4 tsp Sichuan peppercorn oil or 1/2 tsp finely ground Sichuan peppercorns." }
+  - phase: prep
+    equipment: [blender]
+    text: { pl: "Zmiksować tofu z masłem orzechowym, sosem sojowym, bulionem, olejem sezamowym i sezamem na gładko, na najwyższych obrotach.", en: "Blend the tofu with the peanut butter, soy sauce, bouillon, sesame oil and sesame seeds on high until completely smooth." }
+  - phase: fry
+    equipment: [frying-pan]
+    minutes: 1
+    text: { pl: "Na średnio dużym ogniu rozgrzać olej w woku. Czosnek, imbir i białe części dymki smażyć 1 minutę.", en: "Heat the oil in a wok over medium-high heat. Sauté the garlic, ginger and green onion whites 1 minute until fragrant." }
+  - phase: fry
+    equipment: [frying-pan]
+    minutes: 6
+    text: { pl: "Dodać mięso i rozdrobnić. Smażyć 3 minuty, aż zacznie się rumienić. Wlać sos do mięsa i smażyć jeszcze 2-3 minuty, do końca. Odstawić z ognia.", en: "Add the pork and break it up. Stir-fry 3 minutes until it starts to brown. Pour in the pork sauce and stir-fry another 2-3 minutes until fully cooked. Take off the heat." }
+  - phase: cook
+    equipment: [pot]
+    text: { pl: "Ugotować makaron według instrukcji (zacząć wcześniej, jeśli gotuje się dłużej) i odcedzić.", en: "Cook the noodles as the package says (start earlier if they take longer) and drain." }
+  - phase: serve
+    text: { pl: "Makaron podzielić do misek, polać sosem tofu, położyć mięso i zielone części dymki. Opcjonalnie dodać jajko na miękko i olej chilli.", en: "Divide the noodles into bowls, pour over the tofu sauce, top with the pork and green onion greens. Optionally add a soft-boiled egg and chilli oil." }

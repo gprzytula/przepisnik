@@ -1,0 +1,64 @@
+title: { pl: Krewetki z czarnym pieprzem z woka, en: Black pepper shrimp stir-fry }
+category: main
+icon: shrimp
+servings: 4
+time: { total: 15 }
+source: Aaron and Claire
+parts:
+  - ingredients:
+      - { id: garlic, qty: 5, unit: clove }
+      - { id: ginger, qty: 2, unit: tsp, note: { pl: starty, en: grated } }
+      - { id: onion, qty: 1/2, unit: pcs }
+      - { id: pepper, qty: 1, unit: pcs, note: { pl: zielona, en: green } }
+      - { id: red-pepper, qty: 1, unit: pcs }
+      - { id: spring-onion, qty: 2-3, unit: pcs }
+      - { id: shrimp, qty: 450, unit: g, note: { pl: obrane, en: peeled and deveined } }
+      - { id: sesame-oil, qty: 1, unit: tsp }
+      - { id: black-pepper, qty: 1/2, unit: tsp }
+  - name: { pl: Marynata, en: Marinade }
+    ingredients:
+      - { id: salt, qty: 1, unit: pinch }
+      - { id: white-pepper, qty: 1/4, unit: tsp, note: { pl: lub czarny, en: or black pepper } }
+      - { id: cornstarch, qty: 1, unit: tbsp }
+      - { id: oil, qty: 1/2, unit: tbsp }
+  - name: { pl: Sos, en: Sauce }
+    ingredients:
+      - { id: soy-sauce, qty: 1, unit: tbsp }
+      - { id: oyster-sauce, qty: 2, unit: tbsp }
+      - { id: dark-soy-sauce, qty: 1/2, unit: tsp }
+      - { id: sugar, qty: 1/2, unit: tbsp }
+      - { id: shaoxing-wine, qty: 1, unit: tbsp, note: { pl: "lub mirin, wytrawne sherry albo woda", en: "or mirin, dry sherry or water" } }
+      - { id: bouillon-powder, qty: 1, unit: tsp }
+      - { id: water, qty: 5, unit: tbsp }
+      - { id: cornstarch, qty: 1, unit: tbsp }
+  - type: frying
+    ingredients:
+      - { id: oil, qty: 2, unit: tbsp }
+steps:
+  - phase: prep
+    equipment: [board]
+    text: { pl: "Posiekać czosnek, zetrzeć imbir. Pokroić cebulę i obie papryki na kawałki. Pokroić cienko dymkę, białe i zielone części osobno.", en: "Chop the garlic and grate the ginger. Cut the onion and both peppers into bite-sized pieces. Slice the spring onions thinly, whites and greens apart." }
+  - phase: prep
+    equipment: [bowl]
+    text: { pl: "Krewetki wymieszać z solą, białym pieprzem, skrobią i 1/2 łyżki oleju. Odstawić.", en: "Mix the shrimp with the salt, white pepper, cornstarch and 1/2 tbsp oil. Set aside." }
+  - phase: prep
+    equipment: [bowl]
+    text: { pl: "Wszystkie składniki sosu dokładnie wymieszać.", en: "Mix all the sauce ingredients well." }
+  - phase: fry
+    equipment: [frying-pan]
+    minutes: 2
+    text: { pl: "Na dużym ogniu rozgrzać 1 łyżkę oleju. Krewetki smażyć w jednej warstwie 1 minutę, aż spód się zezłoci, obrócić i smażyć kolejną minutę. W razie potrzeby partiami, żeby się nie dusiły. Odłożyć.", en: "Heat 1 tbsp oil over high heat. Sear the shrimp in a single layer for 1 minute until golden underneath, flip and sear 1 more minute. Work in batches if crowded, or they steam. Set aside." }
+  - phase: fry
+    equipment: [frying-pan]
+    minutes: 1
+    text: { pl: "Na tej samej patelni rozgrzać resztę oleju, dodać cebulę i smażyć 1 minutę, aż lekko się przypali.", en: "Heat the remaining oil in the same pan, add the onion and cook 1 minute until lightly charred in spots." }
+  - phase: fry
+    equipment: [frying-pan]
+    minutes: 2
+    text: { pl: "Dodać czosnek, imbir i białe części dymki, smażyć 30 sekund. Dodać papryki i smażyć 1-2 minuty, aż będą lekko miękkie, ale chrupiące.", en: "Add the garlic, ginger and green onion whites and stir-fry 30 seconds. Add the peppers and stir-fry 1-2 minutes, until slightly tender but still crisp." }
+  - phase: fry
+    equipment: [frying-pan]
+    minutes: 1
+    text: { pl: "Wrócić z krewetkami na patelnię, wymieszany sos wlać i smażyć 1 minutę, aż zgęstnieje i obklei wszystko.", en: "Return the shrimp to the pan, stir the sauce and pour it in, then stir-fry 1 minute until it thickens and coats everything." }
+  - phase: serve
+    text: { pl: "Zdjąć z ognia, dodać zielone części dymki, olej sezamowy i czarny pieprz (do 1 łyżeczki, jeśli lubisz ostro). Podać z ryżem.", en: "Take off the heat, add the green onion tops, sesame oil and black pepper (up to 1 tsp if you like it peppery). Serve with rice." }

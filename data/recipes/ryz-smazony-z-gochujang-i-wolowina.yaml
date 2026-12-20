@@ -1,0 +1,59 @@
+title: { pl: Smażony ryż z gochujang i wołowiną, en: Gochujang fried rice with ground beef }
+category: main
+icon: fried-rice
+servings: 4
+time: { total: 20 }
+source: Aaron and Claire
+parts:
+  - ingredients:
+      - { id: cooked-rice, qty: 4, unit: cup, note: { pl: "wystudzony, najlepiej z poprzedniego dnia", en: "cooled, day-old is best" } }
+      - { id: garlic, qty: 3, unit: clove }
+      - { id: onion, qty: 1/4, unit: pcs }
+      - { id: spring-onion, qty: 3-4, unit: pcs }
+      - { id: beef, qty: 300, unit: g }
+      - { id: salt }
+      - { id: sesame-oil, qty: 1, unit: tbsp }
+      - { id: sesame, qty: 1, unit: pinch }
+  - name: { pl: Sos, en: Sauce }
+    ingredients:
+      - { id: gochujang, qty: 3, unit: tbsp }
+      - { id: gochugaru, qty: 1, unit: tbsp, note: { pl: "można pominąć, jeśli za ostre", en: "skip if too spicy" } }
+      - { id: soy-sauce, qty: 1, unit: tbsp }
+      - { id: oyster-sauce, qty: 1, unit: tbsp }
+      - { id: water, qty: 3, unit: tbsp }
+      - { id: black-pepper }
+  - name: { pl: Do podania, en: To serve }
+    ingredients:
+      - { id: egg, optional: true, note: { pl: sadzone, en: fried } }
+      - { id: nori, optional: true, note: { pl: płatki, en: seasoned flakes } }
+      - { id: cucumber, optional: true, note: { pl: plasterki, en: slices } }
+  - type: frying
+    ingredients:
+      - { id: oil, qty: 1, unit: tbsp }
+steps:
+  - phase: prep
+    text: { pl: "Jeśli nie masz ryżu z poprzedniego dnia: 2 szkl. ryżu przepłukać 2-3 razy, ugotować w 2 szkl. wody (lub trochę mniej), rozłożyć na tacy i całkiem wystudzić. Suchszy ryż łatwiej się smaży.", en: "No leftover rice? Rinse 2 cups of rice 2-3 times, cook with 2 cups of water (or slightly less), spread on a tray and cool completely. Drier rice fries more easily." }
+  - phase: prep
+    equipment: [board]
+    text: { pl: "Posiekać czosnek, pokroić cebulę w kostkę, dymkę pokroić cienko, białe i zielone części osobno.", en: "Chop the garlic, dice the onion and slice the spring onions, whites and greens apart." }
+  - phase: prep
+    equipment: [bowl]
+    text: { pl: "Składniki sosu dobrze wymieszać.", en: "Mix the sauce ingredients well." }
+  - phase: fry
+    equipment: [frying-pan]
+    minutes: 2
+    text: { pl: "Na średnio dużym ogniu rozgrzać olej w dużym woku. Dodać mięso, rozłożyć i smażyć 2 minuty bez mieszania, aż spód się zezłoci.", en: "Heat the oil in a large wok over medium-high heat. Add the beef, spread it out and leave it 2 minutes until golden underneath." }
+  - phase: fry
+    equipment: [frying-pan]
+    minutes: 4
+    text: { pl: "Obrócić i rozdrobnić mięso, smażyć 1-2 minuty. Dodać czosnek, cebulę i białe części dymki, smażyć 2 minuty.", en: "Flip and break up the beef, cook 1-2 minutes. Add the garlic, onion and green onion whites and sauté 2 minutes." }
+  - phase: fry
+    equipment: [frying-pan]
+    minutes: 1
+    text: { pl: "Wymieszany sos wlać i smażyć 1 minutę.", en: "Stir the sauce, pour it in and sauté 1 minute." }
+  - phase: fry
+    equipment: [frying-pan]
+    minutes: 3
+    text: { pl: "Dodać wystudzony ryż i smażyć 2-3 minuty, aż każde ziarenko będzie pokryte sosem. Dosolić do smaku i zdjąć z ognia.", en: "Add the cooled rice and stir-fry 2-3 minutes until every grain is coated. Add salt if needed and take off the heat." }
+  - phase: serve
+    text: { pl: "Dodać zielone części dymki, olej sezamowy i sezam, krótko wymieszać. Podać z jajkiem sadzonym, płatkami nori i ogórkiem.", en: "Add the green onion greens, sesame oil and sesame seeds and give it a final mix. Serve with a fried egg, seaweed flakes and cucumber." }

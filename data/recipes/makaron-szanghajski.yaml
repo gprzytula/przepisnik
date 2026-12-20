@@ -1,0 +1,62 @@
+title: { pl: Makaron szanghajski, en: Shanghai noodles }
+category: main
+icon: shanghai-noodles
+servings: 2
+time: { total: 15 }
+source: Aaron and Claire
+parts:
+  - ingredients:
+      - { id: pork-shoulder, qty: 200, unit: g, note: { pl: lub polędwiczka albo boczek, en: or tenderloin or belly } }
+      - { id: shiitake, qty: 4-5, unit: pcs }
+      - { id: bok-choy, qty: 5, unit: pcs }
+      - { id: garlic, qty: 3, unit: clove }
+      - { id: spring-onion, qty: 2-3, unit: pcs }
+      - { id: udon, qty: 2, unit: pack, note: { pl: grube makarony szanghajskie lub udon, en: Shanghai thick noodles or udon } }
+  - name: { pl: Marynata, en: Marinade }
+    ingredients:
+      - { id: soy-sauce, qty: 1/2, unit: tbsp }
+      - { id: shaoxing-wine, qty: 1/2, unit: tbsp, note: { pl: "lub mirin, sherry albo woda", en: "or mirin, sherry or water" } }
+      - { id: sugar, qty: 1/2, unit: tsp }
+      - { id: cornstarch, qty: 1/2, unit: tbsp }
+  - name: { pl: Sos, en: Sauce }
+    ingredients:
+      - { id: soy-sauce, qty: 2, unit: tbsp }
+      - { id: oyster-sauce, qty: 1, unit: tbsp }
+      - { id: dark-soy-sauce, qty: 1, unit: tsp }
+      - { id: bouillon-powder, qty: 1, unit: tsp }
+      - { id: sugar, qty: 1, unit: tsp }
+      - { id: black-pepper }
+      - { id: msg, qty: 1, unit: pinch, optional: true }
+  - type: frying
+    ingredients:
+      - { id: oil, qty: 2, unit: tbsp }
+steps:
+  - phase: prep
+    equipment: [board, bowl]
+    text: { pl: "Mięso pokroić na kawałki. Wymieszać z sosem sojowym, winem, cukrem i skrobią, dobrze wmasować. Przykryć i schłodzić 10 minut.", en: "Cut the pork into bite-sized pieces. Mix with the soy sauce, wine, sugar and cornstarch, massage well, cover and chill 10 minutes." }
+  - phase: prep
+    equipment: [board]
+    text: { pl: "Grzyby pokroić cienko (albo porwać na większe kawałki dla lepszej tekstury). Z pak choi odciąć końcówki i rozdzielić liście. Posiekać czosnek, dymkę pokroić cienko, białe i zielone części osobno.", en: "Slice the mushrooms thinly, or tear into large chunks for more texture. Trim the bok choy and separate the leaves. Chop the garlic and slice the spring onions, whites and greens apart." }
+  - phase: prep
+    equipment: [bowl]
+    text: { pl: "Składniki sosu wymieszać.", en: "Mix the sauce ingredients." }
+  - phase: cook
+    equipment: [pot]
+    text: { pl: "Ugotować makaron według instrukcji na opakowaniu i odcedzić.", en: "Cook the noodles as the package says and drain." }
+  - phase: fry
+    equipment: [frying-pan]
+    minutes: 4
+    text: { pl: "Na średnio dużym ogniu rozgrzać 1 łyżkę oleju w woku. Mięso smażyć bez mieszania 1 minutę, aż spód się zezłoci. Obrócić, dodać grzyby i smażyć 2-3 minuty, aż mięso będzie ugotowane. Wyjąć wszystko.", en: "Heat 1 tbsp oil in a wok over medium-high heat. Sear the pork undisturbed 1 minute until golden underneath. Flip, add the mushrooms and stir-fry 2-3 minutes until the pork is cooked. Remove everything." }
+  - phase: fry
+    equipment: [frying-pan]
+    text: { pl: "Do tego samego woka dodać resztę oleju, czosnek i białe części dymki. Smażyć 30 sekund.", en: "Add the remaining oil to the wok with the garlic and green onion whites. Stir-fry 30 seconds until fragrant." }
+  - phase: fry
+    equipment: [frying-pan]
+    minutes: 1
+    text: { pl: "Dodać makaron i smażyć 1 minutę, aż każda nitka będzie w oleju.", en: "Add the noodles and stir-fry 1 minute until every noodle is coated in oil." }
+  - phase: fry
+    equipment: [frying-pan]
+    minutes: 2
+    text: { pl: "Dodać pak choi i smażyć 30 sekund. Wrócić mięso i grzyby, wlać sos i smażyć 1 minutę.", en: "Add the bok choy and stir-fry 30 seconds. Return the pork and mushrooms, pour in the sauce and stir-fry 1 minute." }
+  - phase: serve
+    text: { pl: "Podzielić na talerze, posypać zielonymi częściami dymki.", en: "Divide onto plates and garnish with the green onion greens." }

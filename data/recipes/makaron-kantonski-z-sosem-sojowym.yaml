@@ -1,0 +1,52 @@
+title: { pl: Smażony makaron kantoński z sosem sojowym, en: Cantonese soy sauce pan-fried noodles }
+category: main
+icon: soy-noodles
+servings: 4
+time: { total: 20 }
+source: Aaron and Claire
+parts:
+  - ingredients:
+      - { id: garlic, qty: 6, unit: clove }
+      - { id: spring-onion, qty: 5-6, unit: pcs }
+      - { id: bean-sprouts, qty: 1.5, unit: cup, note: { pl: opłukane, en: rinsed } }
+      - { id: fresh-noodles, qty: 440, unit: g, note: { pl: "świeży makaron jajeczny w stylu Hongkongu, lub udon, suszony makaron jajeczny, spaghetti", en: "fresh Hong Kong-style egg noodles, or udon, dried egg noodles, spaghetti" } }
+      - { id: sesame-oil, qty: 1, unit: tsp }
+      - { id: salt }
+  - name: { pl: Sos, en: Sauce }
+    ingredients:
+      - { id: soy-sauce, qty: 1.5, unit: tbsp }
+      - { id: dark-soy-sauce, qty: 1, unit: tbsp }
+      - { id: oyster-sauce, qty: 1, unit: tbsp }
+      - { id: sugar, qty: 1, unit: tbsp }
+      - { id: shaoxing-wine, qty: 1, unit: tbsp, note: { pl: lub mirin albo woda, en: or mirin or water } }
+      - { id: white-pepper, qty: 1/4, unit: tsp, note: { pl: lub czarny, en: or black pepper } }
+      - { id: water, qty: 2, unit: tbsp }
+  - type: frying
+    ingredients:
+      - { id: oil, qty: 2, unit: tbsp }
+review:
+  - { pl: "Ile oleju do posmarowania makaronu po ugotowaniu? Źródło mówi tylko „trochę”.", en: "How much oil to coat the cooked noodles? The source only says a little." }
+steps:
+  - phase: prep
+    equipment: [board]
+    text: { pl: "Posiekać czosnek. Dymkę pokroić na kawałki po 5 cm, białe i zielone części osobno, białe przekroić wzdłuż na pół. Kiełki opłukać (końcówki można obciąć).", en: "Chop the garlic. Cut the spring onions into 5 cm (2 inch) pieces, whites and greens apart, and halve the whites lengthwise. Rinse the bean sprouts and trim the ends if you like." }
+  - phase: prep
+    equipment: [bowl]
+    text: { pl: "Składniki sosu dobrze wymieszać.", en: "Mix the sauce ingredients well." }
+  - phase: cook
+    equipment: [pot]
+    text: { pl: "Ugotować makaron według instrukcji, odcedzić i wymieszać z odrobiną oleju, żeby się nie sklejał.", en: "Cook the noodles as the package says, drain and toss with a little oil so they do not stick." }
+  - phase: fry
+    equipment: [frying-pan]
+    minutes: 2
+    text: { pl: "Na średnio dużym ogniu rozgrzać olej na dużej patelni lub woku. Czosnek i białe części dymki smażyć 2 minuty, aż zaczną pachnieć.", en: "Heat the oil in a large wok or pan over medium-high heat. Sauté the garlic and green onion whites 2 minutes until fragrant." }
+  - phase: fry
+    equipment: [frying-pan]
+    minutes: 3
+    text: { pl: "Dodać makaron i smażyć 1 minutę, mieszając. Przestać mieszać i zostawić na 2 minuty, aż spód lekko się zrumieni.", en: "Add the noodles and stir-fry 1 minute to coat in the oil. Stop stirring and let them sit 2 minutes until lightly charred underneath." }
+  - phase: fry
+    equipment: [frying-pan]
+    minutes: 3
+    text: { pl: "Wlać wymieszany sos i mieszać 2 minuty. Dodać zielone części dymki i kiełki, smażyć jeszcze 1 minutę.", en: "Stir the sauce and pour it in, toss 2 minutes until coated. Add the green onion greens and bean sprouts and stir-fry 1 more minute." }
+  - phase: serve
+    text: { pl: "Zdjąć z ognia, dodać olej sezamowy i wymieszać. Dosolić do smaku i podzielić do misek.", en: "Take off the heat, add the sesame oil and toss. Add salt if needed and divide into bowls." }

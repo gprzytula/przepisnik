@@ -6,6 +6,7 @@ import { DEFAULT_FRYING, formatAmount, parseQty, recipeIngredients } from '../..
 import { calories, ingredientKcal } from '../../lib/calories.ts';
 import { loadData } from '../../lib/data.ts';
 import { gaps } from '../../lib/gaps.ts';
+import { macros } from '../../lib/macros.ts';
 import { categoriesOf, formatMinutes, mealWord, recipeEquipment, recipeTime, unitWord } from '../../lib/format.ts';
 import { sourceOf } from '../../lib/sources.ts';
 import { recipeLines, stepLines } from '../../lib/uses.ts';
@@ -50,6 +51,13 @@ const repeated = new Set(
 const stepAmounts = steps.map((step) => stepLines(step, recipe, catalog));
 
 const about = total !== undefined && missing.length > 0;
+const nutrients = macros(recipe, catalog);
+const macroAbout = nutrients.total !== undefined && nutrients.missing.length > 0;
+const MACROS = [
+  { key: 'protein', name: { pl: 'białko', en: 'protein' } },
+  { key: 'carbs', name: { pl: 'węglowodany', en: 'carbs' } },
+  { key: 'fat', name: { pl: 'tłuszcze', en: 'fat' } },
+] as const;
 const todo = gaps(recipe, catalog);
 
 // What the "add to shopping list" buttons need to know.
@@ -341,6 +349,46 @@ const listed = (other: Recipe) =>
               <li><a href={recipeUrl(other.id)}><T text={other.title} /></a></li>
             ))}
           </ul>
+        </section>
+      )
+    }
+
+    {
+      nutrients.total && (
+        <section class="kcal macros">
+          <h2>
+            <T text={{ pl: 'Białko, węglowodany, tłuszcze', en: 'Protein, carbs, fat' }} />
+            {macroAbout && <> (<T text={{ pl: 'ok.', en: 'about' }} />)</>}
+          </h2>
+          <table>
+            <thead>
+              <tr>
+                <th scope="col"><span class="hidden"><T text={{ pl: 'składnik odżywczy', en: 'nutrient' }} /></span></th>
+                {nutrients.perServing && <th scope="col"><T text={{ pl: 'porcja', en: 'serving' }} /></th>}
+                <th scope="col"><T text={{ pl: 'całość', en: 'in total' }} /></th>
+              </tr>
+            </thead>
+            <tbody>
+              {MACROS.map(({ key, name }) => (
+                <tr>
+                  <th scope="row"><T text={name} /></th>
+                  {nutrients.perServing && <td>{Math.round(nutrients.perServing[key])} g</td>}
+                  <td><span data-kcal={nutrients.total![key]}>{Math.round(nutrients.total![key])}</span> g</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          {
+            macroAbout && (
+              <p class="note">
+                <T text={{ pl: 'bez:', en: 'without:' }} />{' '}
+                {nutrients.missing.map((id, i) => (
+                  <Fragment set:text={i > 0 ? ', ' : ''} />
+                  <T text={catalog[id].name} />
+                ))}
+              </p>
+            )
+          }
         </section>
       )
     }

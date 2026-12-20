@@ -450,6 +450,31 @@ article h1 {
   text-align: right;
 }
 
+.macros table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.macros th,
+.macros td {
+  padding: 8px 16px;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.macros th[scope='row'] {
+  width: 100%;
+  text-align: left;
+}
+
+.macros tbody tr + tr {
+  border-top: 1px solid var(--line, rgb(0 0 0 / 12%));
+}
+
+.macros td {
+  font-weight: 700;
+}
+
 .amount {
   flex: none;
   max-width: 45%;

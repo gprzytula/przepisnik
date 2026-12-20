@@ -117,6 +117,7 @@ The **kcal** button shows and hides all calorie information: numbers on cards an
 
 - Steps come after the ingredients, each on the background color of its phase with the phase name. No steps: the section is hidden. A step that uses ingredients has a folded "Amounts" list under it (a tap opens it): the ingredient and its amount, scaled like the main list. An ingredient that is in two groups is told apart by the group name, e.g. "soy sauce (Marinade)".
 - With **kcal** on: calories per serving under the title, a number beside every ingredient for the amount shown, and the whole recipe's total under the list. An optional ingredient's number is in brackets and not in the total; one that cannot be counted shows "—". A typed `kcal_per_serving` need not equal the sum of the ingredients.
+- With **kcal** on, a "Protein, carbs, fat" table (grams per serving and for the whole recipe) sits at the bottom, above the shopping button. It follows the servings like the calories and is hidden with them. It always comes from the ingredients, also when `kcal_per_serving` is typed. A recipe with a line that cannot be counted shows no table.
 - Changing servings scales all amounts. The meal count is servings / 2 and is shown only for main dishes. Without `servings`, scale with ×½, ×1, ×2 instead.
 - Show amounts as fractions (¼, ⅓, ½, ⅔, ¾) for spoons, cups and pieces. Ranges scale at both ends.
 - Amounts come after the ingredient name ("cebula: 4 szt."), which avoids Polish grammar cases.
@@ -155,6 +156,8 @@ The **kcal** button shows and hides all calorie information: numbers on cards an
 **Time.** Use `time` if given. Otherwise add up the minutes in the steps and show "at least 1 h 21 min". With neither, show nothing; a time filter lists the recipe under "time unknown".
 
 **Calories.** `sum(amount in grams × kcal / 100)`. Ranges use the middle value. Frying oil counts in full. Show per serving, or for the whole recipe if `servings` is missing. Optional ingredients and those without an amount are not counted; those not marked `negligible` are named: "about 577 kcal, without kimchi".
+
+**Protein, carbs and fat.** Counted exactly like calories, from `protein`, `carbs` and `fat` (grams per 100 g, typical values) in the catalog; the same lines are left out and named. Entries added through the form have no such values until the owner adds them, and a recipe using one shows no table. A test keeps the macros within 25% of the calories (4 / 4 / 9 kcal per gram) so a typo in the catalog shows up.
 
 Expected results with the current data, to use as tests:
 

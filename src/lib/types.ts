@@ -62,6 +62,10 @@ export interface CatalogEntry {
   name: Text;
   /** Per 100 g. Only an ingredient added in the form may lack it. */
   kcal?: number;
+  /** Grams per 100 g. All three or none; an ingredient added in the form may lack them. */
+  protein?: number;
+  carbs?: number;
+  fat?: number;
   grams: Record<string, number>;
   aisle: string;
   staple?: boolean;

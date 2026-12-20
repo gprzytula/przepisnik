@@ -11,6 +11,7 @@ parts:
       - { id: bean-sprouts, qty: 1.5, unit: cup, note: { pl: opłukane, en: rinsed } }
       - { id: fresh-noodles, qty: 440, unit: g, note: { pl: "świeży makaron jajeczny w stylu Hongkongu, lub udon, suszony makaron jajeczny, spaghetti", en: "fresh Hong Kong-style egg noodles, or udon, dried egg noodles, spaghetti" } }
       - { id: sesame-oil, qty: 1, unit: tsp }
+      - { id: oil, qty: 1, unit: tsp, note: { pl: do posmarowania makaronu, en: to coat the noodles } }
       - { id: salt }
   - name: { pl: Sos, en: Sauce }
     ingredients:
@@ -24,8 +25,6 @@ parts:
   - type: frying
     ingredients:
       - { id: oil, qty: 2, unit: tbsp }
-review:
-  - { pl: "Ile oleju do posmarowania makaronu po ugotowaniu? Źródło mówi tylko „trochę”.", en: "How much oil to coat the cooked noodles? The source only says a little." }
 steps:
   - phase: prep
     equipment: [board]

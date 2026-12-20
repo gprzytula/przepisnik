@@ -8,7 +8,7 @@ parts:
   - ingredients:
       - { id: garlic, qty: 5, unit: clove }
       - { id: spring-onion, qty: 2-3, unit: pcs }
-      - { id: spaghetti }
+      - { id: spaghetti, qty: 220, unit: g }
       - { id: butter, qty: 28, unit: g, note: { pl: na koniec, en: to finish } }
       - { id: parmesan, qty: 25, unit: g, note: { pl: "starty, plus do posypania", en: "grated, plus more to serve" } }
       - { id: black-pepper }
@@ -24,8 +24,6 @@ parts:
   - type: frying
     ingredients:
       - { id: butter, qty: 28, unit: g }
-review:
-  - { pl: "Ile makaronu spaghetti? Źródło podaje tylko „2 porcje”.", en: "How much spaghetti? The source only says 2 servings." }
 steps:
   - phase: prep
     equipment: [board]

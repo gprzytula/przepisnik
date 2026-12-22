@@ -113,18 +113,56 @@ const titleEn = en || pl;
     <header>
       <slot name="header" />
       <div class="switch">
-        <button type="button" data-toggle-kcal aria-pressed="false">kcal</button>
-        <button type="button" data-toggle-dark aria-pressed="false">
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"></path>
+        <button type="button" popovertarget="settings">
+          <svg class="line" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 7h9m5 0h2M4 17h2m5 0h9"></path>
+            <circle cx="15.5" cy="7" r="2.5"></circle>
+            <circle cx="8.5" cy="17" r="2.5"></circle>
           </svg>
-          <span class="hidden"><T text={{ pl: 'Tryb ciemny', en: 'Dark mode' }} /></span>
+          <span class="hidden"><T text={{ pl: 'Ustawienia', en: 'Settings' }} /></span>
         </button>
-        <button type="button" data-set-lang="pl" aria-label="Polski">PL</button>
-        <button type="button" data-set-lang="en" aria-label="English">EN</button>
         <slot name="switch" />
       </div>
     </header>
+    <div id="settings" class="settings" popover>
+      <h2><T text={{ pl: 'Ustawienia', en: 'Settings' }} /></h2>
+      <div class="pair">
+        <button type="button" data-set-lang="pl" lang="pl">Polski</button>
+        <button type="button" data-set-lang="en" lang="en">English</button>
+      </div>
+      <button type="button" data-toggle-dark aria-pressed="false">
+        <T text={{ pl: 'Tryb ciemny', en: 'Dark mode' }} />
+      </button>
+      <button type="button" data-toggle-kcal aria-pressed="false">
+        <T text={{ pl: 'Pokaż kalorie (kcal)', en: 'Show calories (kcal)' }} />
+      </button>
+
+      <h2><T text={{ pl: 'Kopia zapasowa', en: 'Backup' }} /></h2>
+      <p>
+        <T
+          text={{
+            pl: 'Ulubione, daty gotowania, notatki i plan są tylko na tym telefonie. Zapisz je do pliku, żeby ich nie stracić.',
+            en: 'Favourites, cooking dates, notes and the plan are only on this phone. Save them to a file so they are not lost.',
+          }}
+        />
+      </p>
+      <button type="button" id="backup"><T text={{ pl: 'Zapisz do pliku', en: 'Save to a file' }} /></button>
+      <button type="button" id="restore"><T text={{ pl: 'Wczytaj z pliku', en: 'Load from a file' }} /></button>
+      <input type="file" id="backup-file" accept=".json,application/json" hidden />
+      <p role="status">
+        <span data-backup="saved" hidden><T text={{ pl: '✓ Plik trafił do pobranych.', en: '✓ The file is in your downloads.' }} /></span>
+        <span data-backup="loaded" hidden>
+          <T text={{ pl: '✓ Wczytane i dodane do tego, co tu było.', en: '✓ Loaded, and added to what was here.' }} />
+        </span>
+        <span data-backup="wrong" hidden>
+          <T text={{ pl: 'To nie jest kopia z Przepiśnika.', en: 'This is not a Przepisnik backup.' }} />
+        </span>
+        <span data-backup="failed" hidden><T text={{ pl: 'Nie udało się zapisać.', en: 'It could not be saved.' }} /></span>
+      </p>
+      <button type="button" popovertarget="settings" popovertargetaction="hide">
+        <T text={{ pl: 'Zamknij', en: 'Close' }} />
+      </button>
+    </div>
     <main>
       <slot />
     </main>
@@ -160,6 +198,7 @@ const titleEn = en || pl;
 <script>
   import { offline } from '../lib/offline.ts';
   import '../lib/timerBar.ts';
+  import '../lib/backupPanel.ts';
 
   // There is no service worker while developing.
   if (import.meta.env.PROD) offline();

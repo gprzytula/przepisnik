@@ -7,9 +7,15 @@ categories:
   snack:    { pl: przekąska, en: snack }
   dessert:  { pl: deser, en: dessert }
 
-tags:         # a recipe can have any number of these, next to its one category
-  od-mamy: { pl: od mamy, en: from mom }
-  aaron:   { pl: Aaron, en: Aaron }
+tags:         # a recipe can have any number of these, next to its one category; `words` are also found by the search
+  od-mamy:    { pl: od mamy, en: from mom, words: mama mum }
+  aaron:      { pl: Aaron, en: Aaron }
+  # The kinds of dish in the filters. All but `soup` are also worked out from the time and the ingredients.
+  quick:      { pl: szybkie, en: quick, words: szybki szybka szybko fast }
+  spicy:      { pl: ostre, en: spicy, words: ostry ostra pikantne pikantny hot }
+  vegetarian: { pl: wegetariańskie, en: vegetarian, words: wege bezmięsne veggie meatless }
+  soup:       { pl: zupa, en: soup, words: zupy }
+  noodles:    { pl: makaron, en: noodles, words: makarony pasta }
 
 sources:      # who a recipe is from; `tag` puts it under that filter, `url` links to the author
   mama-ag:          { pl: Mama Ag, en: Mom Ag, tag: od-mamy }

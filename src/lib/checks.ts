@@ -35,6 +35,12 @@ export function checkRecipes({ recipes, catalog, labels, icons, photos = new Map
     if (problem) errors.push(`photos/${name}: ${problem}`);
   }
 
+  for (const [id, { tag }] of Object.entries(catalog)) {
+    if (tag !== undefined && !Object.hasOwn(labels.tags, tag)) {
+      errors.push(`data/ingredients.yaml: ${id}: unknown tag "${tag}"`);
+    }
+  }
+
   for (const { file, recipe } of recipes) {
     const error = (field: string, message: string) => errors.push(`${file}: ${field}: ${message}`);
 

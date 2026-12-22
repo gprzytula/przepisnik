@@ -19,6 +19,6 @@ test('any other source is kept as written', () => {
 });
 
 test('the source adds its tag once', () => {
-  assert.deepEqual(searchEntry(from('Mama Ag'), {}, known).tags, ['od-mamy']);
-  assert.deepEqual(searchEntry({ ...from('Mama Ag'), tags: ['od-mamy'] }, {}, known).tags, ['od-mamy']);
+  assert.deepEqual(searchEntry(from('Mama Ag'), {}, { sources: known }).tags, ['od-mamy']);
+  assert.deepEqual(searchEntry({ ...from('Mama Ag'), tags: ['od-mamy'] }, {}, { sources: known }).tags, ['od-mamy']);
 });

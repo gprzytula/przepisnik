@@ -3,6 +3,7 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 
 export const homeUrl = base;
 export const shoppingUrl = `${base}shopping/`;
+export const planUrl = `${base}plan/`;
 export const addUrl = `${base}add/`;
 export const recipeUrl = (id: string) => `${base}recipe/${id}/`;
 

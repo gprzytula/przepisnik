@@ -14,8 +14,8 @@ Status: everything described here is built. What is missing in a recipe is shown
 | Author | The owner, and approved GitHub accounts through issues, which are added automatically (see `CONTRIBUTING.md`). Others send a message. |
 | Household | Two people. One meal = 2 servings. |
 | Languages | PL/EN switch. Ingredients, units, equipment and phases are always translated. Text that exists in only one language is shown in that language. |
-| Calories | Calculated from the ingredient catalog. A number typed in the recipe overrides the calculation. Hidden until the **kcal** button is pressed. |
-| Light and dark | Follows the phone until the moon button is pressed. |
+| Calories | Calculated from the ingredient catalog. A number typed in the recipe overrides the calculation. Hidden until switched on in the settings. |
+| Light and dark | Follows the phone until dark mode is switched on or off in the settings. |
 | Look | Cute, pastel, very readable. It does not have to be perfect. |
 
 ## Files
@@ -36,7 +36,7 @@ Required: `title`, `category`, `parts`. Everything else is optional.
 |---|---|
 | `title` | `{ pl, en }` |
 | `category` | What kind of dish: `main`, `sauce`, `preserve`, `snack` or `dessert`. One, or a list such as `[sauce, preserve]`. |
-| `tags` | Any number of own groups, e.g. `od-mamy` (from mom), `aaron` (Aaron and Claire). New ones are added in `labels.yaml`. |
+| `tags` | Any number of own groups, e.g. `od-mamy` (from mom), `aaron` (Aaron and Claire). New ones are added in `labels.yaml`, with `words` the search should also find them by. `quick`, `spicy`, `vegetarian` and `noodles` are worked out (see "Kinds of dish" under Rules); `soup` is written by hand. |
 | `icon` / `image` | Icon name (the add form shows them to pick from), or a photo that replaces it: a file name in `photos/`, added with `scripts/add-photo.ps1` |
 | `color` | Replaces the main colour of the icon: a key of `colors` in `labels.yaml`. Without it the icon keeps its own. |
 | `servings` | Number of servings the amounts are for. Usually 2. |
@@ -71,14 +71,17 @@ If a recipe needs a different amount, the part lists its own `ingredients`, whic
 
 ## Screens
 
-There are four screens. The header of each has the PL/EN switch, a **kcal** button and a moon button for dark mode. The home header shows the logo (the app icon and the name), with these buttons and the shopping basket in one row under it.
+There are five screens. The header of each has one settings button. The home header shows the logo (the app icon and the name), with the settings, the week plan and the shopping basket in one row under it.
 
-The **kcal** button shows and hides all calorie information: numbers on cards and recipes, "without: ...", and the "calories: ..." lines under "To fill in" (a box or card mark with only such lines is hidden too). It starts off. The calorie field of the add form is always there.
+**Settings** open over the page: language, dark mode, calories, and the backup. "Save to a file" downloads favourites, cooking dates, notes and the week plan as `przepisnik-<date>.json`; "Load from a file" adds them to what is on the phone. Nothing already there is lost: two different notes are put one under the other, and only days without a plan are filled. The same file can be loaded twice.
+
+The **kcal** setting shows and hides all calorie information: numbers on cards and recipes, "without: ...", and the "calories: ..." lines under "To fill in" (a box or card mark with only such lines is hidden too). It starts off. The calorie field of the add form is always there.
 
 **1. Recipe list** (`/`)
 
 ```
- Przepisnik                 PL | EN
+ Przepisnik
+ [settings]  [week plan]  [basket]
  [ search...                      ]
  (main) (sauce) ... (Aaron)  [filters]
  [        Surprise me!            ]
@@ -92,16 +95,20 @@ The **kcal** button shows and hides all calorie information: numbers on cards an
 
 - Each card shows the recipe's time (see "Time" under Rules).
 - "Continue cooking" at the top lists the recipes left halfway (see the ticks under "Recipe"), the last one first, with the step. A tap opens that step; ✕ forgets the recipe's ticks.
-- Search covers titles and ingredients in both languages and ignores Polish accents ("ogorki" finds "ogórki", "zolty" finds "żółty"; note that `ł` needs explicit handling).
-- Filters: category and tags (one tap each), maximum time, from whom (any of the chosen), ingredients I have. The "Aaron" tag is on the main screen; "from mom" and single authors are under "filters", in "from whom".
+- "Planned for today" lists today's meals from the week plan that were not cooked yet.
+- Favourites have a heart on their card and a filter button, which appears with the first favourite.
+- Search covers titles, ingredients, authors, categories and tags in both languages and ignores Polish accents ("ogorki" finds "ogórki", "zolty" finds "żółty"; note that `ł` needs explicit handling).
+- Filters: category and tags (one tap each), maximum time, what kind of dish (all of the chosen), from whom (any of the chosen), ingredients I have.
+- "Ingredients I have" lists recipes that use at least one of the chosen, those that need the fewest other things first. Each card says how many are missing, and names up to three. Optional ingredients, those marked `staple`, and those with `shop: false` do not count as missing.
+- The "Aaron" tag is on the main screen; "from mom" and single authors are under "filters", in "from whom".
 - On a recipe, the source links to the author's page if `labels.yaml` has one. These are the only links to other sites.
-- "Surprise me" opens a random recipe from the current filters. With no category chosen it picks only main dishes. It does not pick the same recipe twice in a row unless it is the only match.
+- "Surprise me" shows a random recipe from the current filters under the button, which then says "Another one". A tap on the suggestion opens it. With no category chosen it picks only main dishes. Every match is shown once before any is repeated, and what was cooked in the last 14 days is skipped while something else is left. With "ingredients I have" it picks only from recipes that need at most two things more than the best match.
 - The search, filters and place in the list are kept until the app is closed, so "back" returns to them.
 
 **2. Recipe** (`/recipe/<id>/`)
 
 ```
- <- back                    PL | EN
+ <- back                  [settings]
             (icon)
          Kimchi pancake
   2 pancakes
@@ -128,6 +135,8 @@ The **kcal** button shows and hides all calorie information: numbers on cards an
 - **Timers.** A step with `minutes` (at most 3 hours) has a button that starts a timer for that time. Several run at once, also from different recipes. They are shown at the bottom of every page, the next to ring first, each with "+1" minute and ✕. A finished one beeps and vibrates for 2 minutes and then shows how long ago it ended. They ring only while the app is open on the screen, so the screen is kept on until the last one has rung; after a return to the app the time is still right. Clearing the ticks does not stop them.
 - With **kcal** on: calories per serving under the title, a number beside every ingredient for the amount shown, and the whole recipe's total under the list. An optional ingredient's number is in brackets and not in the total; one that cannot be counted shows "—". A typed `kcal_per_serving` need not equal the sum of the ingredients.
 - With **kcal** on, a "Protein, carbs, fat" table (grams per serving and for the whole recipe) sits at the bottom, above the shopping button. It follows the servings like the calories and is hidden with them. It always comes from the ingredients, also when `kcal_per_serving` is typed. A recipe with a line that cannot be counted shows no table.
+- A "Favourite" button is under the title. "My notes", after the method, has a private note (saved while typing) and the days the recipe was cooked on. Finishing cooking mode adds today; so does "Finished! Clear the ticks" if any step was ticked. Other days can be added and removed by hand.
+- "Plan it for" puts the recipe, with the chosen servings, on one of the next seven days of the week plan.
 - Changing servings scales all amounts. The meal count is servings / 2 and is shown only for main dishes. Without `servings`, scale with ×½, ×1, ×2 instead.
 - Show amounts as fractions (¼, ⅓, ½, ⅔, ¾) for spoons, cups and pieces. Ranges scale at both ends.
 - Amounts come after the ingredient name ("cebula: 4 szt."), which avoids Polish grammar cases.
@@ -147,7 +156,12 @@ The **kcal** button shows and hides all calorie information: numbers on cards an
 - There is a "clear list" button.
 - Clearing can be undone until something else is changed or the page is left.
 
-**4. Add a recipe** (`/add/`), for family and friends
+**4. Week plan** (`/plan/`)
+
+- Today and the next six days. Each day can have several recipes, picked from a list (favourites first, then by category), with their servings. Past days disappear by themselves.
+- "Add to the shopping list" puts on the list only what was not put there before: new meals, and extra servings of old ones, on top of what the list already has. "Add the whole plan again" is for a list that was cleared by mistake. Removing a meal from the plan does not take it off the list.
+
+**5. Add a recipe** (`/add/`), for family and friends
 
 - Ingredients are added one at a time: name (suggested from the catalog), amount (typed, or tapped: ¼ ⅓ ½ ¾ 1 2 3) and unit (teaspoon, tablespoon and pieces have a button each, the rest are in a drop-down; the last one stays chosen for the next ingredient). Steps too: phase, then text. Lines can be edited and removed, and steps moved up.
 - Optional fields are folded away so the form stays short: English name, steps and notes, an ingredient's note and "optional", and ingredient groups. A group holds the ingredients below it in the list; lines can be moved up.
@@ -164,6 +178,8 @@ The **kcal** button shows and hides all calorie information: numbers on cards an
 ## Rules
 
 **Time.** Use `time` if given. Otherwise add up the minutes in the steps and show "at least 1 h 21 min". With neither, show nothing; a time filter lists the recipe under "time unknown".
+
+**Kinds of dish.** `quick`: 20 minutes or less, not "at least". `spicy` and `noodles`: a required ingredient has that `tag` in the catalog. `vegetarian`: no ingredient, optional ones included, is from the meat section or has `vegetarian: false` (oyster sauce, kimchi, stock, gelatine...). An ingredient typed or added through the form proves nothing, so such a recipe is not called vegetarian. A tag can also be written in the recipe.
 
 **Calories.** `sum(amount in grams × kcal / 100)`. Ranges use the middle value. Frying oil counts in full. Show per serving, or for the whole recipe if `servings` is missing. Optional ingredients and those without an amount are not counted; those not marked `negligible` are named: "about 577 kcal, without kimchi".
 
@@ -182,7 +198,7 @@ Expected results with the current data, to use as tests:
 
 **Missing information** is shown on the recipe under "To fill in", and marked on its card: no time, no servings for a main dish, an ingredient amount that calories need, and every `review` question.
 
-**Saved on the phone** (local storage): language, the kcal button, light or dark, shopping list, ticks (shopping and cooking), the step being cooked, timers, last surprise. Nothing is sent anywhere unless the list or a new recipe is shared by hand. The first language follows the phone, with Polish as the fallback.
+**Saved on the phone** (local storage): language, calories on or off, light or dark, favourites, cooking dates, private notes, week plan, shopping list, ticks (shopping and cooking), the step being cooked, timers, last surprise. Nothing is sent anywhere unless the list or a new recipe is shared by hand. The first language follows the phone, with Polish as the fallback.
 
 ## Look
 

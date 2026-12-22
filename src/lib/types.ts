@@ -75,6 +75,10 @@ export interface CatalogEntry {
   staple?: boolean;
   negligible?: boolean;
   shop?: boolean;
+  /** A tag for every recipe that cannot do without it. */
+  tag?: string;
+  /** False: has meat or fish in it, or usually does. */
+  vegetarian?: boolean;
   /** With `shop: false`: listed all the same from this many grams. */
   buy_from?: number;
   /** Made from a typed line: calories and weights are unknown. */
@@ -86,13 +90,16 @@ export interface CatalogEntry {
 /** The words of a unit: `pl` and `en` follow 1, the rest are its other forms. */
 export type Unit = Text & { ml?: number; few?: string; many?: string; part?: string; acc?: string; en_many?: string };
 
+/** `words`: other words the search finds a tag by. */
+export type Tag = Text & { words?: string };
+
 /** A known author. `tag` is a key of `tags`. */
 export type Source = Text & { url?: string; tag?: string };
 
 export interface Labels {
   sources: Record<string, Source>;
   categories: Record<string, Text>;
-  tags: Record<string, Text>;
+  tags: Record<string, Tag>;
   colors: Record<string, Text & { color: string }>;
   phases: Record<string, Text & { color: string }>;
   equipment: Record<string, Text>;

@@ -28,14 +28,14 @@ Size: S = small, M = medium, L = large.
 
 ## Stage 3: "what do we eat today?"
 
-- [ ] **Favourites, "cooked on" dates and private notes (M)**, saved on the phone, with a backup file.
-- [ ] **Better "Ingredients I have" (M)**: sort by the fewest missing ("you need 2 more things"). Now a recipe must use
+- [x] **Favourites, "cooked on" dates and private notes (M)**, saved on the phone, with a backup file.
+- [x] **Better "Ingredients I have" (M)**: sort by the fewest missing ("you need 2 more things"). Now a recipe must use
       every chosen ingredient, so choosing more finds less.
-- [ ] **Smarter search and tags (S)**: author, quick, spicy, vegetarian, soup, noodles. Now "mom", "Aaron", "quick" and
+- [x] **Smarter search and tags (S)**: author, quick, spicy, vegetarian, soup, noodles. Now "mom", "Aaron", "quick" and
       "spicy" find nothing.
-- [ ] **Smarter surprise (S)**: show a suggestion with "another one", and skip recent meals.
-- [ ] **Simple week plan (L)** that fills the shopping list.
-- [ ] **Calmer home screen (S)**: language, dark mode and kcal behind one settings button.
+- [x] **Smarter surprise (S)**: show a suggestion with "another one", and skip recent meals.
+- [x] **Simple week plan (L)** that fills the shopping list.
+- [x] **Calmer home screen (S)**: language, dark mode and kcal behind one settings button.
 
 ## Stage 4: shopping and sharing
 

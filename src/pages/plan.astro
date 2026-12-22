@@ -1,0 +1,208 @@
+---
+import T from '../components/T.astro';
+import Layout from '../layouts/Layout.astro';
+import { recipeIngredients } from '../lib/amounts.ts';
+import { loadData } from '../lib/data.ts';
+import { categoriesOf } from '../lib/format.ts';
+import { homeUrl, recipeUrl, shoppingUrl } from '../lib/site.ts';
+
+const { recipes, labels } = loadData();
+
+// The plan is put together on the phone, so the page carries what it needs.
+const data = {
+  recipes: recipes.map((recipe) => ({
+    id: recipe.id,
+    title: recipe.title,
+    url: recipeUrl(recipe.id),
+    servings: recipe.servings,
+    category: categoriesOf(recipe)[0],
+    ingredients: recipeIngredients(recipe).map(({ id }) => id),
+  })),
+  categories: labels.categories,
+};
+---
+
+<Layout title={{ pl: 'Plan tygodnia', en: 'Week plan' }}>
+  <a slot="header" class="back" href={homeUrl}>
+    <span aria-hidden="true">←</span>
+    <T text={{ pl: 'przepisy', en: 'recipes' }} />
+  </a>
+
+  <div id="week" class="week" data-week={JSON.stringify(data)}>
+    <h1><T text={{ pl: 'Plan tygodnia', en: 'Week plan' }} /></h1>
+    <div id="days"></div>
+
+    <button type="button" id="fill" hidden>
+      <T text={{ pl: 'Dodaj do listy zakupów', en: 'Add to the shopping list' }} /> (<span id="count"></span>)
+    </button>
+    <div id="filled" hidden>
+      <p role="status">
+        <T text={{ pl: '✓ Plan jest na liście zakupów.', en: '✓ The plan is on the shopping list.' }} />{' '}
+        <a href={shoppingUrl}><T text={{ pl: 'Zobacz listę', en: 'See the list' }} /></a>
+      </p>
+      <button type="button" id="again">
+        <T text={{ pl: 'Dodaj cały plan jeszcze raz', en: 'Add the whole plan again' }} />
+      </button>
+    </div>
+    <p id="not-saved" class="note" role="alert" hidden>
+      <T text={{ pl: 'Nie udało się zapisać na telefonie.', en: 'It could not be saved on the phone.' }} />
+    </p>
+  </div>
+</Layout>
+
+<script>
+  import { formatAmount } from '../lib/amounts.ts';
+  import { dayOf, planDay } from '../lib/days.ts';
+  import { favourites, loadMine } from '../lib/mine.ts';
+  import { loadPlan, planDays, planToList, savePlan, toBuy, withMeal, withoutMeal } from '../lib/plan.ts';
+  import type { Meal, Plan } from '../lib/plan.ts';
+  import { loadShopping, saveShopping } from '../lib/shopping.ts';
+  import type { Text } from '../lib/types.ts';
+
+  interface Item {
+    id: string;
+    title: Text;
+    url: string;
+    servings?: number;
+    category: string;
+    ingredients: string[];
+  }
+
+  const root = document.documentElement;
+  const week = document.querySelector<HTMLElement>('#week')!;
+  const data = JSON.parse(week.dataset.week!) as { recipes: Item[]; categories: Record<string, Text> };
+  const one = (selector: string) => week.querySelector<HTMLElement>(selector)!;
+  const recipeOf = (id: string) => data.recipes.find((recipe) => recipe.id === id);
+  const today = () => dayOf(new Date());
+
+  /** The multipliers of a recipe without servings. */
+  const TIMES = [0.5, 1, 2, 3, 4];
+
+  // The days are drawn again when the language changes, so they hold only one.
+  const lang = () => root.dataset.lang as keyof Text;
+  const words = (text: Text) => text[lang()] || text.pl || text.en!;
+
+  function element<K extends keyof HTMLElementTagNameMap>(tag: K, ...children: (Node | string)[]) {
+    const el = document.createElement(tag);
+    el.append(...children);
+    return el;
+  }
+
+  /** After drawing again, the keyboard stays where it was. */
+  const focus = (key: string) =>
+    week.querySelector<HTMLElement>(`[data-key="${CSS.escape(key)}"]`)?.focus({ preventScroll: true });
+
+  function button(sign: string, label: string, key: string, action: () => void) {
+    const el = element('button', sign);
+    el.type = 'button';
+    el.setAttribute('aria-label', label);
+    el.dataset.key = key;
+    el.onclick = () => {
+      action();
+      focus(key);
+    };
+    return el;
+  }
+
+  function change(next: Plan) {
+    one('#not-saved').hidden = savePlan(next);
+    render();
+  }
+
+  /** One serving, or one multiplier, more or less. */
+  function stepped({ servings }: Item, amount: number, by: 1 | -1): number {
+    if (servings) return Math.max(Math.min(servings, 1), amount + by);
+    const next = by > 0 ? TIMES.find((times) => times > amount) : TIMES.filter((times) => times < amount).pop();
+    return next ?? amount;
+  }
+
+  function mealRow(day: string, { id, amount }: Meal) {
+    const recipe = recipeOf(id);
+    if (!recipe) return []; // the recipe is gone
+    const title = words(recipe.title);
+    const link = element('a', title);
+    link.href = recipe.url;
+    const number = formatAmount({ min: amount, max: amount }, 'pcs', lang());
+    const size = element('span', recipe.servings ? `${words({ pl: 'porcje', en: 'servings' })}: ${number}` : `×${number}`);
+    const set = (by: 1 | -1) => () => change(withMeal(loadPlan(today()), day, id, stepped(recipe, amount, by)));
+    return [
+      element(
+        'li',
+        element('div', link, size),
+        button('−', `${words({ pl: 'mniej', en: 'less' })}: ${title}`, `less ${day} ${id}`, set(-1)),
+        button('+', `${words({ pl: 'więcej', en: 'more' })}: ${title}`, `more ${day} ${id}`, set(1)),
+        button('✕', `${words({ pl: 'usuń', en: 'remove' })}: ${title}`, `remove ${day} ${id}`, () => {
+          change(withoutMeal(loadPlan(today()), day, id));
+          focus(`add ${day}`);
+        }),
+      ),
+    ];
+  }
+
+  /** Every recipe to choose from: the favourites first, then by category. */
+  function picker(day: string, name: string, liked: string[]) {
+    const collator = new Intl.Collator(lang());
+    const sorted = [...data.recipes].sort((a, b) => collator.compare(words(a.title), words(b.title)));
+    const group = (label: string, recipes: Item[]) => {
+      const el = element('optgroup', ...recipes.map((recipe) => new Option(words(recipe.title), recipe.id)));
+      el.label = label;
+      return recipes.length > 0 ? [el] : [];
+    };
+    const select = element(
+      'select',
+      new Option(words({ pl: '+ dodaj danie', en: '+ add a dish' }), ''),
+      ...group(`♥ ${words({ pl: 'ulubione', en: 'favourites' })}`, sorted.filter(({ id }) => liked.includes(id))),
+      ...Object.keys(data.categories).flatMap((category) =>
+        group(words(data.categories[category]), sorted.filter((recipe) => recipe.category === category)),
+      ),
+    );
+    const key = `add ${day}`;
+    select.autocomplete = 'off';
+    select.dataset.key = key;
+    select.setAttribute('aria-label', `${words({ pl: 'dodaj danie', en: 'add a dish' })}: ${name}`);
+    select.onchange = () => {
+      const recipe = recipeOf(select.value);
+      if (!recipe) return;
+      const plan = loadPlan(today());
+      const planned = plan[day]?.some(({ id }) => id === recipe.id);
+      change(planned ? plan : withMeal(plan, day, recipe.id, recipe.servings ?? 1));
+      focus(key);
+    };
+    return select;
+  }
+
+  function render() {
+    const now = today();
+    const plan = loadPlan(now);
+    const liked = favourites(loadMine());
+    one('#days').replaceChildren(
+      ...planDays(now).map((day) => {
+        const name = planDay(day, now, lang());
+        const meals = element('ul', ...(plan[day] ?? []).flatMap((meal) => mealRow(day, meal)));
+        meals.className = 'chosen';
+        return element('section', element('h2', name), meals, picker(day, name, liked));
+      }),
+    );
+    const left = toBuy(plan);
+    one('#count').textContent = String(left);
+    one('#fill').hidden = left === 0;
+    one('#filled').hidden = left > 0 || Object.keys(plan).length === 0;
+  }
+
+  function fill(again: boolean) {
+    const filled = planToList(loadPlan(today()), loadShopping(), (id) => recipeOf(id)?.ingredients, again);
+    // The list first: a plan marked as listed must really be there.
+    one('#not-saved').hidden = saveShopping(filled.list) && savePlan(filled.plan);
+    render();
+  }
+  one('#fill').addEventListener('click', () => fill(false));
+  one('#again').addEventListener('click', () => fill(true));
+
+  new MutationObserver(render).observe(root, { attributeFilter: ['data-lang'] });
+  // Also after "back", when another tab changes the plan, and on the next day.
+  for (const event of ['pageshow', 'storage', 'restored']) addEventListener(event, render);
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible') render();
+  });
+  render();
+</script>

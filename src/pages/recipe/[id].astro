@@ -13,7 +13,7 @@ import { categoriesOf, formatMinutes, mealWord, recipeEquipment, recipeTime } fr
 import { sourceOf } from '../../lib/sources.ts';
 import { LONGEST_TIMER, timerId } from '../../lib/timers.ts';
 import { recipeLines, stepLines } from '../../lib/uses.ts';
-import { homeUrl, iconSvg, photoUrl, recipeUrl, shoppingUrl, tintStyle } from '../../lib/site.ts';
+import { homeUrl, iconSvg, photoUrl, planUrl, recipeUrl, shoppingUrl, tintStyle } from '../../lib/site.ts';
 import type { Recipe } from '../../lib/types.ts';
 
 export function getStaticPaths() {
@@ -155,6 +155,10 @@ const listed = (other: Recipe) =>
         )
       }
     </div>
+
+    <button type="button" id="favourite" class="favourite" aria-pressed="false">
+      <span aria-hidden="true">♥</span> <T text={{ pl: 'Ulubione', en: 'Favourite' }} />
+    </button>
 
     {
       steps.length > 0 && (
@@ -383,6 +387,30 @@ const listed = (other: Recipe) =>
       )
     }
 
+    <section id="mine" class="mine">
+      <h2><T text={{ pl: 'Moje notatki', en: 'My notes' }} /></h2>
+      <label class="hidden" for="note"><T text={{ pl: 'Notatka', en: 'Note' }} /></label>
+      <textarea
+        id="note"
+        rows="3"
+        maxlength="5000"
+        autocomplete="off"
+        data-placeholder-pl="np. następnym razem mniej soli"
+        data-placeholder-en="e.g. less salt next time"></textarea>
+      <h3><T text={{ pl: 'Ugotowane', en: 'Cooked on' }} /></h3>
+      <ul id="cooked" class="chips"></ul>
+      <form id="cooked-add">
+        <label class="hidden" for="cooked-day"><T text={{ pl: 'Dzień', en: 'Day' }} /></label>
+        <input id="cooked-day" type="date" autocomplete="off" required />
+        <button type="submit"><T text={{ pl: 'Dodaj', en: 'Add' }} /></button>
+      </form>
+      <p class="hint"><T text={{ pl: 'Widać je tylko na tym telefonie.', en: 'Only on this phone.' }} /></p>
+      <p id="not-kept" class="note" role="alert" hidden>
+        <T text={{ pl: 'Nie udało się zapisać na telefonie.', en: 'It could not be saved on the phone.' }} />
+      </p>
+      <template id="uncook"><T text={{ pl: 'usuń', en: 'remove' }} /></template>
+    </section>
+
     {
       goesWith.length > 0 && (
         <section>
@@ -454,6 +482,15 @@ const listed = (other: Recipe) =>
       <p id="not-added" class="note" role="alert" hidden>
         <T text={{ pl: 'Nie udało się zapisać listy.', en: 'The list could not be saved.' }} />
       </p>
+      <form id="plan">
+        <label for="plan-day"><T text={{ pl: 'Zaplanuj na:', en: 'Plan it for:' }} /></label>
+        <select id="plan-day" autocomplete="off"></select>
+        <button type="submit"><T text={{ pl: 'Zaplanuj', en: 'Plan' }} /></button>
+      </form>
+      <p id="planned" role="status" hidden>
+        <T text={{ pl: '✓ Zaplanowane.', en: '✓ Planned.' }} />{' '}
+        <a href={planUrl}><T text={{ pl: 'Zobacz plan', en: 'See the plan' }} /></a>
+      </p>
     </div>
   </article>
 </Layout>
@@ -462,7 +499,10 @@ const listed = (other: Recipe) =>
   import { formatAmount } from '../../lib/amounts.ts';
   import { keepAwake } from '../../lib/awake.ts';
   import { loadCooking, saveCooking, stepToOpen } from '../../lib/cooking.ts';
+  import { dayName, dayOf, planDay } from '../../lib/days.ts';
   import { mealWord, unitWord } from '../../lib/format.ts';
+  import { changeOwn, loadMine, markCooked } from '../../lib/mine.ts';
+  import { loadPlan, planDays, savePlan, withMeal } from '../../lib/plan.ts';
   import { addRecipe, companionAmount, loadShopping, saveShopping } from '../../lib/shopping.ts';
   import { startTimer } from '../../lib/timerBar.ts';
   import type { Text, Unit } from '../../lib/types.ts';
@@ -511,6 +551,7 @@ const listed = (other: Recipe) =>
   /** The confirmation no longer holds once the amount changes. */
   function forget() {
     article.querySelector<HTMLElement>('#added')!.hidden = true;
+    article.querySelector<HTMLElement>('#planned')!.hidden = true;
     for (const button of all('[data-companion]')) button.setAttribute('aria-pressed', 'false');
   }
 
@@ -525,7 +566,9 @@ const listed = (other: Recipe) =>
     finish.hidden = ticks.length === 0 && left === undefined;
     saveCooking(article.dataset.id!, base ? wanted : times, ticks, left);
   }
-  article.addEventListener('change', remember);
+  article.addEventListener('change', (event) => {
+    if ((event.target as Element).matches('[data-tick]')) remember();
+  });
 
   // Jumping leaves no trace in the history, so the phone's back button still leaves the recipe.
   article.querySelector('.jump')?.addEventListener('click', (event) => {
@@ -590,6 +633,97 @@ const listed = (other: Recipe) =>
     leaveCook();
   });
 
+  const id = article.dataset.id!;
+  const today = () => dayOf(new Date());
+  const note = article.querySelector<HTMLTextAreaElement>('#note')!;
+  const favourite = article.querySelector('#favourite')!;
+  const cookedDay = article.querySelector<HTMLInputElement>('#cooked-day')!;
+  const planChoice = article.querySelector<HTMLSelectElement>('#plan-day')!;
+
+  /** Tells when the phone did not keep it. */
+  const kept = (ok: boolean) => {
+    article.querySelector<HTMLElement>('#not-kept')!.hidden = ok;
+  };
+
+  /** The heart, the note and the days it was cooked on. */
+  function showMine() {
+    const own = loadMine()[id] ?? {};
+    favourite.setAttribute('aria-pressed', String(own.favourite === true));
+    if (note.value !== (own.note ?? '')) note.value = own.note ?? '';
+    cookedDay.max = today();
+    if (!cookedDay.value) cookedDay.value = today();
+
+    const cooked = article.querySelector<HTMLElement>('#cooked')!;
+    cooked.hidden = !own.cooked;
+    cooked.replaceChildren(
+      ...(own.cooked ?? []).map((day) => {
+        const li = document.createElement('li');
+        for (const lang of ['pl', 'en'] as const) {
+          const span = document.createElement('span');
+          span.lang = span.dataset.l = lang;
+          span.textContent = dayName(day, lang, { day: 'numeric', month: 'short', year: 'numeric' });
+          li.append(span);
+        }
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.dataset.uncook = day;
+        const cross = document.createElement('span');
+        cross.setAttribute('aria-hidden', 'true');
+        cross.textContent = '✕';
+        const spoken = document.createElement('span');
+        spoken.className = 'hidden';
+        spoken.append(article.querySelector<HTMLTemplateElement>('#uncook')!.content.cloneNode(true));
+        button.append(cross, spoken);
+        li.append(button);
+        return li;
+      }),
+    );
+  }
+
+  note.addEventListener('input', () => kept(changeOwn(id, { note: note.value })));
+  favourite.addEventListener('click', () => {
+    kept(changeOwn(id, { favourite: loadMine()[id]?.favourite ? undefined : true }));
+    showMine();
+  });
+  article.querySelector('#cooked')!.addEventListener('click', (event) => {
+    const day = (event.target as Element).closest('button')?.dataset.uncook;
+    if (!day) return;
+    kept(changeOwn(id, { cooked: loadMine()[id]?.cooked?.filter((other) => other !== day) }));
+    showMine();
+  });
+  article.querySelector('#cooked-add')!.addEventListener('submit', (event) => {
+    event.preventDefault();
+    kept(markCooked(id, cookedDay.value));
+    showMine();
+  });
+
+  /** The next seven days; an <option> cannot hold two languages, so it follows the switch. */
+  function showPlanDays() {
+    const chosen = planChoice.value;
+    const now = today();
+    planChoice.replaceChildren(
+      ...planDays(now).map((day) => new Option(planDay(day, now, root.dataset.lang as keyof Text), day)),
+    );
+    if (planDays(now).includes(chosen)) planChoice.value = chosen;
+  }
+  new MutationObserver(showPlanDays).observe(root, { attributeFilter: ['data-lang'] });
+  planChoice.addEventListener('change', () => {
+    article.querySelector<HTMLElement>('#planned')!.hidden = true;
+  });
+  article.querySelector('#plan')!.addEventListener('submit', (event) => {
+    event.preventDefault();
+    const ok = savePlan(withMeal(loadPlan(today()), planChoice.value, id, base ? wanted : times));
+    article.querySelector<HTMLElement>('#planned')!.hidden = !ok;
+    kept(ok);
+  });
+  showMine();
+  showPlanDays();
+  addEventListener('restored', showMine);
+  addEventListener('pageshow', () => {
+    showMine();
+    showPlanDays();
+  });
+
   /** Cooking is over. Timers still running are left alone. */
   function clearTicks() {
     for (const box of boxes) box.checked = false;
@@ -627,6 +761,8 @@ const listed = (other: Recipe) =>
         goTo(left! + 1);
         return;
       }
+      kept(markCooked(id, today()));
+      showMine();
       clearTicks();
       const enjoy = article.querySelector<HTMLTemplateElement>('#enjoy-text')!;
       article.querySelector('#enjoy')!.replaceChildren(enjoy.content.cloneNode(true));
@@ -634,9 +770,15 @@ const listed = (other: Recipe) =>
       return;
     }
     if (button.id === 'finish') {
+      // Only ingredients ticked: nothing has been cooked yet.
+      if (stepBoxes.length === 0 || stepBoxes.some((box) => box.checked)) {
+        kept(markCooked(id, today()));
+        showMine();
+      }
       clearTicks();
       return;
     }
+    if (!step && !factor) return;
     forget();
 
     // Recipes for 1½ servings, say, still step down to the smallest amount.

@@ -6,9 +6,9 @@ import { calories } from '../lib/calories.ts';
 import { loadData } from '../lib/data.ts';
 import { gaps } from '../lib/gaps.ts';
 import { formatMinutes, recipeTime } from '../lib/format.ts';
-import { searchEntry } from '../lib/search.ts';
+import { KINDS, searchEntry } from '../lib/search.ts';
 import { sourceOf } from '../lib/sources.ts';
-import { addUrl, homeUrl, iconSvg, photoUrl, recipeUrl, shoppingUrl, tintStyle } from '../lib/site.ts';
+import { addUrl, homeUrl, iconSvg, photoUrl, planUrl, recipeUrl, shoppingUrl, tintStyle } from '../lib/site.ts';
 import type { Text } from '../lib/types.ts';
 
 const { recipes, catalog, labels } = loadData();
@@ -16,7 +16,7 @@ const { recipes, catalog, labels } = loadData();
 const collator = new Intl.Collator('pl');
 const name = (text: Text) => text.pl ?? text.en!;
 const cards = recipes
-  .map((recipe) => ({ recipe, entry: searchEntry(recipe, catalog, labels.sources), ...calories(recipe, catalog), time: recipeTime(recipe) }))
+  .map((recipe) => ({ recipe, entry: searchEntry(recipe, catalog, labels), ...calories(recipe, catalog), time: recipeTime(recipe) }))
   .sort((a, b) => collator.compare(name(a.recipe.title), name(b.recipe.title)));
 
 // Only filters that can find something are offered, in the order of labels.yaml.
@@ -26,6 +26,8 @@ const categories = used(labels.categories, cards.flatMap(({ entry }) => entry.ca
 const tags = used(labels.tags, cards.flatMap(({ entry }) => entry.tags));
 // These tags are offered in the filters panel only, not on the main screen.
 const inPanel = ['od-mamy'];
+const kinds = tags.filter((id) => KINDS.includes(id));
+const authorTags = tags.filter((id) => !KINDS.includes(id));
 // Known authors in the order of labels.yaml, then the others by name.
 const authors = new Map(
   cards.flatMap(({ recipe }) => {
@@ -53,6 +55,21 @@ const times = [15, 30, 60, 120];
     <img src={`${homeUrl}icon-192.png`} alt="" width="60" height="60" />
     <span>Przepis<span>nik</span></span>
   </h1>
+  <a slot="switch" class="basket" href={planUrl}>
+    <svg
+      viewBox="0 0 24 24"
+      aria-hidden="true"
+      fill="#cfe6f5"
+      stroke="currentColor"
+      stroke-width="1.8"
+      stroke-linejoin="round"
+      stroke-linecap="round"
+    >
+      <rect x="4" y="5" width="16" height="15" rx="3"></rect>
+      <path d="M4 10h16M8.5 3v4m7-4v4M9 15l2 2 4-4" fill="none"></path>
+    </svg>
+    <span class="hidden"><T text={{ pl: 'Plan tygodnia', en: 'Week plan' }} /></span>
+  </a>
   <a slot="switch" class="basket" href={shoppingUrl}>
     <svg
       viewBox="0 0 24 24"
@@ -86,6 +103,11 @@ const times = [15, 30, 60, 120];
     </template>
   </section>
 
+  <section id="today" class="cooking" hidden>
+    <h2><T text={{ pl: 'Dzisiaj w planie', en: 'Planned for today' }} /></h2>
+    <ul></ul>
+  </section>
+
   <div class="finder">
     <label class="hidden" for="search"><T text={{ pl: 'Szukaj', en: 'Search' }} /></label>
     <input
@@ -98,6 +120,9 @@ const times = [15, 30, 60, 120];
     />
 
     <div class="toggles">
+      <button type="button" data-fav="1" aria-pressed="false" hidden>
+        <span aria-hidden="true">♥</span> <T text={{ pl: 'ulubione', en: 'favourites' }} />
+      </button>
       {
         categories.map((id) => (
           <button type="button" data-category={id} aria-pressed="false">
@@ -106,7 +131,7 @@ const times = [15, 30, 60, 120];
         ))
       }
       {
-        tags.filter((id) => !inPanel.includes(id)).map((id) => (
+        authorTags.filter((id) => !inPanel.includes(id)).map((id) => (
           <button type="button" data-tag={id} aria-pressed="false">
             <T text={labels.tags[id]} />
           </button>
@@ -125,10 +150,21 @@ const times = [15, 30, 60, 120];
         {times.map((minutes) => <option value={minutes}>{minutes} min</option>)}
       </select>
 
+      <h2><T text={{ pl: 'Jakie danie', en: 'What kind' }} /></h2>
+      <div class="toggles">
+        {
+          kinds.map((id) => (
+            <button type="button" data-kind={id} aria-pressed="false">
+              <T text={labels.tags[id]} />
+            </button>
+          ))
+        }
+      </div>
+
       <h2><T text={{ pl: 'Od kogo', en: 'From whom' }} /></h2>
       <div class="toggles">
         {
-          tags.filter((id) => inPanel.includes(id)).map((id) => (
+          authorTags.filter((id) => inPanel.includes(id)).map((id) => (
             <button type="button" data-tag={id} data-panel aria-pressed="false">
               <T text={labels.tags[id]} />
             </button>
@@ -144,6 +180,14 @@ const times = [15, 30, 60, 120];
       </div>
 
       <h2><T text={{ pl: 'Mam składniki', en: 'Ingredients I have' }} /></h2>
+      <p class="hint">
+        <T
+          text={{
+            pl: 'Najpierw przepisy, do których brakuje najmniej. Nie liczą się dodatki opcjonalne i to, co zwykle jest w domu.',
+            en: 'Recipes that need the fewest other things come first. Optional extras and what is usually at home do not count.',
+          }}
+        />
+      </p>
       <label class="hidden" for="ingredient-search">
         <T text={{ pl: 'Szukaj składnika', en: 'Find an ingredient' }} />
       </label>
@@ -170,8 +214,10 @@ const times = [15, 30, 60, 120];
     </div>
 
     <button type="button" id="surprise">
-      <T text={{ pl: 'Niespodzianka!', en: 'Surprise me!' }} />
+      <span data-first><T text={{ pl: 'Niespodzianka!', en: 'Surprise me!' }} /></span>
+      <span data-again hidden><T text={{ pl: 'Inna propozycja', en: 'Another one' }} /></span>
     </button>
+    <div id="suggestion" role="status" hidden></div>
     <p id="no-surprise" class="note" hidden>
       <T
         text={{
@@ -201,6 +247,10 @@ const times = [15, 30, 60, 120];
                 set:html={iconSvg(recipe.icon)}
               />
             )}
+            <span class="heart" hidden>
+              <span aria-hidden="true">♥</span>
+              <span class="hidden"><T text={{ pl: 'ulubione', en: 'favourite' }} /></span>
+            </span>
             <span class="card-title">
               <T text={recipe.title} />
             </span>
@@ -219,6 +269,7 @@ const times = [15, 30, 60, 120];
                 </span>
               )
             )}
+            <span class="missing" hidden></span>
             {gaps(recipe, catalog).length > 0 && (
               <span class:list={['gap', { kcal: gaps(recipe, catalog).every((gap) => gap.kcal) }]}>
                 <Pencil />
@@ -267,7 +318,17 @@ const times = [15, 30, 60, 120];
 
 <script>
   import { allCooking, saveCooking } from '../lib/cooking.ts';
-  import { filterEntries, matchesQuery, normalize, pickSurprise, surprisePool } from '../lib/search.ts';
+  import { dayOf } from '../lib/days.ts';
+  import { cookedLately, favourites, loadMine } from '../lib/mine.ts';
+  import { loadPlan } from '../lib/plan.ts';
+  import {
+    filterEntries,
+    matchesQuery,
+    missingFor,
+    normalize,
+    pickSurprise,
+    surprisePool,
+  } from '../lib/search.ts';
   import type { Entry, Filters } from '../lib/search.ts';
   import { recipeUrl } from '../lib/site.ts';
 
@@ -281,6 +342,7 @@ const times = [15, 30, 60, 120];
   const time = one<HTMLSelectElement>('#time');
   const ingredientSearch = one<HTMLInputElement>('#ingredient-search');
   const surprise = one<HTMLButtonElement>('#surprise');
+  const suggestion = one('#suggestion');
   const results = one('#results');
   const unknown = one('#unknown');
 
@@ -297,18 +359,29 @@ const times = [15, 30, 60, 120];
     query: search.value,
     categories: pressed('category'),
     tags: pressed('tag'),
+    kinds: pressed('kind'),
     maxMinutes: time.value ? Number(time.value) : undefined,
     sources: pressed('source'),
     have: pressed('have'),
+    only: pressed('fav').length > 0 ? favourites(loadMine()) : undefined,
   });
+  const liOf = (id: string) => items.find(({ entry }) => entry.id === id)?.li;
 
   function update() {
     const current = filters();
     const { matches, unknownTime } = filterEntries(entries, current);
-    // Appending in the original order keeps both lists sorted.
-    for (const { li, entry } of items) {
-      li.hidden = !matches.includes(entry) && !unknownTime.includes(entry);
-      (unknownTime.includes(entry) ? unknown.querySelector('ul')! : results).append(li);
+    for (const { li } of items) li.hidden = true;
+    // Appending them in the order found also sorts them.
+    for (const [list, found] of [
+      [results, matches],
+      [unknown.querySelector('ul')!, unknownTime],
+    ] as const) {
+      for (const entry of found) {
+        const li = liOf(entry.id)!;
+        li.hidden = false;
+        showMissing(li, entry, current.have);
+        list.append(li);
+      }
     }
     unknown.hidden = unknownTime.length === 0;
     one('#empty').hidden = matches.length + unknownTime.length > 0;
@@ -320,10 +393,48 @@ const times = [15, 30, 60, 120];
     // How many filters from the panel are on, so a closed panel hides nothing.
     const count =
       all('[data-panel][aria-pressed="true"]').length +
+      current.kinds.length +
       current.sources.length +
       current.have.length +
       (time.value ? 1 : 0);
     one('#active').textContent = count ? `(${count})` : '';
+  }
+
+  /** "2 more things: kimchi, egg" on a card, once some ingredients are chosen. */
+  function showMissing(li: HTMLElement, entry: Entry, have: string[]) {
+    const line = li.querySelector<HTMLElement>('.missing')!;
+    line.hidden = have.length === 0;
+    if (line.hidden) return;
+    const missing = missingFor(entry, have);
+    const count = missing.length;
+    const say = (lang: string, text: string) => {
+      const span = document.createElement('span');
+      span.lang = span.dataset.l = lang;
+      span.textContent = text;
+      return span;
+    };
+    line.replaceChildren(
+      say('pl', count === 0 ? '✓ masz wszystko' : `brakuje ${count} rzeczy`),
+      say('en', count === 0 ? '✓ you have it all' : `needs ${count} more ${count === 1 ? 'thing' : 'things'}`),
+    );
+    if (count === 0 || count > 3) return;
+    missing.forEach((id, i) => {
+      // Something typed in the form has no button to take the name from.
+      const button = document.querySelector(`[data-have="${CSS.escape(id)}"]`);
+      const name = button ? [...(button.cloneNode(true) as Element).children] : [id.replace(/^typed:/, '')];
+      line.append(i === 0 ? ': ' : ', ', ...name);
+    });
+  }
+
+  // The recipes suggested so far, the one on the screen at the end.
+  let shown: string[] = [];
+
+  function suggest(id: string | undefined) {
+    const card = id === undefined ? undefined : liOf(id)?.querySelector('.card');
+    suggestion.replaceChildren(...(card ? [card.cloneNode(true)] : []));
+    suggestion.hidden = !card;
+    surprise.querySelector<HTMLElement>('[data-first]')!.hidden = !!card;
+    surprise.querySelector<HTMLElement>('[data-again]')!.hidden = !card;
   }
 
   function findIngredient() {
@@ -340,16 +451,22 @@ const times = [15, 30, 60, 120];
     if (!button) return;
 
     if (button === surprise) {
-      let last: string | null = null;
-      try {
-        last = localStorage.getItem('lastSurprise');
-      } catch {}
-      const picked = pickSurprise(surprisePool(entries, filters()), last);
+      // Also not the one suggested last when the app was open before.
+      if (shown.length === 0) {
+        try {
+          const last = localStorage.getItem('lastSurprise');
+          if (last) shown = [last];
+        } catch {}
+      }
+      const recent = cookedLately(loadMine(), dayOf(new Date()));
+      const picked = pickSurprise(surprisePool(entries, filters()), shown, recent);
       if (!picked) return;
+      // Seen before: all have had their turn, so they start again.
+      shown = shown.includes(picked.id) ? [picked.id] : [...shown, picked.id];
       try {
         localStorage.setItem('lastSurprise', picked.id);
       } catch {}
-      location.href = recipeUrl(picked.id);
+      suggest(picked.id);
       return;
     }
 
@@ -368,14 +485,47 @@ const times = [15, 30, 60, 120];
     } else {
       button.setAttribute('aria-pressed', String(button.getAttribute('aria-pressed') !== 'true'));
     }
-    update();
+    filtersChanged();
   });
+
+  /** The suggestion was made for the old filters. */
+  function filtersChanged() {
+    suggest(undefined);
+    update();
+  }
+
+  /** What the phone remembers: the favourites, and today's meals from the plan. */
+  function showMine() {
+    const mine = loadMine();
+    const liked = favourites(mine);
+    for (const { li, entry } of items) {
+      li.querySelector<HTMLElement>('.heart')!.hidden = !liked.includes(entry.id);
+    }
+    const button = one('[data-fav]');
+    button.hidden = liked.length === 0;
+    if (button.hidden) button.setAttribute('aria-pressed', 'false');
+
+    const today = dayOf(new Date());
+    const rows = (loadPlan(today)[today] ?? []).flatMap(({ id }) => {
+      const title = liOf(id)?.querySelector('.card-title');
+      // The recipe is gone, or the meal is already cooked.
+      if (!title || mine[id]?.cooked?.includes(today)) return [];
+      const link = document.createElement('a');
+      link.href = recipeUrl(id);
+      link.append(...title.cloneNode(true).childNodes);
+      const li = document.createElement('li');
+      li.append(link);
+      return [li];
+    });
+    one('#today ul').replaceChildren(...rows);
+    one('#today').hidden = rows.length === 0;
+  }
 
   /** Recipes that were left halfway, each with a link to the step. */
   function showCooking() {
     const section = one('#cooking');
     const rows = allCooking().flatMap(({ id, step }) => {
-      const card = items.find(({ entry }) => entry.id === id)?.li;
+      const card = liOf(id);
       if (!card) return []; // the recipe is gone
       const template = section.querySelector('template')!.content.cloneNode(true) as DocumentFragment;
       const li = template.firstElementChild as HTMLElement;
@@ -397,7 +547,7 @@ const times = [15, 30, 60, 120];
   // Filters and the place in the list are kept while the app is open, so "back" returns to them.
   const KEPT = 'list';
   const chosen = () =>
-    ['category', 'tag', 'source', 'have'].flatMap((key) =>
+    ['fav', 'category', 'tag', 'kind', 'source', 'have'].flatMap((key) =>
       pressed(key).map((value) => `[data-${key}="${value}"]`),
     );
   addEventListener('pagehide', () => {
@@ -409,6 +559,7 @@ const times = [15, 30, 60, 120];
           time: time.value,
           chosen: chosen(),
           open: !one('#filters').hidden,
+          shown: suggestion.hidden ? [] : shown,
           scroll: scrollY,
         }),
       );
@@ -426,13 +577,14 @@ const times = [15, 30, 60, 120];
       }
       one('#filters').hidden = !kept.open;
       one('#more').setAttribute('aria-expanded', String(kept.open));
+      shown = kept.shown ?? [];
       return kept.scroll as number;
     } catch {}
     return 0;
   }
 
-  search.addEventListener('input', update);
-  time.addEventListener('change', update);
+  search.addEventListener('input', filtersChanged);
+  time.addEventListener('change', filtersChanged);
   ingredientSearch.addEventListener('input', findIngredient);
 
   // An <option> cannot hold two spans, so its text follows the language here.
@@ -453,14 +605,16 @@ const times = [15, 30, 60, 120];
   translate();
 
   // The browser may refill the fields after "back".
-  addEventListener('pageshow', () => {
+  function refresh() {
     showCooking();
+    showMine();
     findIngredient();
     update();
-  });
+  }
+  addEventListener('pageshow', refresh);
+  addEventListener('restored', refresh);
   const scroll = restore();
-  showCooking();
-  findIngredient();
-  update();
+  refresh();
+  suggest(shown.at(-1));
   scrollTo(0, scroll);
 </script>

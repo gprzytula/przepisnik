@@ -8,13 +8,15 @@
 # negligible: if the amount is missing, the calorie note doesn't mention it
 # shop:       false = never put on the shopping list
 # buy_from:   with shop: false, listed after all when the recipes need this many grams
+# tag:        a recipe that needs it gets this tag (spicy, noodles)
+# vegetarian: false = has meat or fish in it, or usually does. Everything in the meat section counts as such
 
 # --- sauces and pastes ---
 soy-sauce:      { name: { pl: sos sojowy, en: soy sauce }, kcal: 60, protein: 8, carbs: 5, fat: 0.1, grams: { tbsp: 18, tsp: 6 }, aisle: asian, staple: true }
-oyster-sauce:   { name: { pl: sos ostrygowy, en: oyster sauce }, kcal: 90, protein: 1.5, carbs: 20, fat: 0, grams: { tbsp: 18, tsp: 6 }, aisle: asian, staple: true }
-worcestershire: { name: { pl: sos Worcestershire, en: Worcestershire sauce }, kcal: 78, protein: 1, carbs: 19, fat: 0, grams: { tbsp: 17, tsp: 6 }, aisle: sauces }
+oyster-sauce:   { name: { pl: sos ostrygowy, en: oyster sauce }, kcal: 90, protein: 1.5, carbs: 20, fat: 0, grams: { tbsp: 18, tsp: 6 }, aisle: asian, staple: true, vegetarian: false }
+worcestershire: { name: { pl: sos Worcestershire, en: Worcestershire sauce }, kcal: 78, protein: 1, carbs: 19, fat: 0, grams: { tbsp: 17, tsp: 6 }, aisle: sauces, vegetarian: false }
 ketchup:        { name: { pl: ketchup, en: ketchup }, kcal: 110, protein: 1.2, carbs: 26, fat: 0.2, grams: { tbsp: 17 }, aisle: sauces, staple: true }
-gochujang:      { name: { pl: pasta gochujang, en: gochujang paste }, kcal: 220, protein: 4.5, carbs: 44, fat: 2, grams: { tbsp: 20 }, aisle: asian }
+gochujang:      { name: { pl: pasta gochujang, en: gochujang paste }, kcal: 220, protein: 4.5, carbs: 44, fat: 2, grams: { tbsp: 20 }, aisle: asian, tag: spicy }
 tomato-paste:   { name: { pl: koncentrat pomidorowy, en: tomato paste }, kcal: 90, protein: 4.5, carbs: 19, fat: 0.5, grams: { tbsp: 18, tsp: 6, jar: 190 }, aisle: sauces }
 peanut-butter:  { name: { pl: masło orzechowe, en: peanut butter }, kcal: 600, protein: 25, carbs: 20, fat: 50, grams: { tbsp: 20 }, aisle: sauces }  # 20 g per tbsp: from the notebook
 curry-roux:     { name: { pl: kostka curry, en: curry roux }, kcal: 510, protein: 6, carbs: 38, fat: 35, grams: {}, aisle: asian }
@@ -29,18 +31,18 @@ honey:          { name: { pl: miód, en: honey }, kcal: 304, protein: 0.3, carbs
 
 # --- spices ---
 salt:           { name: { pl: sól, en: salt }, kcal: 0, protein: 0, carbs: 0, fat: 0, grams: { tbsp: 18, tsp: 6, pinch: 0.4 }, aisle: spices, shop: false, negligible: true }
-chilli:         { name: { pl: chilli w płatkach, en: chilli flakes }, kcal: 300, protein: 12, carbs: 50, fat: 15, grams: { tbsp: 7, tsp: 2.5 }, aisle: spices, staple: true, negligible: true }
-chilli-powder:  { name: { pl: chilli mielone, en: chilli powder }, kcal: 300, protein: 13, carbs: 50, fat: 14, grams: { tbsp: 8, tsp: 2.7 }, aisle: spices, staple: true, negligible: true }
-gochugaru:      { name: { pl: gochugaru, en: gochugaru }, kcal: 300, protein: 12, carbs: 50, fat: 12, grams: { tbsp: 7, tsp: 2.5 }, aisle: asian, staple: true, negligible: true }
+chilli:         { name: { pl: chilli w płatkach, en: chilli flakes }, kcal: 300, protein: 12, carbs: 50, fat: 15, grams: { tbsp: 7, tsp: 2.5 }, aisle: spices, staple: true, negligible: true, tag: spicy }
+chilli-powder:  { name: { pl: chilli mielone, en: chilli powder }, kcal: 300, protein: 13, carbs: 50, fat: 14, grams: { tbsp: 8, tsp: 2.7 }, aisle: spices, staple: true, negligible: true, tag: spicy }
+gochugaru:      { name: { pl: gochugaru, en: gochugaru }, kcal: 300, protein: 12, carbs: 50, fat: 12, grams: { tbsp: 7, tsp: 2.5 }, aisle: asian, staple: true, negligible: true, tag: spicy }
 cumin:          { name: { pl: kumin, en: cumin }, kcal: 375, protein: 18, carbs: 44, fat: 22, grams: { tbsp: 7, tsp: 2.5 }, aisle: spices, staple: true, negligible: true }
-stock-cube:     { name: { pl: kostka rosołowa, en: stock cube }, kcal: 200, protein: 10, carbs: 15, fat: 12, grams: { pcs: 10 }, aisle: spices, staple: true }
+stock-cube:     { name: { pl: kostka rosołowa, en: stock cube }, kcal: 200, protein: 10, carbs: 15, fat: 12, grams: { pcs: 10 }, aisle: spices, staple: true, vegetarian: false }
 sesame:         { name: { pl: sezam, en: sesame seeds }, kcal: 600, protein: 18, carbs: 23, fat: 50, grams: { tbsp: 9, tsp: 3, pinch: 0.5 }, aisle: dry, staple: true }
 
 # --- dry goods ---
 wheat-flour:    { name: { pl: mąka pszenna, en: wheat flour }, kcal: 350, protein: 10, carbs: 73, fat: 1, grams: { cup: 125, tbsp: 8 }, aisle: dry, staple: true }
 rice-flour:     { name: { pl: mąka ryżowa, en: rice flour }, kcal: 360, protein: 6, carbs: 80, fat: 1.4, grams: { cup: 150, tbsp: 10 }, aisle: dry }
-noodles:        { name: { pl: makaron, en: noodles }, kcal: 350, protein: 12, carbs: 72, fat: 1.5, grams: {}, aisle: asian }
-udon:           { name: { pl: makaron udon, en: udon noodles }, kcal: 125, protein: 3, carbs: 26, fat: 0.5, grams: { pack: 200 }, aisle: asian }  # from the package: 250 per 200 g pack
+noodles:        { name: { pl: makaron, en: noodles }, kcal: 350, protein: 12, carbs: 72, fat: 1.5, grams: {}, aisle: asian, tag: noodles }
+udon:           { name: { pl: makaron udon, en: udon noodles }, kcal: 125, protein: 3, carbs: 26, fat: 0.5, grams: { pack: 200 }, aisle: asian, tag: noodles }  # from the package: 250 per 200 g pack
 rice:           { name: { pl: ryż, en: rice }, kcal: 350, protein: 7, carbs: 77, fat: 0.6, grams: { cup: 190 }, aisle: dry, staple: true }
 nori:           { name: { pl: nori, en: nori }, kcal: 300, protein: 35, carbs: 44, fat: 2, grams: { pcs: 2.5 }, aisle: asian, negligible: true }
 
@@ -54,8 +56,8 @@ carrot:         { name: { pl: marchew, en: carrot }, kcal: 41, protein: 0.9, car
 potato:         { name: { pl: ziemniak, en: potato }, kcal: 77, protein: 2, carbs: 17, fat: 0.1, grams: { pcs: 120 }, aisle: vegetables }
 cucumber:       { name: { pl: ogórek, en: cucumber }, kcal: 15, protein: 0.7, carbs: 3.6, fat: 0.1, grams: { pcs: 200 }, aisle: vegetables }
 lettuce:        { name: { pl: sałata, en: lettuce }, kcal: 15, protein: 1.4, carbs: 2.9, fat: 0.2, grams: { pcs: 300 }, aisle: vegetables, negligible: true }
-kimchi:         { name: { pl: kimchi, en: kimchi }, kcal: 20, protein: 1.1, carbs: 2.4, fat: 0.5, grams: { cup: 150, tbsp: 10 }, aisle: asian }
-kimchi-juice:   { name: { pl: sok z kimchi, en: kimchi juice }, kcal: 15, protein: 0.5, carbs: 2.5, fat: 0.2, grams: { tbsp: 15 }, aisle: asian, shop: false }
+kimchi:         { name: { pl: kimchi, en: kimchi }, kcal: 20, protein: 1.1, carbs: 2.4, fat: 0.5, grams: { cup: 150, tbsp: 10 }, aisle: asian, vegetarian: false }
+kimchi-juice:   { name: { pl: sok z kimchi, en: kimchi juice }, kcal: 15, protein: 0.5, carbs: 2.5, fat: 0.2, grams: { tbsp: 15 }, aisle: asian, shop: false, vegetarian: false }
 
 # --- fridge and meat ---
 egg:            { name: { pl: jajko, en: egg }, kcal: 143, protein: 12.6, carbs: 0.7, fat: 9.5, grams: { pcs: 55 }, aisle: fridge }
@@ -66,13 +68,13 @@ water:          { name: { pl: woda, en: water }, kcal: 0, protein: 0, carbs: 0, 
 
 # --- added with the second batch of notebook recipes ---
 mustard:        { name: { pl: musztarda, en: mustard }, kcal: 100, protein: 4, carbs: 6, fat: 5, grams: { tbsp: 16, tsp: 6 }, aisle: sauces, staple: true }
-fish-sauce:     { name: { pl: sos rybny, en: fish sauce }, kcal: 35, protein: 5, carbs: 3.6, fat: 0, grams: { tbsp: 18 }, aisle: asian }
+fish-sauce:     { name: { pl: sos rybny, en: fish sauce }, kcal: 35, protein: 5, carbs: 3.6, fat: 0, grams: { tbsp: 18 }, aisle: asian, vegetarian: false }
 tamarind:       { name: { pl: pasta z tamaryndowca, en: tamarind paste }, kcal: 240, protein: 3, carbs: 63, fat: 0.6, grams: { tbsp: 16 }, aisle: asian }
-sriracha:       { name: { pl: sriracha, en: sriracha }, kcal: 93, protein: 2, carbs: 19, fat: 1, grams: { tbsp: 17 }, aisle: asian }
-doubanjiang:    { name: { pl: pasta doubanjiang, en: doubanjiang paste }, kcal: 180, protein: 4, carbs: 20, fat: 9, grams: { tbsp: 17 }, aisle: asian }
+sriracha:       { name: { pl: sriracha, en: sriracha }, kcal: 93, protein: 2, carbs: 19, fat: 1, grams: { tbsp: 17 }, aisle: asian, tag: spicy }
+doubanjiang:    { name: { pl: pasta doubanjiang, en: doubanjiang paste }, kcal: 180, protein: 4, carbs: 20, fat: 9, grams: { tbsp: 17 }, aisle: asian, tag: spicy }
 mirin:          { name: { pl: mirin, en: mirin }, kcal: 240, protein: 0.1, carbs: 43, fat: 0, grams: { tbsp: 18 }, aisle: asian }
 tahini:         { name: { pl: tahini, en: tahini }, kcal: 600, protein: 17, carbs: 21, fat: 54, grams: { tbsp: 15 }, aisle: sauces }
-chilli-oil:     { name: { pl: olej chilli, en: chilli oil }, kcal: 884, protein: 0, carbs: 0, fat: 100, grams: { tbsp: 14 }, aisle: asian }
+chilli-oil:     { name: { pl: olej chilli, en: chilli oil }, kcal: 884, protein: 0, carbs: 0, fat: 100, grams: { tbsp: 14 }, aisle: asian, tag: spicy }
 maple-syrup:    { name: { pl: syrop klonowy lub miód, en: maple syrup or honey }, kcal: 270, protein: 0, carbs: 67, fat: 0, grams: { tbsp: 20 }, aisle: dry }
 
 black-pepper:   { name: { pl: pieprz, en: black pepper }, kcal: 250, protein: 10, carbs: 64, fat: 3, grams: { tbsp: 7, tsp: 2.5 }, aisle: spices, shop: false, negligible: true }
@@ -96,7 +98,7 @@ yeast:          { name: { pl: świeże drożdże, en: fresh yeast }, kcal: 105, 
 icing-sugar:    { name: { pl: cukier puder, en: icing sugar }, kcal: 400, protein: 0, carbs: 100, fat: 0, grams: { cup: 130, tbsp: 8 }, aisle: dry, staple: true }
 vanilla-sugar:  { name: { pl: cukier wanilinowy, en: vanilla sugar }, kcal: 390, protein: 0, carbs: 97, fat: 0, grams: { pack: 16 }, aisle: dry }
 flavouring:     { name: { pl: aromat, en: flavouring }, kcal: 0, protein: 0, carbs: 0, fat: 0, grams: {}, aisle: dry, negligible: true }
-rice-noodles:   { name: { pl: makaron ryżowy, en: rice noodles }, kcal: 360, protein: 3.5, carbs: 80, fat: 0.5, grams: {}, aisle: asian }
+rice-noodles:   { name: { pl: makaron ryżowy, en: rice noodles }, kcal: 360, protein: 3.5, carbs: 80, fat: 0.5, grams: {}, aisle: asian, tag: noodles }
 peanuts:        { name: { pl: orzeszki ziemne, en: peanuts }, kcal: 590, protein: 26, carbs: 16, fat: 50, grams: {}, aisle: dry }
 wraps:          { name: { pl: wrapy, en: wraps }, kcal: 310, protein: 8, carbs: 50, fat: 7, grams: { pcs: 60 }, aisle: dry }
 corn-can:       { name: { pl: kukurydza w puszce, en: canned sweetcorn }, kcal: 80, protein: 2.5, carbs: 16, fat: 1, grams: { can: 285 }, aisle: dry }
@@ -109,7 +111,7 @@ shallot:        { name: { pl: szalotka, en: shallot }, kcal: 72, protein: 2.5, c
 pepper:         { name: { pl: papryka, en: pepper }, kcal: 30, protein: 1, carbs: 6, fat: 0.3, grams: { pcs: 180 }, aisle: vegetables }
 red-pepper:     { name: { pl: czerwona papryka, en: red pepper }, kcal: 31, protein: 1, carbs: 6, fat: 0.3, grams: { pcs: 180 }, aisle: vegetables }
 yellow-pepper:  { name: { pl: żółta papryka, en: yellow pepper }, kcal: 27, protein: 1, carbs: 6, fat: 0.2, grams: { pcs: 180 }, aisle: vegetables }
-chilli-pepper:  { name: { pl: papryczki chilli, en: chilli peppers }, kcal: 40, protein: 2, carbs: 9, fat: 0.4, grams: { pcs: 15 }, aisle: vegetables }
+chilli-pepper:  { name: { pl: papryczki chilli, en: chilli peppers }, kcal: 40, protein: 2, carbs: 9, fat: 0.4, grams: { pcs: 15 }, aisle: vegetables, tag: spicy }
 padron-pepper:  { name: { pl: papryczki padron, en: Padrón peppers }, kcal: 25, protein: 1.5, carbs: 5, fat: 0.2, grams: { pcs: 15 }, aisle: vegetables }
 zucchini:       { name: { pl: cukinia, en: courgette }, kcal: 17, protein: 1.2, carbs: 3.1, fat: 0.3, grams: { pcs: 300 }, aisle: vegetables }
 avocado:        { name: { pl: awokado, en: avocado }, kcal: 160, protein: 2, carbs: 9, fat: 15, grams: { pcs: 140 }, aisle: vegetables }
@@ -133,15 +135,15 @@ margarine:      { name: { pl: margaryna, en: margarine }, kcal: 720, protein: 0.
 
 # --- added with the third batch of notebook recipes ---
 miso:           { name: { pl: pasta miso, en: miso paste }, kcal: 200, protein: 12, carbs: 26, fat: 6, grams: { tbsp: 18 }, aisle: asian }
-spaghetti:      { name: { pl: makaron spaghetti, en: spaghetti }, kcal: 355, protein: 12, carbs: 72, fat: 1.5, grams: {}, aisle: dry, staple: true }
-parmesan:       { name: { pl: parmezan, en: Parmesan }, kcal: 400, protein: 36, carbs: 0, fat: 29, grams: {}, aisle: fridge }
+spaghetti:      { name: { pl: makaron spaghetti, en: spaghetti }, kcal: 355, protein: 12, carbs: 72, fat: 1.5, grams: {}, aisle: dry, staple: true, tag: noodles }
+parmesan:       { name: { pl: parmezan, en: Parmesan }, kcal: 400, protein: 36, carbs: 0, fat: 29, grams: {}, aisle: fridge, vegetarian: false }
 egg-yolk:       { name: { pl: żółtko, en: egg yolk }, kcal: 322, protein: 16, carbs: 3.6, fat: 27, grams: { pcs: 18 }, aisle: fridge }
 egg-white:      { name: { pl: białko, en: egg white }, kcal: 52, protein: 11, carbs: 0.7, fat: 0.2, grams: { pcs: 35 }, aisle: fridge }
 sour-cream:     { name: { pl: śmietana 18%, en: sour cream 18% }, kcal: 185, protein: 2.5, carbs: 3.5, fat: 18, grams: {}, aisle: fridge }
 banana:         { name: { pl: banan, en: banana }, kcal: 89, protein: 1.1, carbs: 23, fat: 0.3, grams: { pcs: 120 }, aisle: vegetables }  # weight with peel not counted
 sponge-biscuits: { name: { pl: biszkopty, en: sponge biscuits }, kcal: 380, protein: 9, carbs: 76, fat: 3, grams: {}, aisle: dry }
-jelly:          { name: { pl: galaretka, en: jelly powder }, kcal: 380, protein: 8, carbs: 85, fat: 0, grams: { pack: 75 }, aisle: dry }
-gelatine:       { name: { pl: żelatyna, en: gelatine }, kcal: 340, protein: 85, carbs: 0, fat: 0.1, grams: { tbsp: 9, tsp: 3 }, aisle: dry }
+jelly:          { name: { pl: galaretka, en: jelly powder }, kcal: 380, protein: 8, carbs: 85, fat: 0, grams: { pack: 75 }, aisle: dry, vegetarian: false }
+gelatine:       { name: { pl: żelatyna, en: gelatine }, kcal: 340, protein: 85, carbs: 0, fat: 0.1, grams: { tbsp: 9, tsp: 3 }, aisle: dry, vegetarian: false }
 nuts:           { name: { pl: orzechy, en: nuts }, kcal: 630, protein: 17, carbs: 17, fat: 55, grams: {}, aisle: dry }
 walnuts:        { name: { pl: orzechy włoskie, en: walnuts }, kcal: 650, protein: 15, carbs: 14, fat: 65, grams: {}, aisle: dry }
 breadcrumbs:    { name: { pl: bułka tarta, en: breadcrumbs }, kcal: 360, protein: 13, carbs: 72, fat: 5, grams: { tbsp: 8 }, aisle: dry, staple: true, negligible: true }
@@ -231,10 +233,10 @@ ham:            { name: { pl: szynka, en: ham }, kcal: 120, protein: 19, carbs: 
 salmon:         { name: { pl: łosoś, en: salmon }, kcal: 208, protein: 20, carbs: 0, fat: 13, grams: { pcs: 125 }, aisle: meat }
 cod:            { name: { pl: dorsz, en: cod }, kcal: 82, protein: 18, carbs: 0, fat: 0.7, grams: { pcs: 150 }, aisle: meat }
 shrimp:         { name: { pl: krewetki, en: prawns }, kcal: 90, protein: 20, carbs: 0.2, fat: 1, grams: { pcs: 12 }, aisle: meat }
-tuna-can:       { name: { pl: tuńczyk w puszce, en: canned tuna }, kcal: 120, protein: 26, carbs: 0, fat: 1, grams: { can: 120 }, aisle: dry }  # drained
+tuna-can:       { name: { pl: tuńczyk w puszce, en: canned tuna }, kcal: 120, protein: 26, carbs: 0, fat: 1, grams: { can: 120 }, aisle: dry, vegetarian: false }  # drained
 
 # dry goods and bread
-pasta:          { name: { pl: makaron penne, en: penne }, kcal: 355, protein: 12, carbs: 72, fat: 1.5, grams: { cup: 100, pack: 500 }, aisle: dry, staple: true }
+pasta:          { name: { pl: makaron penne, en: penne }, kcal: 355, protein: 12, carbs: 72, fat: 1.5, grams: { cup: 100, pack: 500 }, aisle: dry, staple: true, tag: noodles }
 lasagne-sheets: { name: { pl: płaty lasagne, en: lasagne sheets }, kcal: 355, protein: 12, carbs: 72, fat: 1.5, grams: { pcs: 18 }, aisle: dry }
 basmati-rice:   { name: { pl: ryż basmati, en: basmati rice }, kcal: 350, protein: 8, carbs: 77, fat: 0.7, grams: { cup: 190 }, aisle: dry }
 arborio-rice:   { name: { pl: ryż do risotto, en: risotto rice }, kcal: 350, protein: 7, carbs: 78, fat: 0.6, grams: { cup: 200 }, aisle: dry }
@@ -268,18 +270,18 @@ coconut-flakes: { name: { pl: wiórki kokosowe, en: desiccated coconut }, kcal: 
 # oils, sauces, cans
 olive-oil:      { name: { pl: oliwa, en: olive oil }, kcal: 884, protein: 0, carbs: 0, fat: 100, grams: { tbsp: 14, tsp: 4.5, cup: 216, ml: 0.91 }, aisle: dry, staple: true }
 rapeseed-oil:   { name: { pl: olej rzepakowy, en: rapeseed oil }, kcal: 884, protein: 0, carbs: 0, fat: 100, grams: { tbsp: 14, tsp: 4.5, cup: 220, ml: 0.92 }, aisle: dry, shop: false, buy_from: 180 }
-lard:           { name: { pl: smalec, en: lard }, kcal: 900, protein: 0, carbs: 0, fat: 100, grams: { tbsp: 13, block: 250 }, aisle: fridge }
+lard:           { name: { pl: smalec, en: lard }, kcal: 900, protein: 0, carbs: 0, fat: 100, grams: { tbsp: 13, block: 250 }, aisle: fridge, vegetarian: false }
 apple-vinegar:  { name: { pl: ocet jabłkowy, en: cider vinegar }, kcal: 21, protein: 0, carbs: 0.9, fat: 0, grams: { tbsp: 15, tsp: 5 }, aisle: dry }
 balsamic:       { name: { pl: ocet balsamiczny, en: balsamic vinegar }, kcal: 88, protein: 0.5, carbs: 17, fat: 0, grams: { tbsp: 16, tsp: 5 }, aisle: dry }
 mayonnaise:     { name: { pl: majonez, en: mayonnaise }, kcal: 700, protein: 1, carbs: 3, fat: 75, grams: { tbsp: 15, tsp: 5 }, aisle: sauces, staple: true }
 passata:        { name: { pl: passata pomidorowa, en: passata }, kcal: 30, protein: 1.5, carbs: 5, fat: 0.2, grams: { ml: 1.05, tbsp: 16, cup: 250 }, aisle: sauces }
 tomatoes-can:   { name: { pl: pomidory w puszce, en: canned tomatoes }, kcal: 24, protein: 1.2, carbs: 4, fat: 0.2, grams: { can: 400 }, aisle: sauces }
 coconut-milk:   { name: { pl: mleko kokosowe, en: coconut milk }, kcal: 200, protein: 2, carbs: 3, fat: 21, grams: { ml: 1, tbsp: 15, cup: 240, can: 400 }, aisle: asian }
-pesto:          { name: { pl: pesto, en: pesto }, kcal: 450, protein: 5, carbs: 5, fat: 43, grams: { tbsp: 16, jar: 190 }, aisle: sauces }
+pesto:          { name: { pl: pesto, en: pesto }, kcal: 450, protein: 5, carbs: 5, fat: 43, grams: { tbsp: 16, jar: 190 }, aisle: sauces, vegetarian: false }
 horseradish:    { name: { pl: chrzan, en: horseradish }, kcal: 100, protein: 1.5, carbs: 22, fat: 0.3, grams: { tbsp: 15, tsp: 5 }, aisle: sauces }
 pickled-cucumber: { name: { pl: ogórek kiszony, en: fermented pickle }, kcal: 12, protein: 0.5, carbs: 2, fat: 0.1, grams: { pcs: 80 }, aisle: vegetables }
 olives:         { name: { pl: oliwki, en: olives }, kcal: 145, protein: 1, carbs: 4, fat: 14, grams: { pcs: 4, jar: 160 }, aisle: sauces }
-stock:          { name: { pl: bulion, en: stock }, kcal: 6, protein: 0.5, carbs: 0.5, fat: 0.2, grams: { ml: 1, cup: 240, tbsp: 15 }, aisle: other }
+stock:          { name: { pl: bulion, en: stock }, kcal: 6, protein: 0.5, carbs: 0.5, fat: 0.2, grams: { ml: 1, cup: 240, tbsp: 15 }, aisle: other, vegetarian: false }
 
 # spices
 turmeric:       { name: { pl: kurkuma, en: turmeric }, kcal: 312, protein: 8, carbs: 55, fat: 10, grams: { tbsp: 8, tsp: 2.7 }, aisle: spices, staple: true, negligible: true }
@@ -302,8 +304,8 @@ dark-soy-sauce: { name: { pl: ciemny sos sojowy, en: dark soy sauce }, kcal: 75,
 shaoxing-wine:  { name: { pl: wino shaoxing, en: Shaoxing wine }, kcal: 130, protein: 0.5, carbs: 5, fat: 0, grams: { tbsp: 15 }, aisle: asian }
 cornstarch:     { name: { pl: skrobia kukurydziana, en: cornstarch }, kcal: 380, protein: 0.3, carbs: 91, fat: 0.1, grams: { tbsp: 8, tsp: 2.7 }, aisle: dry, staple: true }
 white-pepper:   { name: { pl: pieprz biały, en: white pepper }, kcal: 296, protein: 10, carbs: 69, fat: 2, grams: { tsp: 2.4 }, aisle: spices, staple: true, negligible: true }
-bouillon-powder: { name: { pl: bulion w proszku, en: bouillon powder }, kcal: 200, protein: 10, carbs: 20, fat: 9, grams: { tbsp: 9, tsp: 3 }, aisle: spices, staple: true }
+bouillon-powder: { name: { pl: bulion w proszku, en: bouillon powder }, kcal: 200, protein: 10, carbs: 20, fat: 9, grams: { tbsp: 9, tsp: 3 }, aisle: spices, staple: true, vegetarian: false }
 msg:            { name: { pl: glutaminian sodu, en: MSG }, kcal: 0, protein: 0, carbs: 0, fat: 0, grams: { pinch: 0.5 }, aisle: spices, negligible: true }
 bok-choy:       { name: { pl: pak choi, en: baby bok choy }, kcal: 13, protein: 1.5, carbs: 2.2, fat: 0.2, grams: { pcs: 50 }, aisle: vegetables }
 cooked-rice:    { name: { pl: ugotowany ryż krótkoziarnisty, en: cooked short-grain rice }, kcal: 130, protein: 2.7, carbs: 28, fat: 0.3, grams: { cup: 210 }, aisle: dry }  # cooked and cooled
-fresh-noodles:  { name: { pl: świeży makaron jajeczny, en: fresh egg noodles }, kcal: 140, protein: 5, carbs: 26, fat: 1.5, grams: {}, aisle: asian }
+fresh-noodles:  { name: { pl: świeży makaron jajeczny, en: fresh egg noodles }, kcal: 140, protein: 5, carbs: 26, fat: 1.5, grams: {}, aisle: asian, tag: noodles }

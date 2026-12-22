@@ -456,9 +456,15 @@ article h1 {
   text-underline-offset: 4px;
 }
 
-.favourite {
-  display: block;
-  margin: 12px auto 0;
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin: 12px 0;
+}
+
+.actions button {
   padding: 4px 16px;
 }
 
@@ -1064,12 +1070,16 @@ html[data-cook] .steps .uses {
 .chosen li {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 12px;
+  gap: 6px;
   padding: 8px 8px 8px 16px;
   border-radius: var(--radius);
   background: var(--card);
   box-shadow: var(--shadow);
+}
+
+.chosen li > div {
+  flex: 1;
+  min-width: 0;
 }
 
 .chosen a {
@@ -1113,15 +1123,6 @@ html[data-cook] .steps .uses {
 
 .week .chosen:empty {
   display: none;
-}
-
-.week .chosen li {
-  gap: 6px;
-}
-
-.week .chosen li > div {
-  flex: 1;
-  min-width: 0;
 }
 
 .week select {

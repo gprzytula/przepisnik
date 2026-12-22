@@ -156,9 +156,17 @@ const listed = (other: Recipe) =>
       }
     </div>
 
-    <button type="button" id="favourite" class="favourite" aria-pressed="false">
-      <span aria-hidden="true">♥</span> <T text={{ pl: 'Ulubione', en: 'Favourite' }} />
-    </button>
+    <div class="actions">
+      <button type="button" id="favourite" class="favourite" aria-pressed="false">
+        <span aria-hidden="true">♥</span> <T text={{ pl: 'Ulubione', en: 'Favourite' }} />
+      </button>
+      <button type="button" id="share-recipe">
+        <T text={{ pl: 'Wyślij przepis', en: 'Share recipe' }} />
+      </button>
+    </div>
+    <p id="copied" class="note" role="status" hidden>
+      <T text={{ pl: '✓ Skopiowane. Wklej w wiadomości.', en: '✓ Copied. Paste it into a message.' }} />
+    </p>
 
     {
       steps.length > 0 && (
@@ -504,6 +512,7 @@ const listed = (other: Recipe) =>
   import { changeOwn, loadMine, markCooked } from '../../lib/mine.ts';
   import { loadPlan, planDays, savePlan, withMeal } from '../../lib/plan.ts';
   import { addRecipe, companionAmount, loadShopping, saveShopping } from '../../lib/shopping.ts';
+  import { shareText } from '../../lib/share.ts';
   import { startTimer } from '../../lib/timerBar.ts';
   import type { Text, Unit } from '../../lib/types.ts';
 
@@ -724,6 +733,14 @@ const listed = (other: Recipe) =>
     showPlanDays();
   });
 
+  /** Sends the title and the link, which works without the app too. */
+  async function share() {
+    const title = JSON.parse(article.dataset.title!) as Text;
+    const name = title[root.dataset.lang as keyof Text] || title.pl || title.en;
+    const link = location.origin + location.pathname;
+    article.querySelector<HTMLElement>('#copied')!.hidden = !(await shareText(`${name}\n${link}`));
+  }
+
   /** Cooking is over. Timers still running are left alone. */
   function clearTicks() {
     for (const box of boxes) box.checked = false;
@@ -742,6 +759,10 @@ const listed = (other: Recipe) =>
     }
     if (button.dataset.timer) {
       startTimer(button.dataset.timer, JSON.parse(article.dataset.title!), Number(button.dataset.minutes));
+      return;
+    }
+    if (button.id === 'share-recipe') {
+      share();
       return;
     }
     if (button.id === 'start') {

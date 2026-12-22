@@ -40,8 +40,8 @@ Size: S = small, M = medium, L = large.
 ## Stage 4: shopping and sharing
 
 - [ ] **Amounts as sold in shops (M)**: "1 bottle", not "5½ tbsp Worcestershire sauce".
-- [ ] **Change servings on the shopping list itself (S).**
-- [ ] **Share a recipe button (S).**
+- [x] **Change servings on the shopping list itself (S).**
+- [x] **Share a recipe button (S).**
 
 ## Content, alongside every stage
 

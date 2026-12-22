@@ -220,6 +220,23 @@ export function addRecipe(saved: Saved, id: string, amount: number, ingredients:
   };
 }
 
+/** Changes how much of a recipe is on the list. Only more of it unticks its ingredients. */
+export const changeAmount = (saved: Saved, id: string, amount: number, ingredients: string[]): Saved =>
+  addRecipe(saved, id, amount, amount > saved.recipes[id] ? ingredients : []);
+
+/**
+ * One serving more or less. A recipe without `servings` goes ×½, ×1, ×2, ×3...
+ * At most 100, because a sent list with more is refused.
+ */
+export function stepAmount(servings: number | undefined, amount: number, by: 1 | -1): number {
+  if (by > 0) {
+    const next = servings ? amount + 1 : amount < 0.5 ? 0.5 : Math.floor(amount) + 1;
+    return Math.max(amount, Math.min(100, next));
+  }
+  const next = servings ? Math.max(Math.min(servings, 1), amount - 1) : Math.max(0.5, Math.ceil(amount) - 1);
+  return Math.min(amount, next);
+}
+
 /*
  * A list is sent to another phone inside the link, after "#", which browsers
  * never send to the server.

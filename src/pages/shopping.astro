@@ -99,6 +99,7 @@ const names = [
   import { unitWord } from '../lib/format.ts';
   import {
     addOwn,
+    changeAmount,
     loadShopping,
     mergeShared,
     readShared,
@@ -106,7 +107,9 @@ const names = [
     saveShopping,
     shareHash,
     shoppingList,
+    stepAmount,
   } from '../lib/shopping.ts';
+  import { shareText } from '../lib/share.ts';
   import type { Line, Source } from '../lib/shopping.ts';
   import type { CatalogEntry, Labels, Text } from '../lib/types.ts';
 
@@ -167,16 +170,23 @@ const names = [
     return row;
   }
 
-  /** A button showing "×", with words for a screen reader. */
-  function removeButton(key: 'remove' | 'item', value: string, name: Text) {
-    const cross = element('span', '', '×');
-    cross.setAttribute('aria-hidden', 'true');
+  const BUTTONS = {
+    less: { sign: '−', pl: 'mniej', en: 'less' },
+    more: { sign: '+', pl: 'więcej', en: 'more' },
+    remove: { sign: '×', pl: 'usuń', en: 'remove' },
+    item: { sign: '×', pl: 'usuń', en: 'remove' },
+  };
+
+  /** A button showing a sign, with words for a screen reader. */
+  function signButton(key: keyof typeof BUTTONS, value: string, name: Text) {
+    const sign = element('span', '', BUTTONS[key].sign);
+    sign.setAttribute('aria-hidden', 'true');
     const spoken = element(
       'span',
       'hidden',
-      ...translated((lang) => `${lang === 'pl' ? 'usuń' : 'remove'} ${pick(name, lang)}`),
+      ...translated((lang) => `${BUTTONS[key][lang]}: ${pick(name, lang)}`),
     );
-    const button = element('button', '', cross, spoken);
+    const button = element('button', '', sign, spoken);
     button.type = 'button';
     button.dataset[key] = value;
     return button;
@@ -194,7 +204,7 @@ const names = [
     const label = element('label', '', box, text);
     if (amount) label.append(element('span', 'amount', ...translated(amount)));
     const item = element('li', '', label);
-    if (own !== undefined) item.append(removeButton('item', own, name ?? { pl: own }));
+    if (own !== undefined) item.append(signButton('item', own, name ?? { pl: own }));
     return item;
   }
 
@@ -251,8 +261,10 @@ const names = [
               : `×${number(lang)}`,
           ),
         );
-        const remove = removeButton('remove', recipe.id, recipe.title);
-        return element('li', '', element('div', '', link, size), remove);
+        const buttons = (['less', 'more', 'remove'] as const).map((key) =>
+          signButton(key, recipe.id, recipe.title),
+        );
+        return element('li', '', element('div', '', link, size), ...buttons);
       }),
     );
 
@@ -297,16 +309,7 @@ const names = [
   }
 
   async function share() {
-    const text = message();
-    try {
-      if (navigator.share) await navigator.share({ text });
-      else {
-        await navigator.clipboard.writeText(text);
-        one('#copied').hidden = false;
-      }
-    } catch {
-      // Closing the share sheet is not an error.
-    }
+    one('#copied').hidden = !(await shareText(message()));
   }
 
   function change(next: typeof saved) {
@@ -339,6 +342,17 @@ const names = [
     input.focus();
   });
 
+  /** One serving more or less of a chosen recipe. */
+  function step(id: string, by: 1 | -1) {
+    const recipe = data.recipes.find((other) => other.id === id)!;
+    const amount = stepAmount(recipe.servings, saved.recipes[id], by);
+    change(changeAmount(saved, id, amount, recipe.ingredients.map((i) => i.id)));
+    // The buttons are drawn again; keep the keyboard on the same one.
+    root
+      .querySelector<HTMLElement>(`[data-${by > 0 ? 'more' : 'less'}="${CSS.escape(id)}"]`)
+      ?.focus({ preventScroll: true });
+  }
+
   /** Takes the list out of the address, once it has been answered. */
   const forgetLink = () => history.replaceState(history.state, '', location.pathname);
 
@@ -349,7 +363,7 @@ const names = [
       share();
       return;
     }
-    const { remove, item } = button.dataset;
+    const { less, more, remove, item } = button.dataset;
     const previous = before;
     before = undefined;
 
@@ -367,6 +381,8 @@ const names = [
       forgetLink();
       render();
     } else if (item !== undefined) change(removeOwn(saved, item));
+    else if (less) step(less, -1);
+    else if (more) step(more, 1);
     else if (remove) {
       const { [remove]: _, ...recipes } = saved.recipes;
       change({ ...saved, recipes });

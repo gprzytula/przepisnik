@@ -56,7 +56,7 @@ const data = {
   import { favourites, loadMine } from '../lib/mine.ts';
   import { loadPlan, planDays, planToList, savePlan, toBuy, withMeal, withoutMeal } from '../lib/plan.ts';
   import type { Meal, Plan } from '../lib/plan.ts';
-  import { loadShopping, saveShopping } from '../lib/shopping.ts';
+  import { loadShopping, saveShopping, stepAmount } from '../lib/shopping.ts';
   import type { Text } from '../lib/types.ts';
 
   interface Item {
@@ -74,9 +74,6 @@ const data = {
   const one = (selector: string) => week.querySelector<HTMLElement>(selector)!;
   const recipeOf = (id: string) => data.recipes.find((recipe) => recipe.id === id);
   const today = () => dayOf(new Date());
-
-  /** The multipliers of a recipe without servings. */
-  const TIMES = [0.5, 1, 2, 3, 4];
 
   // The days are drawn again when the language changes, so they hold only one.
   const lang = () => root.dataset.lang as keyof Text;
@@ -109,13 +106,6 @@ const data = {
     render();
   }
 
-  /** One serving, or one multiplier, more or less. */
-  function stepped({ servings }: Item, amount: number, by: 1 | -1): number {
-    if (servings) return Math.max(Math.min(servings, 1), amount + by);
-    const next = by > 0 ? TIMES.find((times) => times > amount) : TIMES.filter((times) => times < amount).pop();
-    return next ?? amount;
-  }
-
   function mealRow(day: string, { id, amount }: Meal) {
     const recipe = recipeOf(id);
     if (!recipe) return []; // the recipe is gone
@@ -124,7 +114,7 @@ const data = {
     link.href = recipe.url;
     const number = formatAmount({ min: amount, max: amount }, 'pcs', lang());
     const size = element('span', recipe.servings ? `${words({ pl: 'porcje', en: 'servings' })}: ${number}` : `×${number}`);
-    const set = (by: 1 | -1) => () => change(withMeal(loadPlan(today()), day, id, stepped(recipe, amount, by)));
+    const set = (by: 1 | -1) => () => change(withMeal(loadPlan(today()), day, id, stepAmount(recipe.servings, amount, by)));
     return [
       element(
         'li',

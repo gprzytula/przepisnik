@@ -4,12 +4,14 @@ import { loadData } from './data.ts';
 import {
   addOwn,
   addRecipe,
+  changeAmount,
   companionAmount,
   mergeShared,
   readShared,
   shareHash,
   shoppingList,
   sourceOf,
+  stepAmount,
   type Source,
 } from './shopping.ts';
 
@@ -130,4 +132,23 @@ test('ticks of long items survive the trip through a link', () => {
   const own = 'a'.repeat(80);
   const saved = { recipes: {}, ticks: [`own:${own}`, `typed:${'b'.repeat(200)}`], own: [own] };
   assert.deepEqual(readShared(shareHash(saved)), saved);
+});
+
+test('servings on the list go up and down by one, within limits', () => {
+  assert.equal(stepAmount(2, 2, 1), 3);
+  assert.equal(stepAmount(2, 1, -1), 1);
+  assert.equal(stepAmount(2, 0.5, -1), 0.5); // never more after "less"
+  assert.equal(stepAmount(2, 100, 1), 100);
+  assert.equal(stepAmount(2, 150, 1), 150);
+});
+
+test('a recipe without servings goes through ×½, ×1, ×2', () => {
+  assert.deepEqual([0.25, 0.5, 1, 1.5, 4].map((n) => stepAmount(undefined, n, 1)), [0.5, 1, 2, 2, 5]);
+  assert.deepEqual([0.25, 0.5, 1, 1.5, 4].map((n) => stepAmount(undefined, n, -1)), [0.25, 0.5, 0.5, 1, 3]);
+});
+
+test('only a larger amount unticks the ingredients', () => {
+  const saved = { recipes: { a: 2 }, ticks: ['egg', 'milk'], own: ['tea'] };
+  assert.deepEqual(changeAmount(saved, 'a', 1, ['egg']), { ...saved, recipes: { a: 1 } });
+  assert.deepEqual(changeAmount(saved, 'a', 3, ['egg']), { ...saved, recipes: { a: 3 }, ticks: ['milk'] });
 });

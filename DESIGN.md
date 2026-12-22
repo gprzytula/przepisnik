@@ -136,6 +136,7 @@ The **kcal** setting shows and hides all calorie information: numbers on cards a
 - With **kcal** on: calories per serving under the title, a number beside every ingredient for the amount shown, and the whole recipe's total under the list. An optional ingredient's number is in brackets and not in the total; one that cannot be counted shows "—". A typed `kcal_per_serving` need not equal the sum of the ingredients.
 - With **kcal** on, a "Protein, carbs, fat" table (grams per serving and for the whole recipe) sits at the bottom, above the shopping button. It follows the servings like the calories and is hidden with them. It always comes from the ingredients, also when `kcal_per_serving` is typed. A recipe with a line that cannot be counted shows no table.
 - A "Favourite" button is under the title. "My notes", after the method, has a private note (saved while typing) and the days the recipe was cooked on. Finishing cooking mode adds today; so does "Finished! Clear the ticks" if any step was ticked. Other days can be added and removed by hand.
+- "Share recipe", next to "Favourite", sends the title and the link to the recipe through the phone, or copies them where the phone cannot share. The link opens in any browser, for the recipe's usual servings.
 - "Plan it for" puts the recipe, with the chosen servings, on one of the next seven days of the week plan.
 - Changing servings scales all amounts. The meal count is servings / 2 and is shown only for main dishes. Without `servings`, scale with ×½, ×1, ×2 instead.
 - Show amounts as fractions (¼, ⅓, ½, ⅔, ¾) for spoons, cups and pieces. Ranges scale at both ends.
@@ -145,7 +146,7 @@ The **kcal** setting shows and hides all calorie information: numbers on cards a
 
 **3. Shopping list** (`/shopping/`)
 
-- Chosen recipes with their servings, then ingredients grouped by shop section.
+- Chosen recipes with their servings, then ingredients grouped by shop section. − and + change the servings by one (×½, ×1, ×2, ×3... for a recipe without them), up to 100. More servings untick the recipe's ingredients; fewer keep the ticks. The week plan is not changed.
 - The same ingredient from several recipes is one line. Equal units are added. Different units are converted to grams using catalog weights.
 - Items marked `staple` go into a separate "check at home" group. Items with `shop: false` are left out: water, and what is assumed to be always at home (salt, black pepper, sugar, oil and rapeseed oil). They can still be written on the list by hand. Sugar is listed after all when the chosen recipes need 200 g or more, and either oil from 180 g (about 200 ml): `buy_from` in the catalog.
 - Items without an amount are listed by name only. Optional ingredients are marked as optional.

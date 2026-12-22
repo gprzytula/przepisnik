@@ -33,7 +33,7 @@ steps:
   - phase: prep
     uses: [cucumber, red-onion, red-pepper, feta]
     equipment: [board, bowl]
-    text: { pl: "Ogórka pokroić w plasterki, cebulę w piórka, a paprykę w krótkie cienkie paski. Fetę podzielić na 4 kostki.", en: "Slice the cucumber, cut the onion into thin wedges and the pepper into short thin strips. Cut the feta into 4 cubes." }
+    text: { pl: "Ogórka pokroić w plasterki, cebulę w piórka, a paprykę w krótkie cienkie paski. Fetę podzielić na kostki, po jednej na wrap.", en: "Slice the cucumber, cut the onion into thin wedges and the pepper into short thin strips. Cut the feta into cubes, one per wrap." }
   - phase: prep
     uses: [tzatziki-sauce]
     equipment: [bowl]

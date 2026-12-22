@@ -42,18 +42,18 @@ steps:
   - phase: prep
     uses: [shrimp, marinade]
     equipment: [bowl]
-    text: { pl: "Krewetki wymieszać z solą, białym pieprzem, skrobią i 1/2 łyżki oleju. Odstawić.", en: "Mix the shrimp with the salt, white pepper, cornstarch and 1/2 tbsp oil. Set aside." }
+    text: { pl: "Krewetki wymieszać z solą, białym pieprzem, skrobią i {1/2 tbsp} oleju. Odstawić.", en: "Mix the shrimp with the salt, white pepper, cornstarch and {1/2 tbsp} oil. Set aside." }
   - phase: prep
     uses: [sauce]
     equipment: [bowl]
     text: { pl: "Wszystkie składniki sosu dokładnie wymieszać.", en: "Mix all the sauce ingredients well." }
   - phase: fry
-    uses: [frying]
+    uses: [{ id: oil@frying, qty: 1, unit: tbsp }]
     equipment: [frying-pan]
     minutes: 2
-    text: { pl: "Na dużym ogniu rozgrzać 1 łyżkę oleju. Krewetki smażyć w jednej warstwie 1 minutę, aż spód się zezłoci, obrócić i smażyć kolejną minutę. W razie potrzeby partiami, żeby się nie dusiły. Odłożyć.", en: "Heat 1 tbsp oil over high heat. Sear the shrimp in a single layer for 1 minute until golden underneath, flip and sear 1 more minute. Work in batches if crowded, or they steam. Set aside." }
+    text: { pl: "Na dużym ogniu rozgrzać {1 tbsp} oleju. Krewetki smażyć w jednej warstwie 1 minutę, aż spód się zezłoci, obrócić i smażyć kolejną minutę. W razie potrzeby partiami, żeby się nie dusiły. Odłożyć.", en: "Heat {1 tbsp} oil over high heat. Sear the shrimp in a single layer for 1 minute until golden underneath, flip and sear 1 more minute. Work in batches if crowded, or they steam. Set aside." }
   - phase: fry
-    uses: [onion, frying]
+    uses: [onion, { id: oil@frying, qty: 1, unit: tbsp }]
     equipment: [frying-pan]
     minutes: 1
     text: { pl: "Na tej samej patelni rozgrzać resztę oleju, dodać cebulę i smażyć 1 minutę, aż lekko się przypali.", en: "Heat the remaining oil in the same pan, add the onion and cook 1 minute until lightly charred in spots." }
@@ -69,4 +69,4 @@ steps:
     text: { pl: "Wrócić z krewetkami na patelnię, wymieszany sos wlać i smażyć 1 minutę, aż zgęstnieje i obklei wszystko.", en: "Return the shrimp to the pan, stir the sauce and pour it in, then stir-fry 1 minute until it thickens and coats everything." }
   - phase: serve
     uses: [spring-onion, sesame-oil, black-pepper]
-    text: { pl: "Zdjąć z ognia, dodać zielone części dymki, olej sezamowy i czarny pieprz (do 1 łyżeczki, jeśli lubisz ostro). Podać z ryżem.", en: "Take off the heat, add the green onion tops, sesame oil and black pepper (up to 1 tsp if you like it peppery). Serve with rice." }
+    text: { pl: "Zdjąć z ognia, dodać zielone części dymki, olej sezamowy i czarny pieprz (nawet {1 tsp}, jeśli lubisz ostro). Podać z ryżem.", en: "Take off the heat, add the green onion tops, sesame oil and black pepper (up to {1 tsp} if you like it peppery). Serve with rice." }

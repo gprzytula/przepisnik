@@ -1,0 +1,21 @@
+---
+// A scaled amount with its unit word. The page's script rewrites it for other servings.
+import { formatAmount, parseQty } from '../lib/amounts.ts';
+import { unitWord } from '../lib/format.ts';
+import type { Qty, Text, Unit } from '../lib/types.ts';
+
+interface Props {
+  qty: Qty;
+  unit: string;
+  units: Record<string, Unit>;
+  lang: keyof Text;
+  /** Inside a sentence: "rozgrzać 1 łyżkę oleju", not "1 łyżka". */
+  sentence?: boolean;
+}
+
+const { qty, unit, units, lang, sentence = false } = Astro.props;
+const { min, max } = parseQty(qty);
+const number = formatAmount({ min, max }, unit, lang);
+---
+
+<span><span data-n={lang} data-unit={unit} data-min={min} data-max={max}>{number}</span>{' '}<span data-word={lang} data-sentence={sentence ? '' : undefined}>{unitWord(units[unit], number, lang, sentence)}</span></span>

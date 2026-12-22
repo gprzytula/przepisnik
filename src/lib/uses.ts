@@ -56,7 +56,8 @@ const hasName = (name: string | undefined, text: string[]) => {
 
 /**
  * The lines a step uses. The step's own `uses` wins (also `uses: []`): ingredient ids, group
- * names, and `id@group` for an ingredient that is in several groups. Otherwise names are
+ * names, `id@group` for an ingredient that is in several groups, and { id, qty, unit } for
+ * only a part of an ingredient. Otherwise names are
  * looked for in its text, in each language separately: all words of an ingredient name must be there, and "oil" does not count
  * when "sesame oil" matches. A group counts when its whole name is there ("Mix the sauce").
  * Recipes in the repo list `uses` themselves where this guesses wrong.
@@ -66,12 +67,16 @@ export function stepLines(step: Step, recipe: Recipe, catalog: Record<string, Ca
   const keys = recipe.parts.map(partKey);
 
   if (step.uses) {
-    return lines.filter(
-      ({ part, ingredient }) =>
-        step.uses!.includes(ingredient.id) ||
-        step.uses!.includes(keys[part]) ||
-        step.uses!.includes(`${ingredient.id}@${keys[part]}`),
-    );
+    const { uses } = step;
+    return lines.flatMap((line) => {
+      const { part, ingredient } = line;
+      const names = [ingredient.id, `${ingredient.id}@${keys[part]}`];
+      const some = uses.find((use) => typeof use === 'object' && names.includes(use.id));
+      if (typeof some === 'object') {
+        return [{ ...line, ingredient: { ...ingredient, qty: some.qty, unit: some.unit } }];
+      }
+      return [...names, keys[part]].some((name) => uses.includes(name)) ? [line] : [];
+    });
   }
 
   const ids = [...new Set(lines.map(({ ingredient }) => ingredient.id).filter((id) => catalog[id] && !catalog[id].custom))];

@@ -1,6 +1,7 @@
-import { DEFAULT_FRYING } from './amounts.ts';
+import { DEFAULT_FRYING, toGrams, unitGrams } from './amounts.ts';
+import { textPieces } from './stepText.ts';
 import { partKey } from './uses.ts';
-import type { CatalogEntry, Labels, Recipe } from './types.ts';
+import type { CatalogEntry, Ingredient, Labels, Recipe } from './types.ts';
 
 export interface CheckInput {
   recipes: { file: string; recipe: Recipe }[];
@@ -156,6 +157,8 @@ export function checkRecipes({ recipes, catalog, labels, icons, photos = new Map
 
     // What a step may list as used: ingredient ids, and groups by name ("sauce").
     const usable = new Set<string>();
+    // The lines each ingredient id and "id@group" stands for.
+    const named = new Map<string, Ingredient[]>();
     for (const part of parts) {
       if (!isObject(part)) continue;
       const key = partKey(part);
@@ -167,21 +170,51 @@ export function checkRecipes({ recipes, catalog, labels, icons, photos = new Map
           : [];
       for (const item of items) {
         if (isObject(item) && typeof item.id === 'string') {
-          usable.add(item.id);
-          usable.add(`${item.id}@${key}`);
+          for (const name of [item.id, `${item.id}@${key}`]) {
+            usable.add(name);
+            named.set(name, [...(named.get(name) ?? []), item as unknown as Ingredient]);
+          }
         }
       }
     }
+
+    /** A step that uses only a part of an ingredient: { id, qty, unit }. */
+    const partOf = (field: string, use: Record<string, unknown>) => {
+      const lines = named.get(use.id as string) ?? [];
+      if (lines.length !== 1) {
+        return error(`${field}.id`, `"${use.id}" must be one ingredient line of this recipe ("ingredient@group" if it is in several groups)`);
+      }
+      const [whole] = lines;
+      if (use.qty === undefined) return error(`${field}.qty`, 'a part of an ingredient needs an amount');
+      const before = errors.length;
+      ingredient(field, { ...use, id: whole.id });
+      const entry = catalog[whole.id];
+      if (errors.length > before || !entry || whole.qty === undefined || whole.unit === undefined) return;
+      const part = { qty: use.qty as string | number, unit: use.unit as string };
+      const weighed = [part.unit, whole.unit].every((unit) => unitGrams(unit, entry) !== undefined);
+      if (weighed && toGrams(part.qty, part.unit, entry) > toGrams(whole.qty, whole.unit, entry) * 1.001) {
+        error(field, `uses more "${whole.id}" than the recipe has`);
+      }
+    };
 
     let fries = Array.isArray(recipe.equipment) && recipe.equipment.includes('frying-pan');
     list('steps', recipe.steps).forEach((step, s) => {
       const field = `steps[${s}]`;
       if (!isObject(step)) return error(field, 'must be a step with text and phase');
       text(`${field}.text`, step.text);
+      // Text from an issue may hold any characters; braces that are no amount are shown as typed.
+      if (recipe.issue === undefined && isObject(step.text)) {
+        for (const [lang, words] of Object.entries(step.text)) {
+          if (textPieces(String(words), labels.units).some((piece) => typeof piece === 'string' && /[{}]/.test(piece))) {
+            error(`${field}.text.${lang}`, 'an amount in the text must look like {1/2 tbsp}');
+          }
+        }
+      }
       positive(`${field}.minutes`, step.minutes);
       known(`${field}.phase`, 'phase', step.phase, labels.phases);
       equipment(`${field}.equipment`, step.equipment);
       list(`${field}.uses`, step.uses).forEach((item, i) => {
+        if (isObject(item)) return partOf(`${field}.uses[${i}]`, item);
         if (typeof item !== 'string' || !usable.has(item)) {
           error(`${field}.uses[${i}]`, `"${item}" is not an ingredient or group of this recipe, nor "ingredient@group"`);
         }

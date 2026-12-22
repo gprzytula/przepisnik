@@ -24,7 +24,10 @@ The id is the Polish name in lowercase, without Polish letters, with hyphens (`n
 - Frying oil goes in its own part, `- type: frying` (1 tbsp unless the notes say otherwise). Oil used in
   a batter or sauce stays in the normal part.
 - Every step gets `uses: [...]`: the ingredients whose amounts show under it (ids, a group such as `sauce`,
-  or `id@group`; `[]` for none). See "Step amounts" in DESIGN.md.
+  or `id@group`; `[]` for none). When a step takes only a part, such as half of the frying oil, write
+  `{ id: oil@frying, qty: 1, unit: tbsp }`. See "Step amounts" in DESIGN.md.
+- An amount in a step's text is written `{1/2 tbsp}` in both languages, so it follows the servings. See "Amounts
+  in a step's text" in DESIGN.md. Put such a text in quotes.
 - A new ingredient goes into `data/ingredients.yaml` with a typical calorie value, a shop section and
   weights for the units used.
 - The repo is public. Leave out surnames and remarks about the family (such as who eats how much).

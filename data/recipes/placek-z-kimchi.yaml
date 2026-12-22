@@ -34,4 +34,4 @@ steps:
   - phase: fry
     uses: [frying]
     equipment: [frying-pan]
-    text: { pl: "Usmażyć 2 placki, po 3-4 minuty z każdej strony.", en: "Fry 2 pancakes, 3-4 minutes on each side." }
+    text: { pl: "Usmażyć placki, po 3-4 minuty z każdej strony.", en: "Fry the pancakes, 3-4 minutes on each side." }

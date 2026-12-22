@@ -48,12 +48,12 @@ steps:
     equipment: [pot]
     text: { pl: "Ugotować makaron według instrukcji na opakowaniu i odcedzić.", en: "Cook the noodles as the package says and drain." }
   - phase: fry
-    uses: [pork-shoulder, shiitake, frying]
+    uses: [pork-shoulder, shiitake, { id: oil@frying, qty: 1, unit: tbsp }]
     equipment: [frying-pan]
     minutes: 4
-    text: { pl: "Na średnio dużym ogniu rozgrzać 1 łyżkę oleju w woku. Mięso smażyć bez mieszania 1 minutę, aż spód się zezłoci. Obrócić, dodać grzyby i smażyć 2-3 minuty, aż mięso będzie ugotowane. Wyjąć wszystko.", en: "Heat 1 tbsp oil in a wok over medium-high heat. Sear the pork undisturbed 1 minute until golden underneath. Flip, add the mushrooms and stir-fry 2-3 minutes until the pork is cooked. Remove everything." }
+    text: { pl: "Na średnio dużym ogniu rozgrzać {1 tbsp} oleju w woku. Mięso smażyć bez mieszania 1 minutę, aż spód się zezłoci. Obrócić, dodać grzyby i smażyć 2-3 minuty, aż mięso będzie ugotowane. Wyjąć wszystko.", en: "Heat {1 tbsp} oil in a wok over medium-high heat. Sear the pork undisturbed 1 minute until golden underneath. Flip, add the mushrooms and stir-fry 2-3 minutes until the pork is cooked. Remove everything." }
   - phase: fry
-    uses: [garlic, spring-onion, frying]
+    uses: [garlic, spring-onion, { id: oil@frying, qty: 1, unit: tbsp }]
     equipment: [frying-pan]
     text: { pl: "Do tego samego woka dodać resztę oleju, czosnek i białe części dymki. Smażyć 30 sekund.", en: "Add the remaining oil to the wok with the garlic and green onion whites. Stir-fry 30 seconds until fragrant." }
   - phase: fry

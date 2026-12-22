@@ -36,15 +36,15 @@ steps:
     equipment: [board]
     text: { pl: "Cebulę kroimy w cienkie piórka, marchew i ziemniaki w kwadraty.", en: "Slice the onions thinly; dice the carrots and potatoes." }
   - phase: fry
-    uses: [carrot, potato, frying]
+    uses: [carrot, potato, { id: oil@frying, qty: 1, unit: tbsp }]
     equipment: [frying-pan]
     minutes: 10
-    text: { pl: Na patelni rozgrzewamy 1 łyżkę oleju. Podsmażamy marchew i ziemniaki., en: Heat 1 tbsp of oil in a frying pan. Fry the carrots and potatoes. }
+    text: { pl: "Na patelni rozgrzewamy {1 tbsp} oleju. Podsmażamy marchew i ziemniaki.", en: "Heat {1 tbsp} of oil in a frying pan. Fry the carrots and potatoes." }
   - phase: fry
-    uses: [onion, frying]
+    uses: [onion, { id: oil@frying, qty: 3, unit: tbsp }]
     equipment: [pot]
     minutes: 40
-    text: { pl: W garnku rozgrzewamy 3 łyżki oleju i karmelizujemy cebulę., en: Heat 3 tbsp of oil in a pot and caramelize the onions. }
+    text: { pl: "W garnku rozgrzewamy {3 tbsp} oleju i karmelizujemy cebulę.", en: "Heat {3 tbsp} of oil in a pot and caramelize the onions." }
   - phase: fry
     uses: [tomato-paste, cumin]
     equipment: [pot]

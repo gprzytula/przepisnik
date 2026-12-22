@@ -22,13 +22,17 @@ export interface Part {
   ingredients?: Ingredient[];
 }
 
+/** An ingredient or group a step uses whole, or a part of one ingredient. */
+export type Use = string | { id: string; qty: Qty; unit: string };
+
 export interface Step {
+  /** May hold amounts that follow the servings, written {1/2 tbsp}. */
   text: Text;
   phase: string;
   equipment?: string[];
   minutes?: number;
-  /** Ingredient ids whose amounts are shown under the step. Without it they are found in the text. */
-  uses?: string[];
+  /** What the amounts under the step show. Without it the ingredients are found in the text. */
+  uses?: Use[];
 }
 
 export interface Recipe {
@@ -80,7 +84,7 @@ export interface CatalogEntry {
 }
 
 /** The words of a unit: `pl` and `en` follow 1, the rest are its other forms. */
-export type Unit = Text & { ml?: number; few?: string; many?: string; part?: string; en_many?: string };
+export type Unit = Text & { ml?: number; few?: string; many?: string; part?: string; acc?: string; en_many?: string };
 
 /** A known author. `tag` is a key of `tags`. */
 export type Source = Text & { url?: string; tag?: string };

@@ -33,7 +33,7 @@ parts:
 steps:
   - phase: prep
     uses: []
-    text: { pl: "Jeśli nie masz ryżu z poprzedniego dnia: 2 szkl. ryżu przepłukać 2-3 razy, ugotować w 2 szkl. wody (lub trochę mniej), rozłożyć na tacy i całkiem wystudzić. Suchszy ryż łatwiej się smaży.", en: "No leftover rice? Rinse 2 cups of rice 2-3 times, cook with 2 cups of water (or slightly less), spread on a tray and cool completely. Drier rice fries more easily." }
+    text: { pl: "Jeśli nie masz ryżu z poprzedniego dnia: {2 cup} ryżu przepłukać 2-3 razy, ugotować w {2 cup} wody (lub trochę mniej), rozłożyć na tacy i całkiem wystudzić. Suchszy ryż łatwiej się smaży.", en: "No leftover rice? Rinse {2 cup} of rice 2-3 times, cook with {2 cup} of water (or slightly less), spread on a tray and cool completely. Drier rice fries more easily." }
   - phase: prep
     uses: [garlic, onion, spring-onion]
     equipment: [board]

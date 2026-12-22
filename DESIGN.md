@@ -55,7 +55,9 @@ Required: `title`, `category`, `parts`. Everything else is optional.
 
 **Part:** has `ingredients` and an optional `name: { pl, en }`.
 
-**Step amounts.** Under each step, a folded "Amounts" list shows what it uses, scaled with the servings. `uses` lists it: ingredient ids (every line with that id), a whole group by its name in English (`sauce`, `peanut-sauce`; the frying part is `frying`, the group without a name `main`), or `id@group` for one line when an ingredient is in several groups (`soy-sauce@marinade`). `uses: []` shows nothing. Without `uses` the names are looked for in the step's text in each language (endings allowed; "soy sauce" is not "the sauce"; a group counts when its whole name is there), which is a guess: all recipes in the repo list `uses`, and recipes added through an issue rely on the guess. The build refuses a `uses` item the recipe does not have.
+**Step amounts.** Under each step, a folded "Amounts" list shows what it uses, scaled with the servings. `uses` lists it: ingredient ids (every line with that id), a whole group by its name in English (`sauce`, `peanut-sauce`; the frying part is `frying`, the group without a name `main`), or `id@group` for one line when an ingredient is in several groups (`soy-sauce@marinade`). `{ id: oil@frying, qty: 1, unit: tbsp }` is only a part of an ingredient: 1 tbsp now, the rest in a later step. `uses: []` shows nothing. Without `uses` the names are looked for in the step's text in each language (endings allowed; "soy sauce" is not "the sauce"; a group counts when its whole name is there), which is a guess: all recipes in the repo list `uses`, and recipes added through an issue rely on the guess. The build refuses a `uses` item the recipe does not have, and a part larger than the whole.
+
+**Amounts in a step's text** are written `{1/2 tbsp}`: a `qty` and a `unit` as in an ingredient, the same in both languages. They follow the servings and get the right word: `rozgrzać {1 tbsp} oleju` is "rozgrzać 1 łyżkę oleju", and "2 łyżki" for twice as much (the `acc` form in `labels.yaml`). The Polish sentence must fit "1 łyżkę", "2 łyżki" and "5 łyżek"; reword it otherwise ("nawet {1 tsp}", not "do {1 tsp}"). A text with braces must be in quotes. What does not follow the servings stays plain text: minutes, degrees, sizes, amounts per piece. The build refuses braces that hold no amount, except in recipes from an issue, where they are shown as typed.
 
 **Frying oil** always has its own part, never mixed with the other ingredients:
 
@@ -83,10 +85,12 @@ The **kcal** button shows and hides all calorie information: numbers on cards an
  +-------------+  +-------------+
  |   (icon)    |  |   (icon)    |
  | Bibimguksu  |  | Kimchi      |
- |             |  | pancake     |
+ |   20 min    |  | pancake     |
+ |             |  |   30 min    |
  +-------------+  +-------------+
 ```
 
+- Each card shows the recipe's time (see "Time" under Rules).
 - Search covers titles and ingredients in both languages and ignores Polish accents ("ogorki" finds "ogórki", "zolty" finds "żółty"; note that `ł` needs explicit handling).
 - Filters: category and tags (one tap each), maximum time, from whom (any of the chosen), ingredients I have. The "Aaron" tag is on the main screen; "from mom" and single authors are under "filters", in "from whom".
 - On a recipe, the source links to the author's page if `labels.yaml` has one. These are the only links to other sites.
@@ -101,6 +105,7 @@ The **kcal** button shows and hides all calorie information: numbers on cards an
          Kimchi pancake
   2 pancakes
   source: Aaron and Claire
+  [ Ingredients ]  [ Method ]
   Servings:  [-]  2  [+]   = 1 meal
  ----------------------------------
   You need:  board  bowl  frying pan
@@ -115,7 +120,9 @@ The **kcal** button shows and hides all calorie information: numbers on cards an
   [ Add to shopping list ]
 ```
 
-- Steps come after the ingredients, each on the background color of its phase with the phase name. No steps: the section is hidden. A step that uses ingredients has a folded "Amounts" list under it (a tap opens it): the ingredient and its amount, scaled like the main list. An ingredient that is in two groups is told apart by the group name, e.g. "soy sauce (Marinade)".
+- The "Ingredients" and "Method" buttons stay at the top of the screen while scrolling. They are left out when there are no steps.
+- Ingredients and steps can be ticked off. The ticks, and the servings they were made for, stay on the phone until "Finished! Clear the ticks" under the method is pressed, or until 3 days pass without a change. Several recipes can be cooked at once.
+- Steps are numbered and come after the ingredients, each on the background color of its phase with the phase name. No steps: the section is hidden. A step that uses ingredients has a folded "Amounts" list under it (a tap opens it): the ingredient and its amount, scaled like the main list. An ingredient that is in two groups is told apart by the group name, e.g. "soy sauce (Marinade)".
 - With **kcal** on: calories per serving under the title, a number beside every ingredient for the amount shown, and the whole recipe's total under the list. An optional ingredient's number is in brackets and not in the total; one that cannot be counted shows "—". A typed `kcal_per_serving` need not equal the sum of the ingredients.
 - With **kcal** on, a "Protein, carbs, fat" table (grams per serving and for the whole recipe) sits at the bottom, above the shopping button. It follows the servings like the calories and is hidden with them. It always comes from the ingredients, also when `kcal_per_serving` is typed. A recipe with a line that cannot be counted shows no table.
 - Changing servings scales all amounts. The meal count is servings / 2 and is shown only for main dishes. Without `servings`, scale with ×½, ×1, ×2 instead.
@@ -172,7 +179,7 @@ Expected results with the current data, to use as tests:
 
 **Missing information** is shown on the recipe under "To fill in", and marked on its card: no time, no servings for a main dish, an ingredient amount that calories need, and every `review` question.
 
-**Saved on the phone** (local storage): language, the kcal button, light or dark, shopping list, ticks, last surprise. Nothing is sent anywhere unless the list or a new recipe is shared by hand. The first language follows the phone, with Polish as the fallback.
+**Saved on the phone** (local storage): language, the kcal button, light or dark, shopping list, ticks (shopping and cooking), last surprise. Nothing is sent anywhere unless the list or a new recipe is shared by hand. The first language follows the phone, with Polish as the fallback.
 
 ## Look
 

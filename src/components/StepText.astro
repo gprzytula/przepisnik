@@ -1,0 +1,25 @@
+---
+// The text of a step in both languages, with its {amounts} following the servings.
+import { textPieces } from '../lib/stepText.ts';
+import type { Text, Unit } from '../lib/types.ts';
+import Amount from './Amount.astro';
+
+interface Props {
+  text: Text;
+  units: Record<string, Unit>;
+}
+
+const { text, units } = Astro.props;
+const langs = (['pl', 'en'] as const).filter((lang) => text[lang]);
+---
+
+{
+  langs.map((lang) => (
+    // A text in only one language is always shown.
+    <span lang={lang} data-l={langs.length > 1 ? lang : undefined}>
+      {textPieces(text[lang]!, units).map((piece) =>
+        typeof piece === 'string' ? piece : <Amount {...piece} units={units} lang={lang} sentence />,
+      )}
+    </span>
+  ))
+}

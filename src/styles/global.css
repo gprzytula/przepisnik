@@ -429,12 +429,36 @@ article h1 {
   padding: 8px 0;
 }
 
-.ingredients li + li {
-  border-top: 1px solid var(--line);
+/* A row with a tick box: the whole row is the button. */
+.ingredients label {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 12px;
+  min-height: 48px;
+  cursor: pointer;
 }
 
-.ingredients li > span:first-child {
+.ingredients .name {
   flex: 1;
+}
+
+:is(.ingredients, .steps) input[type='checkbox'] {
+  flex: none;
+  width: 26px;
+  min-height: 26px;
+  margin: 0;
+  accent-color: var(--ink);
+}
+
+/* The tick in the box and the line through say it without color. */
+.ingredients input:checked ~ span,
+.steps li:has(> .phase input:checked) > .text {
+  text-decoration: line-through;
+}
+
+.ingredients li + li {
+  border-top: 1px solid var(--line);
 }
 
 .each {
@@ -497,7 +521,55 @@ article h1 {
 }
 
 .steps .phase {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  color-scheme: light;
   font-weight: 700;
+  cursor: pointer;
+}
+
+.steps .number {
+  font-size: 1.35rem;
+  font-weight: 800;
+}
+
+#finish {
+  width: 100%;
+  margin-top: 16px;
+  padding: 8px 16px;
+}
+
+/* Stays at the top while the recipe scrolls under it. */
+.jump {
+  position: sticky;
+  z-index: 1;
+  top: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 12px;
+  padding-block: 8px;
+  background: var(--bg);
+}
+
+.jump a {
+  display: grid;
+  place-items: center;
+  min-height: 48px;
+  border: 2px solid var(--ink);
+  border-radius: var(--radius);
+  background: var(--card);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+/* Not hidden behind the bar after a jump. */
+#ingredients,
+#method {
+  scroll-margin-top: 76px;
+  outline: none;
 }
 
 /* The amounts a step needs, folded under it until tapped. */
@@ -511,6 +583,21 @@ article h1 {
   min-height: 48px;
   font-weight: 700;
   cursor: pointer;
+}
+
+/* The arrow a summary has by itself is lost with `display: flex`. */
+.steps .uses summary::before {
+  width: 9px;
+  height: 9px;
+  margin: 0 11px 0 4px;
+  border: solid var(--ink);
+  border-width: 0 3px 3px 0;
+  content: '';
+  transform: rotate(-45deg);
+}
+
+.steps .uses[open] summary::before {
+  transform: rotate(45deg);
 }
 
 .steps .uses ul {
@@ -637,31 +724,6 @@ article h1 {
 
 .chosen button {
   flex: none;
-}
-
-.checklist label {
-  display: flex;
-  flex: 1;
-  align-items: center;
-  gap: 12px;
-  min-height: 48px;
-  cursor: pointer;
-}
-
-.checklist .name {
-  flex: 1;
-}
-
-.checklist input {
-  flex: none;
-  width: 26px;
-  min-height: 26px;
-  accent-color: var(--ink);
-}
-
-/* The tick in the box and the line through say it without color. */
-.checklist input:checked ~ span {
-  text-decoration: line-through;
 }
 
 #share,

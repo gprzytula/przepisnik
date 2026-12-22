@@ -70,3 +70,32 @@ test('the build refuses a step that uses something the recipe does not have', ()
   assert.equal(check(['carrot']).length, 1);
   assert.equal(check(['sugar@frying']).length, 1);
 });
+
+test('a step can use a part of an ingredient', () => {
+  const step: Step = { phase: 'fry', text: { en: '' }, uses: ['onion', { id: 'oil@frying', qty: '1/2', unit: 'tbsp' }] };
+  assert.deepEqual(
+    stepLines(step, recipe, catalog).map(({ part, ingredient }) => [part, ingredient.id, ingredient.qty]),
+    [[0, 'onion', 1], [2, 'oil', '1/2']],
+  );
+});
+
+test('the build refuses a wrong part of an ingredient, and braces that are no amount', () => {
+  const check = (step: Partial<Step>, extra: Partial<Recipe> = {}) =>
+    checkRecipes({
+      recipes: [{ file: 'x.yaml', recipe: { ...recipe, ...extra, steps: [{ phase: 'prep', text: { en: 'Go.' }, ...step }] } }],
+      catalog,
+      labels,
+      icons: new Set(),
+    }).errors.length;
+  assert.equal(check({ uses: [{ id: 'oil@frying', qty: 1, unit: 'tsp' }] }), 0);
+  // In two groups, more than there is, an unknown unit, and not in the recipe.
+  assert.equal(check({ uses: [{ id: 'oil', qty: 1, unit: 'tsp' }] }), 1);
+  assert.equal(check({ uses: [{ id: 'oil@frying', qty: 2, unit: 'tbsp' }] }), 1);
+  assert.equal(check({ uses: [{ id: 'garlic', qty: 1, unit: 'shovel' }] }), 1);
+  assert.equal(check({ uses: [{ id: 'carrot', qty: 1, unit: 'g' }] }), 1);
+
+  assert.equal(check({ text: { en: 'Heat {1 tbsp} oil.' } }), 0);
+  assert.equal(check({ text: { en: 'Heat {1 spoon} oil.' } }), 1);
+  // Someone typing braces into the form must not stop their recipe.
+  assert.equal(check({ text: { en: 'Heat {1 spoon} oil.' } }, { issue: 1 }), 0);
+});

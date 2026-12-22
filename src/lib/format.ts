@@ -23,8 +23,9 @@ export function formatMinutes(total: number): string {
 /**
  * The unit word that follows an amount as it is shown, such as "½" or "3–4".
  * A range takes the form of its upper end. A missing form falls back to the basic word.
+ * In a Polish sentence one spoon is "łyżkę": "rozgrzać 1 łyżkę oleju".
  */
-export function unitWord(unit: Unit, shown: string, lang: keyof Text): string {
+export function unitWord(unit: Unit, shown: string, lang: keyof Text, sentence = false): string {
   const last = shown.split('–').pop()!;
   const fraction = /[¼⅓½⅔¾,.]/.test(last);
   if (lang === 'en') {
@@ -33,7 +34,7 @@ export function unitWord(unit: Unit, shown: string, lang: keyof Text): string {
   }
   if (fraction) return unit.part ?? unit.pl!;
   const count = Number(last);
-  if (count === 1) return unit.pl!;
+  if (count === 1) return (sentence && unit.acc) || unit.pl!;
   const few = [2, 3, 4].includes(count % 10) && ![12, 13, 14].includes(count % 100);
   return (few ? unit.few : unit.many) ?? unit.pl!;
 }

@@ -43,3 +43,9 @@ test('unit words follow the number', () => {
   assert.deepEqual(en, ['clove', 'clove', 'cloves', 'cloves']);
   assert.equal(unitWord({ pl: 'g', en: 'g' }, '200', 'pl'), 'g');
 });
+
+test('one spoon inside a Polish sentence', () => {
+  const spoon = { pl: 'łyżka', en: 'tbsp', few: 'łyżki', many: 'łyżek', part: 'łyżki', acc: 'łyżkę' };
+  assert.deepEqual(['1', '2', '½'].map((n) => unitWord(spoon, n, 'pl', true)), ['łyżkę', 'łyżki', 'łyżki']);
+  assert.equal(unitWord(spoon, '1', 'pl'), 'łyżka');
+});

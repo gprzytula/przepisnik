@@ -39,7 +39,7 @@ steps:
   - phase: prep
     uses: [sauce-for-the-pork-topping]
     equipment: [bowl]
-    text: { pl: "Składniki sosu do mięsa wymieszać. Wersja mała (opcjonalnie): dodać 1/4 łyżeczki oleju z pieprzu syczuańskiego albo 1/2 łyżeczki drobno zmielonego pieprzu syczuańskiego.", en: "Mix the sauce for the pork. Optional mala version: add 1/4 tsp Sichuan peppercorn oil or 1/2 tsp finely ground Sichuan peppercorns." }
+    text: { pl: "Składniki sosu do mięsa wymieszać. Wersja mała (opcjonalnie): dodać {1/4 tsp} oleju z pieprzu syczuańskiego albo {1/2 tsp} drobno zmielonego pieprzu syczuańskiego.", en: "Mix the sauce for the pork. Optional mala version: add {1/4 tsp} Sichuan peppercorn oil or {1/2 tsp} finely ground Sichuan peppercorns." }
   - phase: prep
     uses: [tofu-soft, creamy-tofu-sauce]
     equipment: [blender]

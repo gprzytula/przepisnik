@@ -26,13 +26,13 @@ steps:
   - phase: cook
     uses: [spaghetti]
     equipment: [pot]
-    text: { pl: "Ugotować makaron i zachować 1/2 szkl. wody z gotowania.", en: "Cook the spaghetti and keep 1/2 cup of the cooking water." }
+    text: { pl: "Ugotować makaron i zachować {1/2 cup} wody z gotowania.", en: "Cook the spaghetti and keep {1/2 cup} of the cooking water." }
   - phase: cook
     uses: [garlic, onion, butter]
     text: { pl: "Na maśle podsmażyć czosnek i cebulę.", en: "Soften the garlic and onion in the butter." }
   - phase: cook
     uses: [sauce]
-    text: { pl: "Dodać sos i 1/2 szkl. wody z makaronu. Następnie dodać ugotowany makaron i wymieszać.", en: "Add the sauce and 1/2 cup of pasta water. Then add the cooked spaghetti and toss." }
+    text: { pl: "Dodać sos i {1/2 cup} wody z makaronu. Następnie dodać ugotowany makaron i wymieszać.", en: "Add the sauce and {1/2 cup} of pasta water. Then add the cooked spaghetti and toss." }
   - phase: serve
     uses: [cucumber, parmesan, black-pepper, lemon, chilli-oil]
     text: { pl: "Posypać parmezanem i świeżym pieprzem. Podać z ogórkiem. Opcjonalnie skropić cytryną i olejem chilli.", en: "Top with Parmesan and fresh pepper. Serve with cucumber. Optionally add a squeeze of lemon and a drizzle of chilli oil." }

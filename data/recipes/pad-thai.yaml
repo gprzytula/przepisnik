@@ -36,17 +36,17 @@ steps:
     minutes: 15
     text: { pl: Makaron namoczyć w gorącej wodzie przez 15 minut., en: Soak the noodles in hot water for 15 minutes. }
   - phase: prep
-    uses: [chicken, marinade]
+    uses: [chicken, marinade, { id: oil@frying, qty: 5-10, unit: ml }]
     equipment: [board, bowl]
-    text: { pl: "Mięso pokroić, dodać 5-10 ml oleju, łyżkę sosu sojowego i pieprz, wymieszać i odłożyć.", en: "Cut the chicken, add 5-10 ml oil, a spoon of soy sauce and pepper, mix and set aside." }
+    text: { pl: "Mięso pokroić, dodać {5-10 ml} oleju, {1 tbsp} sosu sojowego i pieprz, wymieszać i odłożyć.", en: "Cut the chicken, add {5-10 ml} oil, {1 tbsp} of soy sauce and pepper, mix and set aside." }
   - phase: prep
     uses: [garlic, shallot, peanuts, sauce]
     equipment: [board, bowl]
     text: { pl: "Czosnek posiekać, szalotkę pokroić w cienkie plasterki, orzechy rozgnieść. Wymieszać składniki sosu.", en: "Chop the garlic, slice the shallot thinly, crush the peanuts. Mix the sauce." }
   - phase: fry
-    uses: [chicken, shallot, garlic, frying]
+    uses: [chicken, shallot, garlic, { id: oil@frying, qty: 10, unit: ml }]
     equipment: [frying-pan]
-    text: { pl: "Podsmażyć kurczaka, wlać 10 ml oleju, dodać szalotkę i czosnek i zeszklić.", en: "Fry the chicken, add 10 ml oil, then the shallot and garlic and soften them." }
+    text: { pl: "Podsmażyć kurczaka, wlać {10 ml} oleju, dodać szalotkę i czosnek i zeszklić.", en: "Fry the chicken, add {10 ml} oil, then the shallot and garlic and soften them." }
   - phase: fry
     uses: [egg, rice-noodles]
     equipment: [frying-pan]

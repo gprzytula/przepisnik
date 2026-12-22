@@ -1,5 +1,7 @@
 ---
+import Amount from '../../components/Amount.astro';
 import Pencil from '../../components/Pencil.astro';
+import StepText from '../../components/StepText.astro';
 import T from '../../components/T.astro';
 import Layout from '../../layouts/Layout.astro';
 import { DEFAULT_FRYING, formatAmount, parseQty, recipeIngredients } from '../../lib/amounts.ts';
@@ -7,11 +9,11 @@ import { calories, ingredientKcal } from '../../lib/calories.ts';
 import { loadData } from '../../lib/data.ts';
 import { gaps } from '../../lib/gaps.ts';
 import { macros } from '../../lib/macros.ts';
-import { categoriesOf, formatMinutes, mealWord, recipeEquipment, recipeTime, unitWord } from '../../lib/format.ts';
+import { categoriesOf, formatMinutes, mealWord, recipeEquipment, recipeTime } from '../../lib/format.ts';
 import { sourceOf } from '../../lib/sources.ts';
 import { recipeLines, stepLines } from '../../lib/uses.ts';
 import { homeUrl, iconSvg, photoUrl, recipeUrl, shoppingUrl, tintStyle } from '../../lib/site.ts';
-import type { Qty, Recipe } from '../../lib/types.ts';
+import type { Recipe } from '../../lib/types.ts';
 
 export function getStaticPaths() {
   return loadData().recipes.map((recipe) => ({ params: { id: recipe.id }, props: { recipe } }));
@@ -36,11 +38,6 @@ const parts = recipe.parts.map((part) => ({
 }));
 
 const LANGS = ['pl', 'en'] as const;
-const amount = (qty: Qty, unit: string) =>
-  LANGS.map((lang) => {
-    const range = parseQty(qty);
-    return { lang, range, number: formatAmount(range, unit, lang) };
-  });
 
 // The same ingredient twice in a recipe (soy sauce in the marinade and the sauce) is told apart by its group.
 const repeated = new Set(
@@ -75,7 +72,7 @@ const listed = (other: Recipe) =>
     <T text={{ pl: 'wróć', en: 'back' }} />
   </a>
 
-  <article data-servings={servings} data-units={JSON.stringify(labels.units)}>
+  <article data-id={recipe.id} data-servings={servings} data-units={JSON.stringify(labels.units)}>
     {
       recipe.image ? (
         <img class="photo big" src={photoUrl(recipe.image)} alt="" />
@@ -157,6 +154,15 @@ const listed = (other: Recipe) =>
     </div>
 
     {
+      steps.length > 0 && (
+        <nav class="jump">
+          <a href="#ingredients"><T text={{ pl: 'Składniki', en: 'Ingredients' }} /></a>
+          <a href="#method"><T text={{ pl: 'Przygotowanie', en: 'Method' }} /></a>
+        </nav>
+      )
+    }
+
+    {
       todo.length > 0 && (
         <aside class:list={['gaps', { kcal: todo.every((gap) => gap.kcal) }]}>
           <h2>
@@ -221,31 +227,28 @@ const listed = (other: Recipe) =>
     }
 
     <section>
-      <h2><T text={{ pl: 'Składniki', en: 'Ingredients' }} /></h2>
+      <h2 id="ingredients" tabindex="-1"><T text={{ pl: 'Składniki', en: 'Ingredients' }} /></h2>
       {
-        parts.map((part) => (
+        parts.map((part, p) => (
           <>
             {part.name && <h3><T text={part.name} /></h3>}
             <ul class="ingredients">
-              {part.ingredients.map((ingredient) => {
+              {part.ingredients.map((ingredient, i) => {
                 const { id, qty, unit, optional, note } = ingredient;
                 const kcal = ingredientKcal(ingredient, catalog);
                 return (
                 <li>
-                  <span>
+                  <label>
+                  <input type="checkbox" autocomplete="off" data-tick={`${p}.${i}.${id}`} />
+                  <span class="name">
                     <T text={catalog[id].name} />
                     {note && <> (<T text={note} />)</>}
                     {optional && <> – <T text={{ pl: 'opcjonalnie', en: 'optional' }} /></>}
                   </span>
                   <span class="amount">
                     {qty !== undefined && unit !== undefined ? (
-                      amount(qty, unit).map(({ lang, range, number }) => (
-                        <span lang={lang} data-l={lang}>
-                          <span data-n={lang} data-unit={unit} data-min={range.min} data-max={range.max}>
-                            {number}
-                          </span>{' '}
-                          <span data-word={lang}>{unitWord(labels.units[unit], number, lang)}</span>
-                        </span>
+                      LANGS.map((lang) => (
+                        <span lang={lang} data-l={lang}><Amount qty={qty} unit={unit} units={labels.units} lang={lang} /></span>
                       ))
                     ) : (
                       !catalog[id].custom && <T text={{ pl: 'do smaku', en: 'to taste' }} />
@@ -260,6 +263,7 @@ const listed = (other: Recipe) =>
                       </>
                     )}
                   </span>
+                  </label>
                 </li>
                 );
               })}
@@ -281,15 +285,19 @@ const listed = (other: Recipe) =>
     {
       steps.length > 0 && (
         <section>
-          <h2><T text={{ pl: 'Przygotowanie', en: 'Method' }} /></h2>
+          <h2 id="method" tabindex="-1"><T text={{ pl: 'Przygotowanie', en: 'Method' }} /></h2>
           <ol class="steps">
             {steps.map((step, index) => (
               <li style={{ background: labels.phases[step.phase].color }}>
-                <p class="phase">
-                  <T text={labels.phases[step.phase]} />
-                  {step.minutes !== undefined && <> · {formatMinutes(step.minutes)}</>}
-                </p>
-                <p><T text={step.text} /></p>
+                <label class="phase">
+                  <input type="checkbox" autocomplete="off" data-tick={`step.${index}`} />
+                  <span class="number">{index + 1}</span>
+                  <span class="name">
+                    <T text={labels.phases[step.phase]} />
+                    {step.minutes !== undefined && <> · {formatMinutes(step.minutes)}</>}
+                  </span>
+                </label>
+                <p class="text"><StepText text={step.text} units={labels.units} /></p>
                 {stepAmounts[index].length > 0 && (
                   <details class="uses">
                     <summary><T text={{ pl: 'Ilości', en: 'Amounts' }} /></summary>
@@ -306,13 +314,8 @@ const listed = (other: Recipe) =>
                             </span>
                             <span class="amount">
                               {qty !== undefined && unit !== undefined ? (
-                                amount(qty, unit).map(({ lang, range, number }) => (
-                                  <span lang={lang} data-l={lang}>
-                                    <span data-n={lang} data-unit={unit} data-min={range.min} data-max={range.max}>
-                                      {number}
-                                    </span>{' '}
-                                    <span data-word={lang}>{unitWord(labels.units[unit], number, lang)}</span>
-                                  </span>
+                                LANGS.map((lang) => (
+                                  <span lang={lang} data-l={lang}><Amount qty={qty} unit={unit} units={labels.units} lang={lang} /></span>
                                 ))
                               ) : (
                                 !catalog[id].custom && <T text={{ pl: 'do smaku', en: 'to taste' }} />
@@ -330,6 +333,10 @@ const listed = (other: Recipe) =>
         </section>
       )
     }
+
+    <button type="button" id="finish" hidden>
+      <T text={{ pl: 'Gotowe! Odznacz wszystko', en: 'Finished! Clear the ticks' }} />
+    </button>
 
     {
       recipe.notes && (
@@ -417,6 +424,7 @@ const listed = (other: Recipe) =>
 
 <script>
   import { formatAmount } from '../../lib/amounts.ts';
+  import { loadCooking, saveCooking } from '../../lib/cooking.ts';
   import { mealWord, unitWord } from '../../lib/format.ts';
   import { addRecipe, companionAmount, loadShopping, saveShopping } from '../../lib/shopping.ts';
   import type { Text, Unit } from '../../lib/types.ts';
@@ -432,8 +440,11 @@ const listed = (other: Recipe) =>
       const range = { min: Number(min) * factor, max: Number(max) * factor };
       el.textContent = formatAmount(range, unit!, n as keyof Text);
       // The unit word changes with the number: 1 łyżka, 2 łyżki, 5 łyżek.
-      const word = el.parentElement!.querySelector('[data-word]');
-      if (word) word.textContent = unitWord(units[unit!], el.textContent, n as keyof Text);
+      const word = el.parentElement!.querySelector<HTMLElement>('[data-word]');
+      if (word) {
+        const sentence = word.dataset.sentence !== undefined;
+        word.textContent = unitWord(units[unit!], el.textContent, n as keyof Text, sentence);
+      }
     }
     for (const el of all('[data-kcal]')) {
       el.textContent = String(Math.round(Number(el.dataset.kcal) * factor));
@@ -465,6 +476,27 @@ const listed = (other: Recipe) =>
     for (const button of all('[data-companion]')) button.setAttribute('aria-pressed', 'false');
   }
 
+  const boxes = [...article.querySelectorAll<HTMLInputElement>('[data-tick]')];
+  const finish = article.querySelector<HTMLElement>('#finish')!;
+
+  /** Remembers the ticks, and the servings they were made for. */
+  function remember() {
+    const ticks = boxes.filter((box) => box.checked).map((box) => box.dataset.tick!);
+    finish.hidden = ticks.length === 0;
+    saveCooking(article.dataset.id!, base ? wanted : times, ticks);
+  }
+  article.addEventListener('change', remember);
+
+  // Jumping leaves no trace in the history, so the phone's back button still leaves the recipe.
+  article.querySelector('.jump')?.addEventListener('click', (event) => {
+    const link = (event.target as Element).closest('a');
+    if (!link) return;
+    event.preventDefault();
+    const target = article.querySelector<HTMLElement>(link.hash)!;
+    target.scrollIntoView();
+    target.focus({ preventScroll: true });
+  });
+
   // The screen stays on while a recipe is shown. The phone drops the lock when the
   // app is left, so it is asked for again on return. Refusal (low battery) is fine.
   const stayAwake = () => {
@@ -482,19 +514,30 @@ const listed = (other: Recipe) =>
       add(button);
       return;
     }
+    if (button.id === 'finish') {
+      for (const box of boxes) box.checked = false;
+      remember();
+      return;
+    }
     forget();
 
-    if (factor) {
-      times = Number(factor);
+    // Recipes for 1½ servings, say, still step down to the smallest amount.
+    show(factor ? Number(factor) : Math.max(Math.min(base, 1), wanted + Number(step)));
+    remember();
+  });
+
+  /** Shows the recipe for this many servings, or times this much if it has none. */
+  function show(chosen: number) {
+    if (!base) {
+      times = chosen;
       for (const other of all('[data-factor]')) {
-        other.setAttribute('aria-pressed', String(other === button));
+        other.setAttribute('aria-pressed', String(Number(other.dataset.factor) === times));
       }
       scale(times);
       return;
     }
 
-    // Recipes for 1½ servings, say, still step down to the smallest amount.
-    wanted = Math.max(Math.min(base, 1), wanted + Number(step));
+    wanted = chosen;
     article.querySelector('output')!.textContent = String(wanted);
     for (const el of all('[data-meals]')) {
       const lang = el.dataset.meals as keyof Text;
@@ -503,5 +546,13 @@ const listed = (other: Recipe) =>
       el.textContent = `= ${number} ${mealWord(meals, lang)}`;
     }
     scale(wanted / base);
-  });
+  }
+
+  // Back to a meal that was left halfway.
+  const cooking = loadCooking(article.dataset.id!);
+  if (cooking) {
+    show(cooking.amount);
+    for (const box of boxes) box.checked = cooking.ticks.includes(box.dataset.tick!);
+    finish.hidden = false;
+  }
 </script>

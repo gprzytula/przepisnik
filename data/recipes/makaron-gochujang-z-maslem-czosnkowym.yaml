@@ -36,12 +36,12 @@ steps:
   - phase: cook
     uses: [spaghetti]
     equipment: [pot]
-    text: { pl: "Ugotować spaghetti al dente w wodzie bez soli. Odlać 1/2 szkl. wody z gotowania.", en: "Boil the spaghetti al dente in unsalted water. Keep 1/2 cup of the cooking water." }
+    text: { pl: "Ugotować spaghetti al dente w wodzie bez soli. Odlać {1/2 cup} wody z gotowania.", en: "Boil the spaghetti al dente in unsalted water. Keep {1/2 cup} of the cooking water." }
   - phase: fry
     uses: [garlic, spring-onion, frying]
     equipment: [frying-pan]
     minutes: 1
-    text: { pl: "Na dużej patelni na średnim ogniu roztopić połowę masła (28 g). Dodać czosnek i białe części dymki, smażyć 1 minutę, aż czosnek się zezłoci.", en: "Melt half the butter (28 g) in a large pan over medium heat. Add the garlic and green onion whites and sauté 1 minute, until the garlic turns golden." }
+    text: { pl: "Na dużej patelni na średnim ogniu roztopić połowę masła ({28 g}). Dodać czosnek i białe części dymki, smażyć 1 minutę, aż czosnek się zezłoci.", en: "Melt half the butter ({28 g}) in a large pan over medium heat. Add the garlic and green onion whites and sauté 1 minute, until the garlic turns golden." }
   - phase: fry
     uses: [sauce]
     equipment: [frying-pan]
@@ -51,7 +51,7 @@ steps:
     uses: []
     equipment: [frying-pan]
     minutes: 1
-    text: { pl: "Wlać około 1/2 szkl. wody z makaronu i gotować 1 minutę, mieszając.", en: "Add about 1/2 cup of the pasta water and simmer 1 minute, stirring." }
+    text: { pl: "Wlać około {1/2 cup} wody z makaronu i gotować 1 minutę, mieszając.", en: "Add about {1/2 cup} of the pasta water and simmer 1 minute, stirring." }
   - phase: cook
     uses: [spaghetti, parmesan, black-pepper, butter@main]
     equipment: [frying-pan]

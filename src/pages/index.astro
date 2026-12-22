@@ -5,6 +5,7 @@ import Layout from '../layouts/Layout.astro';
 import { calories } from '../lib/calories.ts';
 import { loadData } from '../lib/data.ts';
 import { gaps } from '../lib/gaps.ts';
+import { formatMinutes, recipeTime } from '../lib/format.ts';
 import { searchEntry } from '../lib/search.ts';
 import { sourceOf } from '../lib/sources.ts';
 import { addUrl, homeUrl, iconSvg, photoUrl, recipeUrl, shoppingUrl, tintStyle } from '../lib/site.ts';
@@ -15,7 +16,7 @@ const { recipes, catalog, labels } = loadData();
 const collator = new Intl.Collator('pl');
 const name = (text: Text) => text.pl ?? text.en!;
 const cards = recipes
-  .map((recipe) => ({ recipe, entry: searchEntry(recipe, catalog, labels.sources), ...calories(recipe, catalog) }))
+  .map((recipe) => ({ recipe, entry: searchEntry(recipe, catalog, labels.sources), ...calories(recipe, catalog), time: recipeTime(recipe) }))
   .sort((a, b) => collator.compare(name(a.recipe.title), name(b.recipe.title)));
 
 // Only filters that can find something are offered, in the order of labels.yaml.
@@ -170,7 +171,7 @@ const times = [15, 30, 60, 120];
 
   <ul class="cards" id="results">
     {
-      cards.map(({ recipe, entry, total, perServing }) => (
+      cards.map(({ recipe, entry, total, perServing, time }) => (
         <li data-entry={JSON.stringify(entry)}>
           <a class="card" href={recipeUrl(recipe.id)}>
             {recipe.image ? (
@@ -186,6 +187,12 @@ const times = [15, 30, 60, 120];
             <span class="card-title">
               <T text={recipe.title} />
             </span>
+            {time && (
+              <span class="card-time">
+                {time.atLeast && <T text={{ pl: 'co najmniej', en: 'at least' }} />}{' '}
+                {formatMinutes(time.minutes)}
+              </span>
+            )}
             {perServing !== undefined ? (
               <span class="kcal">{Math.round(perServing)} kcal</span>
             ) : (

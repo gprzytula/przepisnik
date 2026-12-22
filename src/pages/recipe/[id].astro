@@ -11,6 +11,7 @@ import { gaps } from '../../lib/gaps.ts';
 import { macros } from '../../lib/macros.ts';
 import { categoriesOf, formatMinutes, mealWord, recipeEquipment, recipeTime } from '../../lib/format.ts';
 import { sourceOf } from '../../lib/sources.ts';
+import { LONGEST_TIMER, timerId } from '../../lib/timers.ts';
 import { recipeLines, stepLines } from '../../lib/uses.ts';
 import { homeUrl, iconSvg, photoUrl, recipeUrl, shoppingUrl, tintStyle } from '../../lib/site.ts';
 import type { Recipe } from '../../lib/types.ts';
@@ -72,7 +73,9 @@ const listed = (other: Recipe) =>
     <T text={{ pl: 'wróć', en: 'back' }} />
   </a>
 
-  <article data-id={recipe.id} data-servings={servings} data-units={JSON.stringify(labels.units)}>
+  <article data-id={recipe.id} data-servings={servings} data-units={JSON.stringify(labels.units)} data-title={JSON.stringify(recipe.title)}>
+    <p id="enjoy" class="enjoy" role="status"></p>
+    <template id="enjoy-text"><T text={{ pl: 'Smacznego! ♡', en: 'Enjoy your meal! ♡' }} /></template>
     {
       recipe.image ? (
         <img class="photo big" src={photoUrl(recipe.image)} alt="" />
@@ -284,8 +287,11 @@ const listed = (other: Recipe) =>
 
     {
       steps.length > 0 && (
-        <section>
+        <section class="method">
           <h2 id="method" tabindex="-1"><T text={{ pl: 'Przygotowanie', en: 'Method' }} /></h2>
+          <button type="button" id="start">
+            <T text={{ pl: 'Gotuj krok po kroku', en: 'Cook step by step' }} />
+          </button>
           <ol class="steps">
             {steps.map((step, index) => (
               <li style={{ background: labels.phases[step.phase].color }}>
@@ -298,6 +304,21 @@ const listed = (other: Recipe) =>
                   </span>
                 </label>
                 <p class="text"><StepText text={step.text} units={labels.units} /></p>
+                {step.minutes !== undefined && step.minutes <= LONGEST_TIMER && (
+                  <>
+                    <button type="button" class="timer" data-timer={timerId(recipe.id, index)} data-minutes={step.minutes}>
+                      <T text={{ pl: 'Włącz minutnik:', en: 'Start a timer:' }} /> {formatMinutes(step.minutes)}
+                    </button>
+                    <p class="timer-note" hidden>
+                      <T
+                        text={{
+                          pl: 'Minutnik włączony. Zadzwoni, jeśli aplikacja będzie otwarta.',
+                          en: 'Timer on. It rings only while the app is open.',
+                        }}
+                      />
+                    </p>
+                  </>
+                )}
                 {stepAmounts[index].length > 0 && (
                   <details class="uses">
                     <summary><T text={{ pl: 'Ilości', en: 'Amounts' }} /></summary>
@@ -331,6 +352,21 @@ const listed = (other: Recipe) =>
             ))}
           </ol>
         </section>
+      )
+    }
+
+    {
+      steps.length > 0 && (
+        <div class="cook-nav">
+          <button type="button" id="previous"><T text={{ pl: 'Wstecz', en: 'Back' }} /></button>
+          <p role="status">
+            <T text={{ pl: 'Krok', en: 'Step' }} /> <span id="now"></span> / {steps.length}
+          </p>
+          <button type="button" id="next">
+            <span data-next><T text={{ pl: 'Dalej', en: 'Next' }} /></span>
+            <span data-last hidden><T text={{ pl: 'Gotowe!', en: 'Finished!' }} /></span>
+          </button>
+        </div>
       )
     }
 
@@ -424,9 +460,11 @@ const listed = (other: Recipe) =>
 
 <script>
   import { formatAmount } from '../../lib/amounts.ts';
-  import { loadCooking, saveCooking } from '../../lib/cooking.ts';
+  import { keepAwake } from '../../lib/awake.ts';
+  import { loadCooking, saveCooking, stepToOpen } from '../../lib/cooking.ts';
   import { mealWord, unitWord } from '../../lib/format.ts';
   import { addRecipe, companionAmount, loadShopping, saveShopping } from '../../lib/shopping.ts';
+  import { startTimer } from '../../lib/timerBar.ts';
   import type { Text, Unit } from '../../lib/types.ts';
 
   const article = document.querySelector('article')!;
@@ -478,12 +516,14 @@ const listed = (other: Recipe) =>
 
   const boxes = [...article.querySelectorAll<HTMLInputElement>('[data-tick]')];
   const finish = article.querySelector<HTMLElement>('#finish')!;
+  // The step where cooking mode was left; undefined before it is opened.
+  let left: number | undefined;
 
-  /** Remembers the ticks, and the servings they were made for. */
+  /** Remembers the ticks, the step, and the servings they were made for. */
   function remember() {
     const ticks = boxes.filter((box) => box.checked).map((box) => box.dataset.tick!);
-    finish.hidden = ticks.length === 0;
-    saveCooking(article.dataset.id!, base ? wanted : times, ticks);
+    finish.hidden = ticks.length === 0 && left === undefined;
+    saveCooking(article.dataset.id!, base ? wanted : times, ticks, left);
   }
   article.addEventListener('change', remember);
 
@@ -497,13 +537,65 @@ const listed = (other: Recipe) =>
     target.focus({ preventScroll: true });
   });
 
-  // The screen stays on while a recipe is shown. The phone drops the lock when the
-  // app is left, so it is asked for again on return. Refusal (low battery) is fine.
-  const stayAwake = () => {
-    if (document.visibilityState === 'visible') navigator.wakeLock?.request('screen').catch(() => {});
-  };
-  document.addEventListener('visibilitychange', stayAwake);
-  stayAwake();
+  // The screen stays on while a recipe is shown.
+  keepAwake(() => true);
+
+  // Cooking mode: the same steps, one per screen. It has its own address (#cook), so the
+  // phone's back button returns to the recipe, and the home page can link straight to it.
+  const COOK = '#cook';
+  const root = document.documentElement;
+  const steps = [...article.querySelectorAll<HTMLElement>('.steps > li')];
+  const stepBoxes = boxes.filter((box) => box.dataset.tick!.startsWith('step.'));
+
+  function goTo(step: number) {
+    left = step;
+    steps.forEach((li, i) => li.toggleAttribute('data-now', i === step));
+    article.querySelector('#now')!.textContent = String(step + 1);
+    article.querySelector<HTMLButtonElement>('#previous')!.disabled = step === 0;
+    const last = step === steps.length - 1;
+    article.querySelector<HTMLElement>('[data-next]')!.hidden = last;
+    article.querySelector<HTMLElement>('[data-last]')!.hidden = !last;
+    article.querySelector('.method')!.scrollTop = 0;
+    remember();
+  }
+
+  function showCook() {
+    const on = location.hash === COOK && steps.length > 0;
+    if (on === root.hasAttribute('data-cook')) return;
+    root.toggleAttribute('data-cook', on);
+    for (const uses of article.querySelectorAll<HTMLDetailsElement>('.uses')) uses.open = on;
+    if (on) {
+      article.querySelector('#enjoy')!.replaceChildren();
+      goTo(stepToOpen(left, stepBoxes.map((box) => box.checked)));
+    } else {
+      // Finished: up to the good wishes. Otherwise back to the list of steps.
+      if (left === undefined) scrollTo(0, 0);
+      else article.querySelector('#method')!.scrollIntoView();
+    }
+  }
+  addEventListener('hashchange', showCook);
+
+  function leaveCook() {
+    // Opened from the recipe: go back to it. Opened by a link: the recipe takes its place.
+    if (history.state?.cook) {
+      history.back();
+      return;
+    }
+    history.replaceState(null, '', location.pathname);
+    showCook();
+  }
+  document.querySelector('.back')!.addEventListener('click', (event) => {
+    if (!root.hasAttribute('data-cook')) return;
+    event.preventDefault();
+    leaveCook();
+  });
+
+  /** Cooking is over. Timers still running are left alone. */
+  function clearTicks() {
+    for (const box of boxes) box.checked = false;
+    left = undefined;
+    remember();
+  }
 
   article.addEventListener('click', (event) => {
     const button = (event.target as Element).closest('button');
@@ -514,9 +606,35 @@ const listed = (other: Recipe) =>
       add(button);
       return;
     }
+    if (button.dataset.timer) {
+      startTimer(button.dataset.timer, JSON.parse(article.dataset.title!), Number(button.dataset.minutes));
+      return;
+    }
+    if (button.id === 'start') {
+      history.pushState({ cook: true }, '', COOK);
+      showCook();
+      return;
+    }
+    if (button.id === 'previous') {
+      // The step is being done again.
+      stepBoxes[left! - 1].checked = false;
+      goTo(left! - 1);
+      return;
+    }
+    if (button.id === 'next') {
+      if (left! < steps.length - 1) {
+        stepBoxes[left!].checked = true;
+        goTo(left! + 1);
+        return;
+      }
+      clearTicks();
+      const enjoy = article.querySelector<HTMLTemplateElement>('#enjoy-text')!;
+      article.querySelector('#enjoy')!.replaceChildren(enjoy.content.cloneNode(true));
+      leaveCook();
+      return;
+    }
     if (button.id === 'finish') {
-      for (const box of boxes) box.checked = false;
-      remember();
+      clearTicks();
       return;
     }
     forget();
@@ -549,10 +667,19 @@ const listed = (other: Recipe) =>
   }
 
   // Back to a meal that was left halfway.
-  const cooking = loadCooking(article.dataset.id!);
-  if (cooking) {
-    show(cooking.amount);
-    for (const box of boxes) box.checked = cooking.ticks.includes(box.dataset.tick!);
-    finish.hidden = false;
+  function restore() {
+    const cooking = loadCooking(article.dataset.id!);
+    if (cooking) show(cooking.amount);
+    for (const box of boxes) box.checked = cooking?.ticks.includes(box.dataset.tick!) ?? false;
+    left = cooking?.step;
+    finish.hidden = !cooking;
   }
+  restore();
+  showCook();
+  // A page kept by the browser may be older than what is saved.
+  addEventListener('pageshow', (event) => {
+    if (!event.persisted) return;
+    restore();
+    if (root.hasAttribute('data-cook')) goTo(stepToOpen(left, stepBoxes.map((box) => box.checked)));
+  });
 </script>

@@ -21,10 +21,10 @@ Size: S = small, M = medium, L = large.
 
 ## Stage 2: cooking mode
 
-- [ ] **One step per screen (M)**: large text, its amounts already open, big Next and Back buttons.
-- [ ] **Timers in the steps (M)**: several at once, with sound and vibration. Reliable only while the app is open;
+- [x] **One step per screen (M)**: large text, its amounts already open, big Next and Back buttons.
+- [x] **Timers in the steps (M)**: several at once, with sound and vibration. Reliable only while the app is open;
       without a server there is no dependable alarm in the background.
-- [ ] **"Continue cooking" on the home screen (S)** after leaving halfway.
+- [x] **"Continue cooking" on the home screen (S)** after leaving halfway.
 
 ## Stage 3: "what do we eat today?"
 

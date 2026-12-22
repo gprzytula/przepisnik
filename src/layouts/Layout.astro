@@ -110,10 +110,6 @@ const titleEn = en || pl;
     </script>
   </head>
   <body>
-    <div id="update" class="update" role="status" hidden>
-      <span><T text={{ pl: 'Są nowe przepisy.', en: 'New recipes available.' }} /></span>
-      <button type="button"><T text={{ pl: 'Odśwież', en: 'Refresh' }} /></button>
-    </div>
     <header>
       <slot name="header" />
       <div class="switch">
@@ -132,11 +128,38 @@ const titleEn = en || pl;
     <main>
       <slot />
     </main>
+    <div class="bottom">
+      <ul id="timers" class="timers" hidden></ul>
+      <div id="update" class="update" role="status" hidden>
+        <span><T text={{ pl: 'Są nowe przepisy.', en: 'New recipes available.' }} /></span>
+        <button type="button"><T text={{ pl: 'Odśwież', en: 'Refresh' }} /></button>
+      </div>
+    </div>
+    <template id="timer">
+      <li>
+        <a href="">
+          <span class="clock" role="timer"></span>
+          <span>
+            <span class="up" role="alert" hidden><T text={{ pl: 'Czas minął!', en: "Time's up!" }} /></span>
+            <span class="title"><span lang="pl" data-l="pl"></span><span lang="en" data-l="en"></span></span>
+            · <T text={{ pl: 'krok', en: 'step' }} /> <span class="step"></span>
+          </span>
+        </a>
+        <button type="button" data-more>
+          +1 <span class="hidden">min</span>
+        </button>
+        <button type="button">
+          <span aria-hidden="true">✕</span>
+          <span class="hidden"><T text={{ pl: 'wyłącz minutnik', en: 'stop the timer' }} /></span>
+        </button>
+      </li>
+    </template>
   </body>
 </html>
 
 <script>
   import { offline } from '../lib/offline.ts';
+  import '../lib/timerBar.ts';
 
   // There is no service worker while developing.
   if (import.meta.env.PROD) offline();

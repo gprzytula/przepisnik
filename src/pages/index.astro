@@ -69,6 +69,23 @@ const times = [15, 30, 60, 120];
     <span class="hidden"><T text={{ pl: 'Lista zakupów', en: 'Shopping list' }} /></span>
   </a>
 
+  <section id="cooking" class="cooking" hidden>
+    <h2><T text={{ pl: 'Gotuj dalej', en: 'Continue cooking' }} /></h2>
+    <ul></ul>
+    <template>
+      <li>
+        <a href="">
+          <span class="title"></span>
+          <span class="at">· <T text={{ pl: 'krok', en: 'step' }} /> <span class="step"></span></span>
+        </a>
+        <button type="button">
+          <span aria-hidden="true">✕</span>
+          <span class="hidden"><T text={{ pl: 'nie gotuję już', en: 'stop cooking' }} /></span>
+        </button>
+      </li>
+    </template>
+  </section>
+
   <div class="finder">
     <label class="hidden" for="search"><T text={{ pl: 'Szukaj', en: 'Search' }} /></label>
     <input
@@ -249,6 +266,7 @@ const times = [15, 30, 60, 120];
 </Layout>
 
 <script>
+  import { allCooking, saveCooking } from '../lib/cooking.ts';
   import { filterEntries, matchesQuery, normalize, pickSurprise, surprisePool } from '../lib/search.ts';
   import type { Entry, Filters } from '../lib/search.ts';
   import { recipeUrl } from '../lib/site.ts';
@@ -353,6 +371,29 @@ const times = [15, 30, 60, 120];
     update();
   });
 
+  /** Recipes that were left halfway, each with a link to the step. */
+  function showCooking() {
+    const section = one('#cooking');
+    const rows = allCooking().flatMap(({ id, step }) => {
+      const card = items.find(({ entry }) => entry.id === id)?.li;
+      if (!card) return []; // the recipe is gone
+      const template = section.querySelector('template')!.content.cloneNode(true) as DocumentFragment;
+      const li = template.firstElementChild as HTMLElement;
+      const at = li.querySelector<HTMLElement>('.at')!;
+      li.querySelector('a')!.href = recipeUrl(id) + (step === undefined ? '' : '#cook');
+      li.querySelector('.title')!.append(...card.querySelector('.card-title')!.cloneNode(true).childNodes);
+      at.hidden = step === undefined;
+      at.querySelector('.step')!.textContent = String((step ?? 0) + 1);
+      li.querySelector('button')!.onclick = () => {
+        saveCooking(id, 1, []);
+        showCooking();
+      };
+      return [li];
+    });
+    section.querySelector('ul')!.replaceChildren(...rows);
+    section.hidden = rows.length === 0;
+  }
+
   // Filters and the place in the list are kept while the app is open, so "back" returns to them.
   const KEPT = 'list';
   const chosen = () =>
@@ -413,10 +454,12 @@ const times = [15, 30, 60, 120];
 
   // The browser may refill the fields after "back".
   addEventListener('pageshow', () => {
+    showCooking();
     findIngredient();
     update();
   });
   const scroll = restore();
+  showCooking();
   findIngredient();
   update();
   scrollTo(0, scroll);

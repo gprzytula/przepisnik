@@ -91,6 +91,7 @@ The **kcal** button shows and hides all calorie information: numbers on cards an
 ```
 
 - Each card shows the recipe's time (see "Time" under Rules).
+- "Continue cooking" at the top lists the recipes left halfway (see the ticks under "Recipe"), the last one first, with the step. A tap opens that step; ✕ forgets the recipe's ticks.
 - Search covers titles and ingredients in both languages and ignores Polish accents ("ogorki" finds "ogórki", "zolty" finds "żółty"; note that `ł` needs explicit handling).
 - Filters: category and tags (one tap each), maximum time, from whom (any of the chosen), ingredients I have. The "Aaron" tag is on the main screen; "from mom" and single authors are under "filters", in "from whom".
 - On a recipe, the source links to the author's page if `labels.yaml` has one. These are the only links to other sites.
@@ -121,8 +122,10 @@ The **kcal** button shows and hides all calorie information: numbers on cards an
 ```
 
 - The "Ingredients" and "Method" buttons stay at the top of the screen while scrolling. They are left out when there are no steps.
-- Ingredients and steps can be ticked off. The ticks, and the servings they were made for, stay on the phone until "Finished! Clear the ticks" under the method is pressed, or until 3 days pass without a change. Several recipes can be cooked at once.
+- Ingredients and steps can be ticked off. The ticks, and the servings they were made for, stay on the phone until cooking is finished ("Finished! Clear the ticks" under the method, or the last step of cooking mode), or until 3 days pass without a change. Several recipes can be cooked at once.
 - Steps are numbered and come after the ingredients, each on the background color of its phase with the phase name. No steps: the section is hidden. A step that uses ingredients has a folded "Amounts" list under it (a tap opens it): the ingredient and its amount, scaled like the main list. An ingredient that is in two groups is told apart by the group name, e.g. "soy sauce (Marinade)".
+- **Cooking mode.** "Cook step by step" at the top of the method shows one step per screen: large text, its amounts already open, and big Back and Next buttons. Next ticks the step off, Back unticks the one it returns to. It opens at the step where cooking was left, or else at the first one not ticked. "Finished!" on the last step clears the ticks. Its address ends in `#cook`, so the phone's back button returns to the recipe.
+- **Timers.** A step with `minutes` (at most 3 hours) has a button that starts a timer for that time. Several run at once, also from different recipes. They are shown at the bottom of every page, the next to ring first, each with "+1" minute and ✕. A finished one beeps and vibrates for 2 minutes and then shows how long ago it ended. They ring only while the app is open on the screen, so the screen is kept on until the last one has rung; after a return to the app the time is still right. Clearing the ticks does not stop them.
 - With **kcal** on: calories per serving under the title, a number beside every ingredient for the amount shown, and the whole recipe's total under the list. An optional ingredient's number is in brackets and not in the total; one that cannot be counted shows "—". A typed `kcal_per_serving` need not equal the sum of the ingredients.
 - With **kcal** on, a "Protein, carbs, fat" table (grams per serving and for the whole recipe) sits at the bottom, above the shopping button. It follows the servings like the calories and is hidden with them. It always comes from the ingredients, also when `kcal_per_serving` is typed. A recipe with a line that cannot be counted shows no table.
 - Changing servings scales all amounts. The meal count is servings / 2 and is shown only for main dishes. Without `servings`, scale with ×½, ×1, ×2 instead.
@@ -179,7 +182,7 @@ Expected results with the current data, to use as tests:
 
 **Missing information** is shown on the recipe under "To fill in", and marked on its card: no time, no servings for a main dish, an ingredient amount that calories need, and every `review` question.
 
-**Saved on the phone** (local storage): language, the kcal button, light or dark, shopping list, ticks (shopping and cooking), last surprise. Nothing is sent anywhere unless the list or a new recipe is shared by hand. The first language follows the phone, with Polish as the fallback.
+**Saved on the phone** (local storage): language, the kcal button, light or dark, shopping list, ticks (shopping and cooking), the step being cooked, timers, last surprise. Nothing is sent anywhere unless the list or a new recipe is shared by hand. The first language follows the phone, with Polish as the fallback.
 
 ## Look
 

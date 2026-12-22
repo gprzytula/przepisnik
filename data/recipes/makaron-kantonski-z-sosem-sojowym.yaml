@@ -35,7 +35,7 @@ steps:
     equipment: [bowl]
     text: { pl: "Składniki sosu dobrze wymieszać.", en: "Mix the sauce ingredients well." }
   - phase: cook
-    uses: [fresh-noodles]
+    uses: [fresh-noodles, oil@main]
     equipment: [pot]
     text: { pl: "Ugotować makaron według instrukcji, odcedzić i wymieszać z odrobiną oleju, żeby się nie sklejał.", en: "Cook the noodles as the package says, drain and toss with a little oil so they do not stick." }
   - phase: fry

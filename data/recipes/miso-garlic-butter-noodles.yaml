@@ -34,5 +34,5 @@ steps:
     uses: [sauce]
     text: { pl: "Dodać sos i 1/2 szkl. wody z makaronu. Następnie dodać ugotowany makaron i wymieszać.", en: "Add the sauce and 1/2 cup of pasta water. Then add the cooked spaghetti and toss." }
   - phase: serve
-    uses: [cucumber, parmesan, black-pepper]
-    text: { pl: "Posypać parmezanem i świeżym pieprzem. Podać z ogórkiem.", en: "Top with Parmesan and fresh pepper. Serve with cucumber." }
+    uses: [cucumber, parmesan, black-pepper, lemon, chilli-oil]
+    text: { pl: "Posypać parmezanem i świeżym pieprzem. Podać z ogórkiem. Opcjonalnie skropić cytryną i olejem chilli.", en: "Top with Parmesan and fresh pepper. Serve with cucumber. Optionally add a squeeze of lemon and a drizzle of chilli oil." }

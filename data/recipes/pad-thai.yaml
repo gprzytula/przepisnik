@@ -44,7 +44,7 @@ steps:
     equipment: [board, bowl]
     text: { pl: "Czosnek posiekać, szalotkę pokroić w cienkie plasterki, orzechy rozgnieść. Wymieszać składniki sosu.", en: "Chop the garlic, slice the shallot thinly, crush the peanuts. Mix the sauce." }
   - phase: fry
-    uses: [chicken, shallot, garlic]
+    uses: [chicken, shallot, garlic, frying]
     equipment: [frying-pan]
     text: { pl: "Podsmażyć kurczaka, wlać 10 ml oleju, dodać szalotkę i czosnek i zeszklić.", en: "Fry the chicken, add 10 ml oil, then the shallot and garlic and soften them." }
   - phase: fry

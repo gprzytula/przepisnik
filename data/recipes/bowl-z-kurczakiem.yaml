@@ -38,7 +38,7 @@ parts:
       - { id: oil, qty: 1, unit: tbsp }
 steps:
   - phase: fry
-    uses: [chicken, black-pepper]
+    uses: [chicken, black-pepper, frying]
     equipment: [board, frying-pan]
     minutes: 10
     text: { pl: "Pierś pokroić w kostkę, doprawić solą i pieprzem i smażyć na patelni 8-10 minut.", en: "Dice the chicken breast, season with salt and pepper and fry for 8-10 minutes." }

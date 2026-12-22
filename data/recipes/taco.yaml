@@ -40,7 +40,7 @@ steps:
     equipment: [board]
     text: { pl: "Pomidora sparzyć, obrać i pokroić w kostkę.", en: "Scald, peel and dice a tomato." }
   - phase: fry
-    uses: [spices, tomato-paste]
+    uses: [spices, tomato, tomato-paste]
     equipment: [frying-pan]
     text: { pl: "Do mięsa dodać oregano, papryki, sól i pieprz, potem pomidora i koncentrat. Smażyć, aż będzie zbity farsz.", en: "Add oregano, paprikas, salt and pepper, then the tomato and paste. Fry until the filling is thick." }
   - phase: prep

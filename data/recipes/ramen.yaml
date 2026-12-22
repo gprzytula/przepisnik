@@ -43,7 +43,7 @@ steps:
     minutes: 30
     text: { pl: Mięso z przyprawami marynować 30 minut., en: Marinate the meat with its seasonings for 30 minutes. }
   - phase: fry
-    uses: [meat]
+    uses: [meat, frying]
     equipment: [frying-pan]
     text: { pl: "Usmażyć mięso.", en: "Fry the meat." }
   - phase: cook

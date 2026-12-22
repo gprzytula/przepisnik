@@ -33,9 +33,9 @@ steps:
     equipment: [bowl]
     text: { pl: Wymieszać składniki sosu., en: Mix the sauce. }
   - phase: cook
-    uses: [pork-belly, onion, kimchi]
+    uses: [pork-belly, onion, kimchi, black-pepper]
     equipment: [pot]
-    text: { pl: "W garnku podsmażyć boczek, dodać cebulę i kimchi, smażyć chwilę.", en: "Fry the pork belly in a pot, add the onion and kimchi and fry for a moment." }
+    text: { pl: "W garnku podsmażyć boczek, dodać cebulę i kimchi, smażyć chwilę. Doprawić pieprzem.", en: "Fry the pork belly in a pot, add the onion and kimchi and fry for a moment. Season with pepper." }
   - phase: cook
     uses: [shiitake, kimchi-juice, water, sauce]
     equipment: [pot]

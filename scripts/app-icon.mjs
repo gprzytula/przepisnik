@@ -1,4 +1,6 @@
 // Draws the app icon into public/. Run after changing it: node scripts/app-icon.mjs
+// When the drawing changes, change the file names too (here, in the manifest and in src/):
+// Chrome updates the icon of an installed app only when its address changes.
 import sharp from 'sharp';
 
 // A smiling cookbook in a chef's hat, on a 64 x 64 grid.
@@ -29,9 +31,9 @@ const svg = (size, share, corner) => {
 
 // Android crops the maskable one to a circle or squircle, so its drawing is smaller.
 for (const [file, size, share, corner] of [
-  ['icon-192.png', 192, 0.8, 110],
-  ['icon-512.png', 512, 0.8, 110],
-  ['icon-maskable-512.png', 512, 0.64, 0],
+  ['icon-book-192.png', 192, 0.8, 110],
+  ['icon-book-512.png', 512, 0.8, 110],
+  ['icon-book-maskable-512.png', 512, 0.64, 0],
 ]) {
   await sharp(svg(size, share, corner)).png().toFile(`public/${file}`);
 }

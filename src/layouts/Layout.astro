@@ -136,6 +136,10 @@ const titleEn = en || pl;
       <button type="button" data-toggle-kcal aria-pressed="false">
         <T text={{ pl: 'Pokaż kalorie (kcal)', en: 'Show calories (kcal)' }} />
       </button>
+      <label class="kcal limit">
+        <T text={{ pl: 'Dzienny limit kcal (opcjonalnie)', en: 'Daily kcal limit (optional)' }} />
+        <input id="kcal-limit" inputmode="numeric" autocomplete="off" enterkeyhint="done" />
+      </label>
 
       <h2><T text={{ pl: 'Kopia zapasowa', en: 'Backup' }} /></h2>
       <p>
@@ -199,6 +203,7 @@ const titleEn = en || pl;
   import { offline } from '../lib/offline.ts';
   import '../lib/timerBar.ts';
   import '../lib/backupPanel.ts';
+  import '../lib/limitPanel.ts';
 
   // There is no service worker while developing.
   if (import.meta.env.PROD) offline();

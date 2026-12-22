@@ -73,9 +73,9 @@ If a recipe needs a different amount, the part lists its own `ingredients`, whic
 
 There are five screens. The header of each has one settings button. The home header shows the logo (the app icon and the name), with the settings, the week plan and the shopping basket in one row under it.
 
-**Settings** open over the page: language, dark mode, calories, and the backup. "Save to a file" downloads favourites, cooking dates, notes and the week plan as `przepisnik-<date>.json`; "Load from a file" adds them to what is on the phone. Nothing already there is lost: two different notes are put one under the other, and only days without a plan are filled. The same file can be loaded twice.
+**Settings** open over the page: language, dark mode, calories with an optional daily limit, and the backup. "Save to a file" downloads favourites, cooking dates, notes and the week plan as `przepisnik-<date>.json`; "Load from a file" adds them to what is on the phone. Nothing already there is lost: two different notes are put one under the other, and only days without a plan are filled. The same file can be loaded twice.
 
-The **kcal** setting shows and hides all calorie information: numbers on cards, recipes and the week plan, "without: ...", and the "calories: ..." lines under "To fill in" (a box or card mark with only such lines is hidden too). It starts off. The calorie field of the add form is always there.
+The **kcal** setting shows and hides all calorie information: numbers on cards, recipes and the week plan, "without: ...", and the "calories: ..." lines under "To fill in" (a box or card mark with only such lines is hidden too). It starts off. The calorie field of the add form is always there. The daily limit field appears with it; empty means no limit. It is not in the backup file.
 
 **1. Recipe list** (`/`)
 
@@ -160,7 +160,7 @@ The **kcal** setting shows and hides all calorie information: numbers on cards, 
 **4. Week plan** (`/plan/`)
 
 - Today and the next six days. Each day can have several recipes, picked from a list (favourites first, then by category), with their servings. Past days disappear by themselves.
-- With **kcal** on: each day shows the calories one person eats. One serving of each meal is counted; "servings I eat" under a meal changes that (0 to 4). It is separate from the servings being cooked and does not change the shopping list. Meals with no calories per serving are not in the number and are named: "about 1168 kcal, without: Ketchup".
+- With **kcal** on: each day shows the calories one person eats. One serving of each meal is counted; "servings I eat" under a meal changes that (0 to 4). It is separate from the servings being cooked and does not change the shopping list. Meals with no calories per serving are not in the number and are named: "about 1168 kcal, without: Ketchup". With a daily limit set, the day shows "1407 / 2500 kcal" and how much is left, or a pink "over the limit by 130".
 - "Add to the shopping list" puts on the list only what was not put there before: new meals, and extra servings of old ones, on top of what the list already has. "Add the whole plan again" is for a list that was cleared by mistake. Removing a meal from the plan does not take it off the list.
 
 **5. Add a recipe** (`/add/`), for family and friends
@@ -200,7 +200,7 @@ Expected results with the current data, to use as tests:
 
 **Missing information** is shown on the recipe under "To fill in", and marked on its card: no time, no servings for a main dish, an ingredient amount that calories need, and every `review` question.
 
-**Saved on the phone** (local storage): language, calories on or off, light or dark, favourites, cooking dates, private notes, week plan, shopping list, ticks (shopping and cooking), the step being cooked, timers, last surprise. Nothing is sent anywhere unless the list or a new recipe is shared by hand. The first language follows the phone, with Polish as the fallback.
+**Saved on the phone** (local storage): language, calories on or off, daily kcal limit, light or dark, favourites, cooking dates, private notes, week plan, shopping list, ticks (shopping and cooking), the step being cooked, timers, last surprise. Nothing is sent anywhere unless the list or a new recipe is shared by hand. The first language follows the phone, with Polish as the fallback.
 
 ## Look
 

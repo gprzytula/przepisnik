@@ -59,6 +59,7 @@ const data = {
 <script>
   import { formatAmount } from '../lib/amounts.ts';
   import { dayOf, planDay } from '../lib/days.ts';
+  import { loadLimit } from '../lib/limit.ts';
   import { favourites, loadMine } from '../lib/mine.ts';
   import {
     dayKcal,
@@ -127,7 +128,7 @@ const data = {
     render();
   }
 
-  const kcalText = (kcal: number, about: boolean) => `${about ? `${words({ pl: 'ok.', en: 'about' })} ` : ''}${kcal} kcal`;
+  const kcalText = (kcal: number | string, about: boolean) => `${about ? `${words({ pl: 'ok.', en: 'about' })} ` : ''}${kcal} kcal`;
 
   /** How many servings one person eats, and their calories. Hidden with the other calories. */
   function eatenRow(day: string, meal: Meal, recipe: Item) {
@@ -164,7 +165,20 @@ const data = {
     const { total, uncounted } = dayKcal(known, (id) => recipeOf(id)?.kcal);
     const about = known.some(({ id, eaten }) => eaten !== 0 && recipeOf(id)!.about);
     const none = uncounted.length === known.length;
-    const el = element('p', element('strong', none ? '— kcal' : kcalText(total, about || uncounted.length > 0)));
+    const limit = loadLimit();
+    const number = limit ? `${total} / ${limit}` : total;
+    const el = element('p', element('strong', none ? '— kcal' : kcalText(number, about || uncounted.length > 0)));
+    if (limit && !none) {
+      const over = total > limit;
+      const left = element(
+        'small',
+        over
+          ? `${words({ pl: 'ponad limit o', en: 'over the limit by' })} ${total - limit}`
+          : `${words({ pl: 'zostało', en: 'left:' })} ${limit - total}`,
+      );
+      if (over) left.className = 'gap';
+      el.append(left);
+    }
     if (uncounted.length > 0) {
       const names = uncounted.map((id) => words(recipeOf(id)!.title)).join(', ');
       el.append(element('small', `${words({ pl: 'bez:', en: 'without:' })} ${names}`));
@@ -259,7 +273,7 @@ const data = {
 
   new MutationObserver(render).observe(root, { attributeFilter: ['data-lang'] });
   // Also after "back", when another tab changes the plan, and on the next day.
-  for (const event of ['pageshow', 'storage', 'restored']) addEventListener(event, render);
+  for (const event of ['pageshow', 'storage', 'restored', 'limit']) addEventListener(event, render);
   document.addEventListener('visibilitychange', () => {
     if (document.visibilityState === 'visible') render();
   });

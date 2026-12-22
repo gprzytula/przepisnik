@@ -256,6 +256,11 @@ button[aria-pressed='true'] {
   padding: 4px 14px;
 }
 
+.settings .limit {
+  display: grid;
+  gap: 4px;
+}
+
 .pair {
   display: grid;
   grid-template-columns: 1fr 1fr;

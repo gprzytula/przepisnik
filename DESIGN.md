@@ -2,7 +2,7 @@
 
 A personal recipe app that replaces paper notebooks. It is searchable, can suggest a random meal, and works offline on an Android phone.
 
-Status: everything described here is built. What is missing in a recipe is shown in the app under "To fill in".
+Status: everything described here is built, except the recipe work under "Still open". What is missing in a recipe is shown in the app under "To fill in".
 
 ## Decisions
 
@@ -219,3 +219,14 @@ Expected results with the current data, to use as tests:
 - The repo is public. Photos must have location data removed **before** they are committed, because git history keeps the original. Notebook photos stay out of the repo. The build refuses a photo with metadata, but only the script keeps one out of git history.
 - Dependency warnings (checked 2026-12-17): none. Two libraries of Astro's SVG optimiser are held at newer versions through `overrides` in `package.json`. Do not leave the dev server running while browsing.
 
+## Still open
+
+Only from the notebooks or the cook's own experience; nothing invented.
+
+- Photos: no recipe has one yet. Start with the dishes cooked most often.
+- Notes: no recipe has any yet. Add how to tell it is done, how to store it, and swaps.
+- More family recipes, and more salads, snacks and soups.
+
+## Left out on purpose
+
+Accounts, ratings, comments, AI chat and automatic sync between phones. They need a server or add clutter, and work against a private, offline app.

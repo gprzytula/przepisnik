@@ -39,7 +39,8 @@ Size: S = small, M = medium, L = large.
 
 ## Stage 4: shopping and sharing
 
-- [ ] **Amounts as sold in shops (M)**: "1 bottle", not "5½ tbsp Worcestershire sauce".
+- [x] **Liquids in ml on the shopping list (S)**: "83 ml", not "5½ tbsp Worcestershire sauce", so the size of the
+      bottle is easy to choose. Whole bottles are not worked out, on purpose.
 - [x] **Change servings on the shopping list itself (S).**
 - [x] **Share a recipe button (S).**
 

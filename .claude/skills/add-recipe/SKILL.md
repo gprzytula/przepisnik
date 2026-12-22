@@ -29,8 +29,8 @@ The id is the Polish name in lowercase, without Polish letters, with hyphens (`n
 - An amount in a step's text is written `{1/2 tbsp}` in both languages, so it follows the servings. See "Amounts
   in a step's text" in DESIGN.md. Put such a text in quotes.
 - A new ingredient goes into `data/ingredients.yaml` with a typical calorie value, a shop section and
-  weights for the units used. Add `tag: spicy` or `tag: noodles` if it makes a dish so, and `vegetarian: false` if
-  it has meat or fish in it but is not in the meat section.
+  weights for the units used. Add `tag: spicy` or `tag: noodles` if it makes a dish so, `vegetarian: false` if
+  it has meat or fish in it but is not in the meat section, and `liquid: true` if it is poured from a bottle or carton.
 - A soup gets `tags: [soup]`. Quick, spicy, vegetarian and noodles are worked out by the app.
 - The repo is public. Leave out surnames and remarks about the family (such as who eats how much).
   Sources are written like `{ pl: Mama An, en: Mom An }`.

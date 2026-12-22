@@ -147,7 +147,7 @@ The **kcal** setting shows and hides all calorie information: numbers on cards a
 **3. Shopping list** (`/shopping/`)
 
 - Chosen recipes with their servings, then ingredients grouped by shop section. − and + change the servings by one (×½, ×1, ×2, ×3... for a recipe without them), up to 100. More servings untick the recipe's ingredients; fewer keep the ticks. The week plan is not changed.
-- The same ingredient from several recipes is one line. Equal units are added. Different units are converted to grams using catalog weights.
+- The same ingredient from several recipes is one line. Liquids (`liquid: true` in the catalog: sauces from a bottle, oils, vinegars, milk...) are shown in ml, so the size of the bottle is easy to choose: "Worcestershire sauce 83 ml", not "5½ tbsp". Only whole cans stay cans. For the rest, equal units are added and different units are converted to grams using catalog weights. Recipes keep their spoons and cups.
 - Items marked `staple` go into a separate "check at home" group. Items with `shop: false` are left out: water, and what is assumed to be always at home (salt, black pepper, sugar, oil and rapeseed oil). They can still be written on the list by hand. Sugar is listed after all when the chosen recipes need 200 g or more, and either oil from 180 g (about 200 ml): `buy_from` in the catalog.
 - Items without an amount are listed by name only. Optional ingredients are marked as optional.
 - Adding a recipe also offers its `goes_with` recipes, scaled to the same servings.

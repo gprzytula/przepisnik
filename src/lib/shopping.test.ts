@@ -23,7 +23,7 @@ const chosen = (id: string, amount: number) => ({
   amount,
 });
 
-const list = (items: { source: Source; amount: number }[]) => shoppingList(items, catalog, aisles);
+const list = (items: { source: Source; amount: number }[]) => shoppingList(items, catalog, aisles, labels.units);
 
 const lines = (result: ReturnType<typeof list>) => [
   ...result.aisles.flatMap((group) => group.lines),
@@ -38,10 +38,24 @@ const line = (result: ReturnType<typeof list>, id: string) => {
 
 const noodles = () => list([chosen('bibimguksu', 2), chosen('peanut-butter-noodles', 2)]);
 
-test('bibimguksu and peanut butter noodles give one soy sauce line with 2 tbsp', () => {
+test('bibimguksu and peanut butter noodles give one soy sauce line with 30 ml', () => {
   const result = noodles();
-  assert.deepEqual(line(result, 'soy-sauce').amount, { range: { min: 2, max: 2 }, unit: 'tbsp' });
+  assert.deepEqual(line(result, 'soy-sauce').amount, { range: { min: 30, max: 30 }, unit: 'ml' });
   assert.ok(result.home.some((l) => l.id === 'soy-sauce'), 'a staple is checked at home');
+});
+
+test('liquids are listed in ml, other things keep their spoons', () => {
+  const amount = (id: string, ...parts: [number | string, string][]) => {
+    const sources = parts.map(([qty, unit]) => ({ source: { ingredients: [{ id, qty, unit }] }, amount: 1 }));
+    return line(list(sources), id).amount;
+  };
+  const ml = (min: number, max = min) => ({ range: { min, max }, unit: 'ml' });
+  assert.deepEqual(amount('worcestershire', [5.5, 'tbsp']), ml(83));
+  assert.deepEqual(amount('vinegar', [1, 'cup'], ['1-2', 'tbsp'], [1, 'tsp']), ml(260, 275));
+  // A tablespoon of soy sauce weighs 18 g.
+  assert.deepEqual(amount('soy-sauce', [36, 'g'], [1, 'tbsp']), ml(45));
+  assert.deepEqual(amount('coconut-milk', [2, 'can']), { range: { min: 2, max: 2 }, unit: 'can' });
+  assert.deepEqual(amount('cumin', [2, 'tsp']), { range: { min: 2, max: 2 }, unit: 'tsp' });
 });
 
 test('different units are added in grams', () => {
@@ -92,7 +106,7 @@ test('adding a recipe again replaces it and unticks its ingredients', () => {
 test('hand-written items join their ingredient, or are listed apart', () => {
   const own = [catalog.egg.name.pl!, 'papier toaletowy', catalog['soy-sauce'].name.en!];
   const egg = { source: { ingredients: [{ id: 'egg', qty: 2, unit: 'pcs' }] }, amount: 1 };
-  const result = shoppingList([egg], catalog, aisles, own);
+  const result = shoppingList([egg], catalog, aisles, labels.units, own);
   assert.deepEqual(line(result, 'egg').amount?.range, { min: 2, max: 2 });
   assert.equal(line(result, 'egg').more, true);
   assert.equal(result.home.length, 0, 'a staple written by hand is bought');

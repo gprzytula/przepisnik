@@ -1,6 +1,6 @@
 import { recipeIngredients, scaleQty, toGrams, unitGrams, type Range } from './amounts.ts';
 import { normalize } from './search.ts';
-import type { CatalogEntry, Ingredient, Recipe } from './types.ts';
+import type { CatalogEntry, Ingredient, Labels, Recipe } from './types.ts';
 
 /*
  * A chosen recipe is remembered with its "amount": the number of servings, or
@@ -68,12 +68,41 @@ interface Use {
   optional?: boolean;
 }
 
-/** Equal units are added. Different units are all turned into grams. */
+/** Millilitres in one unit of a liquid. A weight is turned into volume with the weight of a spoon or cup. */
+function unitMl(unit: string, entry: CatalogEntry, units: Labels['units']): number | undefined {
+  const volume = (name: string) => (name === 'ml' ? 1 : units[name]?.ml);
+  const ml = volume(unit);
+  if (ml !== undefined) return ml;
+  const grams = unitGrams(unit, entry);
+  const known = ['ml', 'cup', 'tbsp', 'tsp'].find((name) => entry.grams[name] && volume(name));
+  return grams && known ? (grams * volume(known)!) / entry.grams[known] : undefined;
+}
+
+/**
+ * A liquid is given in ml, like the label of its bottle. Otherwise equal units
+ * are added, and different units are all turned into grams.
+ */
 function total(
   amounts: { range: Range; unit: string }[],
   entry: CatalogEntry,
+  units: Labels['units'],
 ): Line['amount'] {
   if (amounts.length === 0) return undefined;
+  // Cans alone stay cans: that is how they are bought.
+  const packed = amounts.every(({ unit }) => unit === amounts[0].unit && unit === 'can');
+  if (entry.liquid && !packed) {
+    const range = { min: 0, max: 0 };
+    const sizes = amounts.map(({ unit }) => unitMl(unit, entry, units));
+    if (!sizes.includes(undefined)) {
+      amounts.forEach((part, i) => {
+        range.min += part.range.min * sizes[i]!;
+        range.max += part.range.max * sizes[i]!;
+      });
+      // Nobody measures a bottle more finely than this.
+      const whole = (ml: number) => Math.max(1, Math.round(ml));
+      return { range: { min: whole(range.min), max: whole(range.max) }, unit: 'ml' };
+    }
+  }
   const same = amounts.every(({ unit }) => unit === amounts[0].unit);
   const unit = same ? amounts[0].unit : 'g';
   // Without a weight different units can't be added, so only the name is listed.
@@ -135,6 +164,7 @@ export function shoppingList(
   chosen: { source: Source; amount: number }[],
   catalog: Record<string, CatalogEntry>,
   aisleOrder: string[],
+  units: Labels['units'],
   own: string[] = [],
 ): ShoppingList {
   const found = new Map<string, Use[]>();
@@ -167,7 +197,7 @@ export function shoppingList(
       const amounts = items.flatMap(({ range, unit }) => (range && unit ? [{ range, unit }] : []));
       return {
         id,
-        amount: total(amounts, catalog[id]),
+        amount: total(amounts, catalog[id], units),
         more: amounts.length > 0 && (amounts.length < items.length || written.has(id)),
         optional: !written.has(id) && items.every((item) => item.optional),
         ...(written.has(id) && { own: written.get(id) }),

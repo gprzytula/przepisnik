@@ -224,7 +224,7 @@ const names = [
       .filter((recipe) => Object.hasOwn(saved.recipes, recipe.id))
       .map((recipe) => ({ recipe, source: recipe, amount: saved.recipes[recipe.id] }));
 
-    const list = shoppingList(chosen, data.catalog, Object.keys(data.aisles), saved.own);
+    const list = shoppingList(chosen, data.catalog, Object.keys(data.aisles), data.units, saved.own);
     const all: { title: Text; rows: Row[] }[] = [
       ...list.aisles.map(({ aisle, lines }) => ({
         title: data.aisles[aisle],

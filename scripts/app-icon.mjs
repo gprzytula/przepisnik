@@ -1,15 +1,19 @@
 // Draws the app icon into public/. Run after changing it: node scripts/app-icon.mjs
 import sharp from 'sharp';
 
-// A smiling noodle bowl with a heart, on a 64 x 64 grid.
+// A smiling cookbook in a chef's hat, on a 64 x 64 grid.
 const art = `<g fill="none" stroke="#3B3340" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-  <path d="M39 28L52 8M46 28L58 13"/>
-  <path d="M14 31q0-10 7-10t7 10q0-12 7-12t7 12" fill="#FFEFB8"/>
-  <path d="M7 31h50c0 15-11 25-25 25S7 46 7 31z" fill="#FFF9F3"/>
-  <path d="M20 14c-9-5-10-12-5-13 3-.6 5 2 5 3 0-1 2-3.600 5-3 5 1 4 8-5 13z" fill="#FF9FA8"/>
-  <path d="M25 41h.01M39 41h.01" stroke-width="5"/>
-  <path d="M29 45q3 3 6 0"/>
-  <path d="M18 46h3M43 46h3" stroke="#FF9FA8" stroke-width="3.5"/>
+  <path d="M17 22h32a4 4 0 0 1 4 4v29a4 4 0 0 1-4 4H17a5 5 0 0 1-5-5V27a5 5 0 0 1 5-5z" fill="#CDB8F0"/>
+  <path d="M53 51H17a4 4 0 0 0 0 8h32a4 4 0 0 0 4-4z" fill="#FFF9F3"/>
+  <path d="M42 51v11l3.5-3 3.5 3V51z" fill="#FF9FA8"/>
+  <path d="M26 35h.01M40 35h.01" stroke-width="5"/>
+  <path d="M30 38q1.5 2.5 3 0q1.5 2.5 3 0" stroke-width="2.2"/>
+  <path d="M20 40h2.5M43.5 40h2.5" stroke="#FF9FA8" stroke-width="4"/>
+  <g transform="translate(32 22) rotate(-6)">
+    <path d="M-9 0V-6C-16-7-15-17-7-16-5-22 5-22 7-16 15-17 16-7 9-6V0z" fill="#FFFFFF"/>
+    <path d="M-9-1Q0 2 9-1"/>
+    <path d="M-3-6v-3M3-6v-3" stroke-width="2"/>
+  </g>
 </g>`;
 
 // `share` is how much of the icon the drawing fills.

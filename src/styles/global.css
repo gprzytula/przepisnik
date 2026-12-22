@@ -1129,6 +1129,38 @@ html[data-cook] .steps .uses {
   border-style: dashed;
 }
 
+/* Calories of one person: for the day, and for each meal. */
+.week .day {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 8px;
+  margin: 0;
+}
+
+.week .chosen li {
+  flex-wrap: wrap;
+}
+
+.week .eaten {
+  display: flex;
+  flex: 1 0 100%;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+}
+
+.week .eaten select {
+  width: auto;
+  border-style: solid;
+}
+
+.week .eaten > :last-child {
+  margin-left: auto;
+  padding-right: 8px;
+  font-weight: 700;
+}
+
 #fill,
 #again {
   width: 100%;

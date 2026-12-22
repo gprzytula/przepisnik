@@ -10,6 +10,8 @@ export interface Meal {
   amount: number;
   /** How much of it was already put on the shopping list. */
   listed?: number;
+  /** Servings one person eats that day, for the calories. One when left out. */
+  eaten?: number;
 }
 
 /** Meals by day. */
@@ -28,7 +30,12 @@ export function cleanPlan(saved: unknown, today: string): Plan {
       if (!isDay(day) || day < today || !Array.isArray(meals)) return [];
       const good = meals
         .filter((meal) => typeof meal?.id === 'string' && isAmount(meal.amount))
-        .map(({ id, amount, listed }): Meal => ({ id, amount, ...(isAmount(listed) && { listed }) }));
+        .map(({ id, amount, listed, eaten }): Meal => ({
+          id,
+          amount,
+          ...(isAmount(listed) && { listed }),
+          ...((eaten === 0 || isAmount(eaten)) && { eaten }),
+        }));
       return good.length > 0 ? [[day, good]] : [];
     }),
   );
@@ -42,6 +49,28 @@ export function withMeal(plan: Plan, day: string, id: string, amount: number): P
     ...plan,
     [day]: known ? meals.map((meal) => (meal.id === id ? { ...meal, amount } : meal)) : [...meals, { id, amount }],
   };
+}
+
+/** Changes how many servings of a planned meal one person eats. */
+export const withEaten = (plan: Plan, day: string, id: string, eaten: number): Plan => ({
+  ...plan,
+  [day]: (plan[day] ?? []).map((meal) => (meal.id === id ? { ...meal, eaten } : meal)),
+});
+
+/** kcal one person eats from a meal, rounded. Undefined when a serving cannot be counted. */
+export const mealKcal = ({ eaten = 1 }: Meal, perServing: number | undefined) =>
+  perServing === undefined ? undefined : Math.round(perServing * eaten);
+
+/** kcal one person eats in a day: the sum of the numbers shown, and the meals left out of it. */
+export function dayKcal(meals: Meal[], perServingOf: (id: string) => number | undefined) {
+  let total = 0;
+  const uncounted: string[] = [];
+  for (const meal of meals) {
+    const kcal = mealKcal(meal, perServingOf(meal.id));
+    if (kcal === undefined) uncounted.push(meal.id);
+    else total += kcal;
+  }
+  return { total, uncounted };
 }
 
 export function withoutMeal(plan: Plan, day: string, id: string): Plan {

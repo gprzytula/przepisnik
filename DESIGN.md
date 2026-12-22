@@ -75,7 +75,7 @@ There are five screens. The header of each has one settings button. The home hea
 
 **Settings** open over the page: language, dark mode, calories, and the backup. "Save to a file" downloads favourites, cooking dates, notes and the week plan as `przepisnik-<date>.json`; "Load from a file" adds them to what is on the phone. Nothing already there is lost: two different notes are put one under the other, and only days without a plan are filled. The same file can be loaded twice.
 
-The **kcal** setting shows and hides all calorie information: numbers on cards and recipes, "without: ...", and the "calories: ..." lines under "To fill in" (a box or card mark with only such lines is hidden too). It starts off. The calorie field of the add form is always there.
+The **kcal** setting shows and hides all calorie information: numbers on cards, recipes and the week plan, "without: ...", and the "calories: ..." lines under "To fill in" (a box or card mark with only such lines is hidden too). It starts off. The calorie field of the add form is always there.
 
 **1. Recipe list** (`/`)
 
@@ -160,6 +160,7 @@ The **kcal** setting shows and hides all calorie information: numbers on cards a
 **4. Week plan** (`/plan/`)
 
 - Today and the next six days. Each day can have several recipes, picked from a list (favourites first, then by category), with their servings. Past days disappear by themselves.
+- With **kcal** on: each day shows the calories one person eats. One serving of each meal is counted; "servings I eat" under a meal changes that (0 to 4). It is separate from the servings being cooked and does not change the shopping list. Meals with no calories per serving are not in the number and are named: "about 1168 kcal, without: Ketchup".
 - "Add to the shopping list" puts on the list only what was not put there before: new meals, and extra servings of old ones, on top of what the list already has. "Add the whole plan again" is for a list that was cleared by mistake. Removing a meal from the plan does not take it off the list.
 
 **5. Add a recipe** (`/add/`), for family and friends

@@ -3,7 +3,7 @@ import { test } from 'node:test';
 import { readBackup, writeBackup } from './backup.ts';
 import { dayAfter, dayOf, isDay, planDay } from './days.ts';
 import { cleanMine, cookedLately, favourites, mergeMine, withOwn } from './mine.ts';
-import { cleanPlan, mergePlan, planDays, planToList, toBuy, withMeal, withoutMeal } from './plan.ts';
+import { cleanPlan, dayKcal, mergePlan, planDays, planToList, toBuy, withEaten, withMeal, withoutMeal } from './plan.ts';
 
 const TODAY = '2026-12-29';
 
@@ -60,6 +60,24 @@ test('meals are planned, changed and removed; broken and past ones are dropped',
     cleanPlan({ '2026-12-28': [{ id: 'a', amount: 1 }], [TODAY]: [{ id: 'a', amount: 0 }, null, { id: 'b', amount: 1 }], x: 1 }, TODAY),
     { [TODAY]: [{ id: 'b', amount: 1 }] },
   );
+});
+
+test('the calories of a day count one serving of each meal, unless changed', () => {
+  const kcal: Record<string, number> = { ramen: 584.4, taco: 416.5 };
+  const perServing = (id: string) => kcal[id];
+  let plan = withMeal(withMeal({}, TODAY, 'ramen', 2), TODAY, 'taco', 4);
+  assert.deepEqual(dayKcal(plan[TODAY], perServing), { total: 584 + 417, uncounted: [] });
+
+  plan = withEaten(withEaten(plan, TODAY, 'ramen', 1.5), TODAY, 'taco', 0);
+  plan = withMeal(withMeal(plan, TODAY, 'ramen', 6), TODAY, 'ketchup', 1);
+  assert.deepEqual(dayKcal(plan[TODAY], perServing), { total: 877, uncounted: ['ketchup'] });
+  assert.deepEqual(dayKcal([], perServing), { total: 0, uncounted: [] });
+
+  // Kept in a backup and after filling the shopping list; a broken number is dropped.
+  assert.deepEqual(cleanPlan(plan, TODAY), plan);
+  const listed = planToList(plan, { recipes: {}, ticks: [], own: [] }, () => []).plan;
+  assert.deepEqual(listed[TODAY].map(({ eaten }) => eaten), [1.5, 0, undefined]);
+  assert.deepEqual(cleanPlan({ [TODAY]: [{ id: 'a', amount: 1, eaten: -1 }] }, TODAY), { [TODAY]: [{ id: 'a', amount: 1 }] });
 });
 
 test('the plan fills the shopping list, and later only adds what is new', () => {

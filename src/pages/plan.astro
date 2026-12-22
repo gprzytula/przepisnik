@@ -2,22 +2,28 @@
 import T from '../components/T.astro';
 import Layout from '../layouts/Layout.astro';
 import { recipeIngredients } from '../lib/amounts.ts';
+import { calories } from '../lib/calories.ts';
 import { loadData } from '../lib/data.ts';
 import { categoriesOf } from '../lib/format.ts';
 import { homeUrl, recipeUrl, shoppingUrl } from '../lib/site.ts';
 
-const { recipes, labels } = loadData();
+const { recipes, catalog, labels } = loadData();
 
 // The plan is put together on the phone, so the page carries what it needs.
 const data = {
-  recipes: recipes.map((recipe) => ({
-    id: recipe.id,
-    title: recipe.title,
-    url: recipeUrl(recipe.id),
-    servings: recipe.servings,
-    category: categoriesOf(recipe)[0],
-    ingredients: recipeIngredients(recipe).map(({ id }) => id),
-  })),
+  recipes: recipes.map((recipe) => {
+    const { perServing, missing } = calories(recipe, catalog);
+    return {
+      id: recipe.id,
+      title: recipe.title,
+      url: recipeUrl(recipe.id),
+      servings: recipe.servings,
+      kcal: perServing,
+      about: missing.length > 0,
+      category: categoriesOf(recipe)[0],
+      ingredients: recipeIngredients(recipe).map(({ id }) => id),
+    };
+  }),
   categories: labels.categories,
 };
 ---
@@ -54,7 +60,18 @@ const data = {
   import { formatAmount } from '../lib/amounts.ts';
   import { dayOf, planDay } from '../lib/days.ts';
   import { favourites, loadMine } from '../lib/mine.ts';
-  import { loadPlan, planDays, planToList, savePlan, toBuy, withMeal, withoutMeal } from '../lib/plan.ts';
+  import {
+    dayKcal,
+    loadPlan,
+    mealKcal,
+    planDays,
+    planToList,
+    savePlan,
+    toBuy,
+    withEaten,
+    withMeal,
+    withoutMeal,
+  } from '../lib/plan.ts';
   import type { Meal, Plan } from '../lib/plan.ts';
   import { loadShopping, saveShopping, stepAmount } from '../lib/shopping.ts';
   import type { Text } from '../lib/types.ts';
@@ -64,6 +81,10 @@ const data = {
     title: Text;
     url: string;
     servings?: number;
+    /** For one serving, when it can be counted. */
+    kcal?: number;
+    /** Some ingredient is not in the calories. */
+    about: boolean;
     category: string;
     ingredients: string[];
   }
@@ -106,7 +127,54 @@ const data = {
     render();
   }
 
-  function mealRow(day: string, { id, amount }: Meal) {
+  const kcalText = (kcal: number, about: boolean) => `${about ? `${words({ pl: 'ok.', en: 'about' })} ` : ''}${kcal} kcal`;
+
+  /** How many servings one person eats, and their calories. Hidden with the other calories. */
+  function eatenRow(day: string, meal: Meal, recipe: Item) {
+    const kcal = mealKcal(meal, recipe.kcal);
+    if (kcal === undefined) return [];
+    const { eaten = 1 } = meal;
+    const choices = [...new Set([0, 0.5, 1, 1.5, 2, 3, 4, eaten])].sort((a, b) => a - b);
+    const select = element(
+      'select',
+      ...choices.map((n) => new Option(formatAmount({ min: n, max: n }, 'pcs', lang()), String(n), false, n === eaten)),
+    );
+    const key = `eaten ${day} ${meal.id}`;
+    select.autocomplete = 'off';
+    select.dataset.key = key;
+    select.setAttribute('aria-label', `${words({ pl: 'zjem porcji', en: 'servings I eat' })}: ${words(recipe.title)}`);
+    select.onchange = () => {
+      change(withEaten(loadPlan(today()), day, meal.id, Number(select.value)));
+      focus(key);
+    };
+    const row = element(
+      'div',
+      element('span', words({ pl: 'zjem porcji:', en: 'servings I eat:' })),
+      select,
+      element('span', kcalText(kcal, recipe.about)),
+    );
+    row.className = 'kcal eaten';
+    return [row];
+  }
+
+  /** The calories one person eats that day, and the meals that are not in the number. */
+  function dayTotal(meals: Meal[]) {
+    const known = meals.filter(({ id }) => recipeOf(id));
+    if (known.length === 0) return [];
+    const { total, uncounted } = dayKcal(known, (id) => recipeOf(id)?.kcal);
+    const about = known.some(({ id, eaten }) => eaten !== 0 && recipeOf(id)!.about);
+    const none = uncounted.length === known.length;
+    const el = element('p', element('strong', none ? '— kcal' : kcalText(total, about || uncounted.length > 0)));
+    if (uncounted.length > 0) {
+      const names = uncounted.map((id) => words(recipeOf(id)!.title)).join(', ');
+      el.append(element('small', `${words({ pl: 'bez:', en: 'without:' })} ${names}`));
+    }
+    el.className = 'kcal day';
+    return [el];
+  }
+
+  function mealRow(day: string, meal: Meal) {
+    const { id, amount } = meal;
     const recipe = recipeOf(id);
     if (!recipe) return []; // the recipe is gone
     const title = words(recipe.title);
@@ -125,6 +193,7 @@ const data = {
           change(withoutMeal(loadPlan(today()), day, id));
           focus(`add ${day}`);
         }),
+        ...eatenRow(day, meal, recipe),
       ),
     ];
   }
@@ -170,7 +239,7 @@ const data = {
         const name = planDay(day, now, lang());
         const meals = element('ul', ...(plan[day] ?? []).flatMap((meal) => mealRow(day, meal)));
         meals.className = 'chosen';
-        return element('section', element('h2', name), meals, picker(day, name, liked));
+        return element('section', element('h2', name), ...dayTotal(plan[day] ?? []), meals, picker(day, name, liked));
       }),
     );
     const left = toBuy(plan);

@@ -11,6 +11,7 @@ parts:
       - { id: wheat-flour, qty: 1, unit: kg }
       - { id: egg, qty: 1, unit: pcs }
       - { id: salt, qty: 1, unit: pinch }
+      - { id: water, qty: 1, unit: cup, note: { pl: "ciepła, około, do wyrabiania", en: "warm, about, for kneading" } }
   - name: { pl: Zaczyn, en: Yeast mixture }
     ingredients:
       - { id: yeast, qty: 1/2, unit: pack }
@@ -52,9 +53,9 @@ steps:
     equipment: [bowl]
     text: { pl: Dodać drożdże do mąki z solą i jajkiem., en: Add the yeast to the flour with the salt and egg. }
   - phase: prep
-    uses: []
+    uses: [water@main]
     equipment: [bowl]
-    text: { pl: "Stopniowo dodawać ciepłą wodę i wyrabiać, aż ciasto będzie odchodzić. Ma być gęste.", en: "Add warm water gradually and knead until the dough comes away cleanly. It should be stiff." }
+    text: { pl: "Stopniowo dodawać ciepłą wodę (ok. {1 cup}) i wyrabiać, aż ciasto będzie odchodzić. Ma być gęste.", en: "Add warm water (about {1 cup}) gradually and knead until the dough comes away cleanly. It should be stiff." }
   - phase: rest
     uses: []
     text: { pl: Odłożyć na kilka minut i wyrobić jeszcze raz., en: Rest for a few minutes and knead again. }
@@ -67,5 +68,3 @@ steps:
     equipment: [pot]
     minutes: 8
     text: { pl: "Gotować w osolonej wodzie; po wypłynięciu jeszcze 7-8 minut.", en: "Boil in salted water; cook 7-8 minutes more after they float." }
-review:
-  - { pl: "Ile ciepłej wody w sumie do ciasta? W zaczynie jest tylko 1 szklanka, a w kroku z wyrabianiem trzeba dolewać więcej.", en: "How much warm water in total for the dough? The yeast mixture has only 1 cup, and the kneading step needs more." }

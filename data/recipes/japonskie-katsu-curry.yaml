@@ -64,8 +64,15 @@ steps:
     equipment: [bowl]
     text: { pl: Mieszamy składniki sosu tonkatsu., en: Mix the tonkatsu sauce. }
   - phase: cook
-    uses: [to-serve]
-    text: { pl: Przygotowujemy kotlety i ryż., en: Prepare the cutlets and rice. }
+    uses: [rice]
+    equipment: [pot]
+    text: { pl: Gotujemy ryż., en: Cook the rice. }
+  - phase: fry
+    uses: [chicken-cutlet]
+    equipment: [frying-pan]
+    text: { pl: "Kotlety z kurczaka obtaczamy w mące, jajku i panierce i smażymy na patelni na oleju.", en: "Coat the chicken cutlets in flour, egg and breadcrumbs and fry them in oil in a frying pan." }
   - phase: serve
     uses: []
     text: { pl: "Podajemy i polewamy sosem do curry, a kotlety sosem tonkatsu.", en: "Serve, pour the curry sauce over the top and the tonkatsu sauce on the cutlets." }
+review:
+  - { pl: "Ile mąki, jajek, panierki i oleju potrzeba na 12 kotletów? Nie ma ich na liście składników.", en: "How much flour, egg, breadcrumbs and oil do the 12 cutlets need? They are not in the ingredient list." }

@@ -48,10 +48,11 @@ Size: S = small, M = medium, L = large.
 
 Only from the notebooks or the cook's own experience; nothing invented.
 
-- [ ] Katsu curry: how to make the cutlets and rice. The step only says to prepare them.
-- [ ] Miso garlic butter noodles: no step says to mix the sauce.
-- [ ] Pierogi: the total amount of water for the dough.
-- [ ] Shanghai noodles: check the 15 minutes. The steps have 10 minutes of chilling and about 7 of frying, before any
+- [x] Katsu curry: how to make the cutlets and rice.
+- [ ] Katsu curry: how much flour, egg, breadcrumbs and oil the cutlets need.
+- [x] Miso garlic butter noodles: no step says to mix the sauce.
+- [x] Pierogi: the total amount of water for the dough.
+- [x] Shanghai noodles: check the 15 minutes (now 30). The steps have 10 minutes of chilling and about 7 of frying, before any
       chopping.
 - [ ] Photos: no recipe has one. Start with the ten dishes cooked most often.
 - [ ] Notes: no recipe has any. Add how to tell it is done, how to store it, and swaps.

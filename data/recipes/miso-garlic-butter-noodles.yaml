@@ -23,6 +23,10 @@ parts:
       - { id: stock-cube, qty: 1/2, unit: pcs, note: { pl: 1 łyżeczka, en: 1 tsp } }
       - { id: mirin, qty: 1, unit: tbsp }
 steps:
+  - phase: prep
+    uses: [sauce]
+    equipment: [bowl]
+    text: { pl: "Składniki sosu wymieszać w misce.", en: "Mix the sauce ingredients in a bowl." }
   - phase: cook
     uses: [spaghetti]
     equipment: [pot]

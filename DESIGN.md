@@ -154,6 +154,7 @@ The **kcal** setting shows and hides all calorie information: numbers on cards, 
 - Anything can be written on the list by hand, with suggestions from the catalog. A catalog name (either language) joins its ingredient's line and shop section, also when it is a staple; other text goes under "Added by us". Such items have their own remove button.
 - Ticked items move to "In the basket" at the end, and a count shows how many are left.
 - "Send the list" shares it through the phone as text with a link (or copies it). The list is in the link after `#`, so it never reaches the server. Opening it asks before adding it to the list on that phone; a tick there is removed if the received list needs more of that item. The two lists do not stay in step afterwards.
+- "Send to Shopka" leaves what is not ticked in the phone's storage (`shopka.inbox`, plain text, one thing per line) and opens our shopping app [Shopka](https://github.com/gprzytula/shopka), which shows it and asks before adding. Both apps have the same address, so nothing goes through the internet. Spoons, cups and "check at home" go in a note. The list here stays.
 - There is a "clear list" button.
 - Clearing can be undone until something else is changed or the page is left.
 

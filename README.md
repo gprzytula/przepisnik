@@ -81,7 +81,7 @@
 
 | | |
 |---|---|
-| 🛒 **Shopping list** | Several recipes become one list, sorted by shop section, with liquids in ml. Add your own items, tick them off and send the list to someone. |
+| 🛒 **Shopping list** | Several recipes become one list, sorted by shop section, with liquids in ml. Add your own items, tick them off and send the list to someone, or to our shopping app [Shopka](https://github.com/gprzytula/shopka). |
 | 💌 **Share a recipe** | Send a link to a hungry friend. It opens in any browser. |
 | 📝 **My notes** | Private notes and the days you cooked it. They stay on your phone. |
 | 🎁 **Backup** | Save your favourites, notes, cooking dates and plan to a file, and load them on another phone. |

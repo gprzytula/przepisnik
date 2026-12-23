@@ -1063,6 +1063,7 @@ html[data-cook] .steps .uses {
 }
 
 .shop button,
+#shopka,
 #clear {
   padding: 8px 16px;
 }
@@ -1097,6 +1098,7 @@ html[data-cook] .steps .uses {
 }
 
 #share,
+#shopka,
 #clear {
   width: 100%;
   margin-top: 32px;
@@ -1106,6 +1108,7 @@ html[data-cook] .steps .uses {
   background: var(--pink);
 }
 
+#shopka,
 #clear {
   margin-top: 12px;
 }

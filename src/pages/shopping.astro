@@ -88,6 +88,10 @@ const names = [
       <T text={{ pl: '✓ Skopiowane. Wklej w wiadomości.', en: '✓ Copied. Paste it into a message.' }} />
     </p>
 
+    <button type="button" id="shopka" hidden>
+      <T text={{ pl: 'Wyślij do Shopki 🐹', en: 'Send to Shopka 🐹' }} />
+    </button>
+
     <button type="button" id="clear" hidden>
       <T text={{ pl: 'Wyczyść listę', en: 'Clear list' }} />
     </button>
@@ -109,6 +113,7 @@ const names = [
     shoppingList,
     stepAmount,
   } from '../lib/shopping.ts';
+  import { SHOPKA_KEY, SHOPKA_URL, shopkaLine } from '../lib/shopka.ts';
   import { shareText } from '../lib/share.ts';
   import type { Line, Source } from '../lib/shopping.ts';
   import type { CatalogEntry, Labels, Text } from '../lib/types.ts';
@@ -155,10 +160,13 @@ const names = [
     own?: string;
     amount?: (lang: keyof Text) => string;
     optional?: boolean;
+    line?: Line;
+    atHome?: boolean;
   }
 
-  function ingredient({ id, amount, more, optional, own }: Line): Row {
-    const row: Row = { id, own, optional, name: data.catalog[id].name };
+  function ingredient(line: Line): Row {
+    const { id, amount, more, optional, own } = line;
+    const row: Row = { id, own, optional, line, name: data.catalog[id].name };
     if (amount) {
       const { range, unit } = amount;
       row.amount = (lang) => {
@@ -231,7 +239,7 @@ const names = [
         rows: lines.map(ingredient),
       })),
       { title: { pl: 'Dopisane', en: 'Added by us' }, rows: list.other },
-      { title: { pl: 'Sprawdź w domu', en: 'Check at home' }, rows: list.home.map(ingredient) },
+      { title: { pl: 'Sprawdź w domu', en: 'Check at home' }, rows: list.home.map((line) => ({ ...ingredient(line), atHome: true })) },
     ];
     const ticked = ({ id }: Row) => saved.ticks.includes(id);
 
@@ -288,6 +296,8 @@ const names = [
     one('#empty').hidden = !empty || !!before;
     one('#clear').hidden = empty;
     one('#share').hidden = empty;
+    // Nothing left to buy is nothing to send.
+    one('#shopka').hidden = left === 0;
     one('#received').hidden = !readShared(location.hash);
   }
 
@@ -306,6 +316,18 @@ const names = [
     const open = lang === 'pl' ? 'Otwórz w Przepiśniku:' : 'Open in Przepisnik:';
     const link = new URL(shareHash(saved), location.href).href;
     return [title, ...lines, '', open, link].join('\n');
+  }
+
+  /** Leaves what is still to buy for Shopka and opens it there. Our own list stays as it is. */
+  function sendToShopka() {
+    const lang = document.documentElement.dataset.lang as keyof Text;
+    const lines = sorted().sections.flatMap(({ rows }) =>
+      rows.map(({ name, own, line, amount, atHome }) =>
+        name && line ? shopkaLine(pick(name, lang), line, amount?.(lang) ?? '', !!atHome, lang) : own!,
+      ),
+    );
+    localStorage.setItem(SHOPKA_KEY, lines.join('\n'));
+    location.href = SHOPKA_URL;
   }
 
   async function share() {
@@ -361,6 +383,10 @@ const names = [
     if (!button || button.type === 'submit') return;
     if (button.id === 'share') {
       share();
+      return;
+    }
+    if (button.id === 'shopka') {
+      sendToShopka();
       return;
     }
     const { less, more, remove, item } = button.dataset;

@@ -1,37 +1,30 @@
 title: { pl: Sałatka jarzynowa (świąteczna), en: Polish vegetable salad (Christmas) }
 category: snack
 icon: vegetable-salad
-servings: 8
-makes: { qty: 1650, pl: "g sałatki", en: "g of salad" }
+servings: 12
+makes: { qty: 2300, pl: "g sałatki", en: "g of salad" }
 time:
   active: 20
   total: 120
 source: Ania Gotuje
 parts:
   - ingredients:
-      - { id: carrot, qty: 5, unit: pcs, note: { pl: po ok. 80 g, en: about 80 g each } }
-      - { id: parsley-root, qty: 2, unit: pcs, note: { pl: po ok. 80 g, en: about 80 g each } }
-      - { id: celeriac, qty: 100, unit: g }
-      - { id: potato, qty: 3, unit: pcs, optional: true }
-      - { id: egg, qty: 4, unit: pcs }
-      - { id: pickled-cucumber, qty: 200, unit: g }
-      - { id: apple, qty: 1, unit: pcs }
-      - { id: onion, qty: 1/2, unit: pcs }
+      - { id: carrot, qty: 750, unit: g }
+      - { id: egg, qty: 6, unit: pcs }
+      - { id: pickled-cucumber, qty: 300, unit: g }
+      - { id: apple, qty: 2, unit: pcs }
+      - { id: onion, qty: 1, unit: pcs }
       - { id: peas-can, qty: 1, unit: can }
-      - { id: corn-can, qty: 1/2, unit: can }
-  - name: { pl: Sos, en: Dressing }
-    ingredients:
-      - { id: mayonnaise, qty: 4, unit: tbsp }
-      - { id: natural-yogurt, qty: 4, unit: tbsp }
-      - { id: mustard, qty: 1, unit: tsp }
-      - { id: salt, qty: 1/2, unit: tsp }
-      - { id: black-pepper, qty: 1/4, unit: tsp }
+      - { id: corn-can, qty: 1, unit: can }
+      - { id: mayonnaise, qty: 12, unit: tbsp }
+      - { id: salt, qty: 3/4, unit: tsp }
+      - { id: black-pepper, qty: 1/2, unit: tsp }
 steps:
   - phase: cook
-    uses: [carrot, parsley-root, celeriac, potato]
+    uses: [carrot]
     equipment: [pot]
     minutes: 30
-    text: { pl: "Marchew, pietruszkę, seler i ewentualnie ziemniaki umyć i ugotować w skórkach pod przykryciem, do 30 minut. Mają być miękkie, ale nie rozgotowane.", en: "Wash the carrots, parsley root, celeriac and the potatoes, if using. Boil them in their skins, covered, for up to 30 minutes, until soft but not falling apart." }
+    text: { pl: "Marchew umyć i ugotować w skórce pod przykryciem, do 30 minut. Ma być miękka, ale nie rozgotowana.", en: "Wash the carrots and boil them in their skins, covered, for up to 30 minutes, until soft but not falling apart." }
   - phase: cook
     uses: [egg]
     equipment: [pot]
@@ -39,19 +32,19 @@ steps:
     text: { pl: "Jajka ugotować na twardo, 9 minut od zagotowania wody. Przełożyć do zimnej wody.", en: "Hard-boil the eggs, 9 minutes from when the water boils. Move them to cold water." }
   - phase: rest
     uses: []
-    text: { pl: "Warzywa i jajka całkiem ostudzić. Można je ugotować dzień wcześniej i trzymać w lodówce.", en: "Let the vegetables and eggs cool completely. They can be cooked a day ahead and kept in the fridge." }
+    text: { pl: "Marchew i jajka całkiem ostudzić. Można je ugotować dzień wcześniej i trzymać w lodówce.", en: "Let the carrots and eggs cool completely. They can be cooked a day ahead and kept in the fridge." }
   - phase: prep
-    uses: [carrot, parsley-root, celeriac, potato, egg, pickled-cucumber, apple, onion]
+    uses: [carrot, egg, pickled-cucumber, apple, onion]
     equipment: [board]
-    text: { pl: "Obrać warzywa, jajka, jabłko i cebulę. Wszystko razem z ogórkami pokroić w drobną kostkę. Ogórki dobrze odsączyć.", en: "Peel the vegetables, eggs, apple and onion. Dice them finely, together with the pickles. Drain the pickles well." }
+    text: { pl: "Obrać marchew, jajka, jabłka i cebulę. Wszystko razem z ogórkami pokroić w drobną kostkę. Ogórki dobrze odsączyć.", en: "Peel the carrots, eggs, apples and onion. Dice them finely, together with the pickles. Drain the pickles well." }
   - phase: prep
-    uses: [peas-can, corn-can, dressing]
+    uses: [peas-can, corn-can, mayonnaise, salt, black-pepper]
     equipment: [bowl]
-    text: { pl: "Groszek i kukurydzę dobrze odsączyć i wsypać do miski z resztą składników. Dodać majonez, jogurt i musztardę, wymieszać. Sól i pieprz dodawać stopniowo, próbując.", en: "Drain the peas and sweetcorn well and add them to a bowl with everything else. Add the mayonnaise, yoghurt and mustard and mix. Add the salt and pepper gradually, tasting as you go." }
+    text: { pl: "Groszek i kukurydzę dobrze odsączyć i wsypać do miski z resztą składników. Dodać majonez i wymieszać. Sól i pieprz dodawać stopniowo, próbując, bo ogórki i majonez są już słone.", en: "Drain the peas and sweetcorn well and add them to a bowl with everything else. Add the mayonnaise and mix. Add the salt and pepper gradually, tasting as you go, because the pickles and mayonnaise are already salty." }
   - phase: rest
     uses: []
     minutes: 60
     text: { pl: "Schłodzić w lodówce ok. 1 godzinę.", en: "Chill in the fridge for about 1 hour." }
 notes:
-  pl: "Porcja to ok. 200 g (z ziemniakami ok. 240 g). Proporcje głównie z Ania Gotuje, porównane z innymi przepisami (Winiary, Smaker); stamtąd kukurydza i musztarda. Zamiast jogurtu można dać sam majonez. Z jabłkiem sałatka szybciej się psuje, więc jabłko i sos najlepiej dodać w dniu podania."
-  en: "One serving is about 200 g (about 240 g with potatoes). Amounts mostly from Ania Gotuje, compared with other recipes (Winiary, Smaker), which add the sweetcorn and mustard. You can use only mayonnaise instead of the yoghurt. Apple makes the salad spoil sooner, so add the apple and dressing on the day you serve it."
+  pl: "Porcja to ok. 200 g. Własna wersja na podstawie Ania Gotuje i Winiary: z samą marchwią i z kukurydzą. Z jabłkiem sałatka szybciej się psuje, więc jabłko i majonez najlepiej dodać w dniu podania."
+  en: "One serving is about 200 g. Our own version based on Ania Gotuje and Winiary, with carrots as the only root vegetable and with sweetcorn. Apple makes the salad spoil sooner, so add the apple and mayonnaise on the day you serve it."
